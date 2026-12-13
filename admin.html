@@ -153,15 +153,12 @@ body{background:linear-gradient(180deg,#fde4ec 0%,#efe8ff 45%,#e3f7ee 100%) fixe
   <section id="vLogin" class="login" hidden>
     <img class="logo" src="logo.webp" alt="cherryclub">
     <h1 style="margin-bottom:14px">หลังบ้าน cherryclub 🍒</h1>
-    <div class="frame" style="text-align:center">
-      <button class="btn" type="button" id="bMagic" style="width:100%">Login 🍒</button>
-      <p id="lMsg" style="margin:12px 0 0;font-size:14px;color:var(--soft)">กดแล้วจะมีลิงก์เข้าระบบส่งไปที่อีเมลร้าน<br>เปิดอีเมลแล้วจิ้มลิงก์ได้เลยค่ะ 💌</p>
+    <form class="frame" id="fLogin" style="text-align:center" autocomplete="on">
+      <input id="lEmail" name="username" type="email" autocomplete="username" value="praewkhwann@gmail.com" readonly tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
+      <div id="pwWrap" hidden><input class="inp" id="lPass" name="password" type="password" autocomplete="current-password" aria-label="รหัสผ่าน" style="text-align:center;margin-bottom:12px"></div>
+      <button class="btn" type="submit" id="bLogin" style="width:100%">Login 🍒</button>
       <p class="err" id="lErr"></p>
-      <details style="margin-top:10px;text-align:left"><summary style="font-size:13px;color:var(--soft);cursor:pointer">เข้าด้วยรหัสผ่านแทน</summary>
-      <form id="fLogin" style="margin-top:8px"><input id="lEmail" type="email" autocomplete="username" value="praewkhwann@gmail.com" hidden>
-      <label class="field"><span>รหัสผ่าน 🔑</span><input class="inp" id="lPass" type="password" autocomplete="current-password" required></label>
-      <button class="btn cream" type="submit" style="width:100%">เข้าสู่ระบบ</button></form></details>
-    </div>
+    </form>
   </section>
   <section id="vNoCfg" class="login" hidden><h1>ยังไม่ได้ใส่ค่า Supabase ใน config.js นะคะ 🥺</h1></section>
   <section id="vApp" hidden>
@@ -214,13 +211,13 @@ async function signed(paths){paths=paths.filter(Boolean);if(!paths.length)return
 /* auth */
 async function boot(){const {data:{session}}=await sb.auth.getSession();if(!session){$('vLogin').hidden=false;$('vApp').hidden=true;return}
  $('vLogin').hidden=true;$('vApp').hidden=false;$('me').textContent=session.user.email;await Promise.all([loadO(),loadP(),loadW()])}
-$('bMagic').addEventListener('click',async()=>{const b=$('bMagic');$('lErr').textContent='';b.disabled=true;b.textContent='กำลังส่งลิงก์...';
- const {error}=await sb.auth.signInWithOtp({email:OWNER_EMAIL,options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname}});
- if(error){$('lErr').textContent=/rate|seconds|limit/i.test(error.message||'')?'เพิ่งส่งลิงก์ไป รอสักครู่แล้วลองใหม่นะคะ':'ส่งลิงก์ไม่สำเร็จ ลองใหม่อีกครั้งนะคะ';b.disabled=false;b.textContent='Login 🍒';return}
- if(error===null&&window.__demoLogin){boot();return}
- b.textContent='ส่งลิงก์แล้ว 💌';$('lMsg').innerHTML='ส่งลิงก์ไปที่อีเมล <b>'+esc(OWNER_EMAIL)+'</b> แล้วค่ะ<br>เปิดอีเมลแล้วจิ้ม <b>Log In</b> ได้เลย ✨<br><small>ไม่เจอลองดูในจดหมายขยะนะคะ</small>'});
-sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_IN')boot()});
-$('fLogin').addEventListener('submit',async e=>{e.preventDefault();$('lErr').textContent='';const {error}=await sb.auth.signInWithPassword({email:OWNER_EMAIL,password:$('lPass').value});if(error){$('lErr').textContent='รหัสผ่านไม่ถูกนะคะ ลองใหม่อีกครั้งน้า';return}boot()});
+let busyL=false;
+async function doLogin(){if(busyL)return;const pw=$('lPass').value;if(!pw){$('pwWrap').hidden=false;$('lPass').focus();return}
+ busyL=true;$('bLogin').textContent='กำลังเข้า...';$('lErr').textContent='';
+ const {error}=await sb.auth.signInWithPassword({email:OWNER_EMAIL,password:pw});busyL=false;$('bLogin').textContent='Login 🍒';
+ if(error){$('lErr').textContent='รหัสผ่านไม่ถูกนะคะ ลองใหม่อีกครั้งน้า';$('lPass').select();return}boot()}
+$('fLogin').addEventListener('submit',e=>{e.preventDefault();doLogin()});
+let lastLen=0;$('lPass').addEventListener('input',()=>{const n=$('lPass').value.length;if(n-lastLen>=4)setTimeout(doLogin,150);lastLen=n});
 $('bOut').addEventListener('click',async()=>{await sb.auth.signOut();location.reload()});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;$('tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('tabO').hidden=tab!=='o';$('tabP').hidden=tab!=='p';$('tabW').hidden=tab!=='w'});
 
