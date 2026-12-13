@@ -213,6 +213,12 @@ body{background:linear-gradient(180deg,#fde4ec 0%,#efe8ff 45%,#e3f7ee 100%) fixe
 .mcard .mst button[data-mst="paid"][aria-pressed=true]{background:#7fd3a8;color:#fff}.mcard .mst button[data-mst="renew"][aria-pressed=true]{background:#ffb98a;color:#fff}.mcard .mst button[data-mst="cancelled"][aria-pressed=true]{background:#bdbdbd;color:#fff}
 
 .mcell.pd{box-shadow:inset 0 0 0 2px #d9ccff}.mcell small .pend{font-style:normal;background:#efe8ff;color:#5b45a0;border-radius:99px;padding:1px 7px}
+
+.three3{display:grid;grid-template-columns:1.2fr 1fr 0.8fr;gap:8px;margin:0 0 14px}.three3 .btn{padding:0 6px;font-size:15px;white-space:nowrap}
+.sorthint{margin:-6px 0 12px;font-size:13.5px;color:var(--soft);text-align:center}
+.acts.mv button{width:42px;height:42px;padding:0;font-size:17px;border-radius:13px;background:#efe8ff;color:#5b45a0}.acts.mv button:disabled{opacity:.3}
+#pList.sorting .card{box-shadow:0 4px 0 #bfeed6}
+.card.moved{animation:pop .35s}
 </style>
 </head>
 <body>
@@ -233,7 +239,7 @@ body{background:linear-gradient(180deg,#fde4ec 0%,#efe8ff 45%,#e3f7ee 100%) fixe
     <div class="hd"><div><h1>หลังบ้าน 🍒</h1><small id="me"></small></div><div style="display:flex;gap:8px;align-items:center"><button class="sndb" type="button" id="bSnd" aria-label="ปิดเสียง">🔊</button><button class="out" type="button" id="bOut">ออกจากระบบ</button></div></div>
     <div class="tabs" id="tabs"><button type="button" data-t="o" aria-pressed="true">คำสั่งซื้อ<em id="cO">0</em></button><button type="button" data-t="p" aria-pressed="false">สินค้า</button><button type="button" data-t="m" aria-pressed="false">สมาชิก<em id="cM">0</em></button><button type="button" data-t="w" aria-pressed="false">ตามหาของ<em id="cW">0</em></button></div>
     <div id="tabO"><div class="chips" id="oF"></div><div id="oList"></div></div>
-    <div id="tabP" hidden><div class="two2" style="margin:0 0 14px"><button class="btn" type="button" id="pNew">＋ เพิ่มสินค้าใหม่</button><button class="btn lav" type="button" id="pCats">🗂 จัดการหมวด</button></div><div id="pList"></div></div>
+    <div id="tabP" hidden><div class="three3"><button class="btn" type="button" id="pNew">＋ เพิ่มสินค้า</button><button class="btn mint" type="button" id="pSort">↕ เรียงลำดับ</button><button class="btn lav" type="button" id="pCats">🗂 หมวด</button></div><p class="sorthint" id="pSortHint" hidden>กด ▲ ▼ เพื่อเลื่อน หรือ ⤒ ให้ขึ้นบนสุด · ลำดับนี้คือลำดับในหน้าร้านค่ะ</p><div id="pList"></div></div>
     <div id="tabM" hidden><div class="chips" id="mF"></div><div id="mList"></div></div>
     <div id="tabW" hidden><div class="chips" id="wF"><button type="button" data-wf="open" aria-pressed="true">ยังไม่เจอ</button><button type="button" data-wf="done" aria-pressed="false">เจอแล้ว</button></div><div id="wList"></div></div>
   </section>
@@ -245,7 +251,7 @@ body{background:linear-gradient(180deg,#fde4ec 0%,#efe8ff 45%,#e3f7ee 100%) fixe
 <script src="config.js"></script>
 <script>
 /* auto-refresh when a newer version is uploaded */
-const APP_V='19';
+const APP_V='21';
 (function(){if(!/github\.io$/.test(location.hostname))return;const go=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APP_V='(\d+)'/);if(m&&m[1]!==APP_V){const u=new URL(location.href);if(u.searchParams.get('v')===m[1])return;u.searchParams.set('v',m[1]);location.replace(u.toString())}}).catch(()=>{});go();document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()})})();
 {
 const $=id=>document.getElementById(id);
@@ -385,8 +391,15 @@ function dbWarn(){const need=[];if(prods.length&&!('kind' in prods[0]))need.push
  if(!w){w=document.createElement('div');w.id='dbw';w.className='dbw';document.querySelector('main').prepend(w)}w.innerHTML=`⚠️ ยังไม่ได้รันไฟล์ <b>${need.join(' และ ')}</b> ใน Supabase<br><small>ระบบประเภทสินค้า / หารแอปจะยังใช้ไม่ได้นะคะ</small>`}
 async function loadP(){await loadCats();const {data}=await sb.from('products').select('*').order('sort').order('created_at',{ascending:false});prods=data||[];drawP();drawM();dbWarn()}
 let conf=null;
-function drawP(){$('pList').innerHTML=prods.length?prods.map(p=>`<div class="card"><img src="${esc(imgSrc(p.a))}" alt=""><span><b>${esc(p.name)}</b><small>${esc(p.cat)} · ${baht(p.price)}฿${p.kind==='share'?'/เดือน':''}${p.sold?(p.kind==='share'?' · เต็มแล้ว':' · SOLD OUT'):''}</small></span><span class="acts"><button type="button" data-pe="${esc(p.id)}">แก้ไข</button><button class="del" type="button" data-pd="${esc(p.id)}">ลบ</button></span>${conf===p.id?`<div class="conf" style="grid-column:1/-1">ลบชิ้นนี้ใช่มั้ยคะ? <button class="out" type="button" data-pn>ไม่ลบ</button><button class="out yes" type="button" data-py="${esc(p.id)}">ลบเลย</button></div>`:''}</div>`).join(''):'<p class="empty">ยังไม่มีสินค้าค่ะ</p>'}
+let sorting=false;
+function drawP(){$('pSort').textContent=sorting?'✓ เสร็จแล้ว':'↕ เรียงลำดับ';$('pSortHint').hidden=!sorting;$('pList').classList.toggle('sorting',sorting);$('pList').innerHTML=prods.length?prods.map((p,i)=>`<div class="card"><img src="${esc(imgSrc(p.a))}" alt=""><span><b>${esc(p.name)}</b><small>${esc(p.cat)} · ${baht(p.price)}฿${p.kind==='share'?'/เดือน':''}${p.sold?(p.kind==='share'?' · เต็มแล้ว':' · SOLD OUT'):''}</small></span>${sorting?`<span class="acts mv"><button type="button" data-pm="top" data-i="${i}" ${i?'':'disabled'} aria-label="บนสุด">⤒</button><button type="button" data-pm="-1" data-i="${i}" ${i?'':'disabled'} aria-label="ขึ้น">▲</button><button type="button" data-pm="1" data-i="${i}" ${i<prods.length-1?'':'disabled'} aria-label="ลง">▼</button></span>`:`<span class="acts"><button type="button" data-pe="${esc(p.id)}">แก้ไข</button><button class="del" type="button" data-pd="${esc(p.id)}">ลบ</button></span>`}${conf===p.id?`<div class="conf" style="grid-column:1/-1">ลบชิ้นนี้ใช่มั้ยคะ? <button class="out" type="button" data-pn>ไม่ลบ</button><button class="out yes" type="button" data-py="${esc(p.id)}">ลบเลย</button></div>`:''}</div>`).join(''):'<p class="empty">ยังไม่มีสินค้าค่ะ</p>'}
+let sortT=null;
+async function saveSort(){const ch=prods.map((p,i)=>({p,i})).filter(({p,i})=>p.sort!==i);ch.forEach(({p,i})=>p.sort=i);if(!ch.length)return;
+ try{const rs=await Promise.all(ch.map(({p,i})=>sb.from('products').update({sort:i}).eq('id',p.id)));if(rs.some(r=>r.error))throw 0;toast('บันทึกลำดับแล้วค่ะ ✓')}catch(e){toast('บันทึกลำดับไม่สำเร็จ ลองอีกครั้งนะคะ')}}
+$('pSort').addEventListener('click',()=>{sorting=!sorting;conf=null;drawP();if(!sorting){clearTimeout(sortT);saveSort()}});
 $('pList').addEventListener('click',async e=>{const t=e.target;
+ const pm=t.closest('[data-pm]');if(pm){const i=+pm.dataset.i,[it]=prods.splice(i,1);const j=pm.dataset.pm==='top'?0:Math.max(0,Math.min(prods.length,i+(+pm.dataset.pm)));prods.splice(j,0,it);drawP();
+  const el=$('pList').children[j];if(el){el.classList.add('moved');el.scrollIntoView({block:'nearest',behavior:'smooth'})}clearTimeout(sortT);sortT=setTimeout(saveSort,700);return}
  const pe=t.closest('[data-pe]');if(pe){formP(prods.find(p=>p.id===pe.dataset.pe));return}
  const pd=t.closest('[data-pd]');if(pd){conf=pd.dataset.pd;drawP();return}
  if(t.closest('[data-pn]')){conf=null;drawP();return}
