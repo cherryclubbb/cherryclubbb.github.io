@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>หลังบ้าน cherryclub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fde4ec;--card:#fffafc;--ink:#6b2147;--soft:#a2557a;--hot:#ff7aa2;--blush:#ffd2e0;--lav:#e7ddff;--mint:#d3f3e4;--butter:#fff0bf;--peach:#ffe0d0}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans Thai",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Mitr,"Noto Sans Thai",sans-serif;font-weight:500;margin:0}
+main{max-width:520px;margin:0 auto;padding:0 16px 30px}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 18px;border-radius:20px;border:0;background:linear-gradient(180deg,#ffb7cc,#ff98b7);color:#fff;font:500 16px Mitr,sans-serif;text-decoration:none;text-shadow:0 1px 0 rgba(160,40,90,.25);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 4px 0 #f07ba0,0 8px 16px rgba(255,122,162,.25);transition:transform .12s,box-shadow .12s;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:translateY(3px) scale(.98);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 1px 0 #f07ba0}
+.btn.lav{background:linear-gradient(180deg,#efe8ff,#dccfff);color:#5b45a0;text-shadow:none;box-shadow:inset 0 2px 0 #fff,0 4px 0 #c3b2f2,0 8px 16px rgba(160,130,230,.2)}
+.btn.mint{background:linear-gradient(180deg,#e2f9ee,#c4efda);color:#23704a;text-shadow:none;box-shadow:inset 0 2px 0 #fff,0 4px 0 #9fdcbd,0 8px 16px rgba(80,180,130,.18)}
+.btn.cream{background:#fff;color:var(--hot);text-shadow:none;box-shadow:inset 0 0 0 2px var(--blush),0 4px 0 var(--blush)}
+.btn .i{width:20px;height:20px;flex:none}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.frame{position:relative;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#ffc3d6,#dccfff 50%,#c9f0dd) border-box;border:3px solid transparent;border-radius:26px;padding:18px 16px}
+.spark{position:absolute;font-size:18px;color:#ffb3c8;animation:tw 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes tw{50%{transform:scale(1.35) rotate(20deg);opacity:.6}}
+.field{display:grid;gap:6px;margin-bottom:12px}
+.field>span{font:500 14px Mitr,sans-serif}
+.inp{width:100%;min-height:48px;border:0;border-radius:16px;padding:10px 14px;font:16px "Noto Sans Thai",sans-serif;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--blush);outline:none;transition:box-shadow .2s}
+.inp:focus{box-shadow:inset 0 0 0 2px var(--hot),0 0 0 4px rgba(255,122,162,.15)}
+textarea.inp{min-height:80px;resize:vertical}
+.money{display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,var(--butter),var(--peach));border-radius:18px;padding:4px 6px 4px 14px;box-shadow:inset 0 0 0 2px #fff}
+.money b{font:600 18px Mitr,sans-serif;color:#d67a3a}
+.money input{flex:1;border:0;background:#fff;border-radius:14px;min-height:42px;padding:4px 12px;font:500 18px Mitr,sans-serif;color:var(--ink);outline:none;width:100%}
+.err{color:#e0457a;font-size:13px;margin:6px 0 0}.err:empty{display:none}
+.toast{position:fixed;left:50%;bottom:24px;z-index:90;transform:translate(-50%,40px);opacity:0;background:#fff;color:var(--ink);font:500 15px Mitr,sans-serif;padding:12px 18px;border-radius:20px;box-shadow:0 8px 24px rgba(160,40,90,.2);pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{animation:tst 3.4s ease forwards}
+@keyframes tst{10%,85%{transform:translate(-50%,0);opacity:1}100%{transform:translate(-50%,40px);opacity:0}}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+main{padding-top:18px;padding-bottom:60px}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.hd h1{font-size:22px}.hd small{color:var(--soft)}
+.out{border:0;border-radius:14px;padding:8px 12px;background:#fff;color:var(--soft);font:500 13px Mitr,sans-serif;box-shadow:0 3px 0 var(--blush)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#fff6f9;border-radius:20px;padding:5px;margin-bottom:14px;position:sticky;top:8px;z-index:5;box-shadow:0 6px 16px rgba(160,40,90,.08)}
+.tabs button{border:0;background:none;min-height:44px;border-radius:15px;font:500 14px Mitr,sans-serif;color:var(--soft)}
+.tabs button[aria-pressed=true]{background:linear-gradient(180deg,#ffa8c3,var(--hot));color:#fff;box-shadow:0 3px 0 #e0608a}
+.tabs em{font-style:normal;display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:#fff;color:var(--hot);font-size:12px;margin-left:4px;padding:0 5px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px;scrollbar-width:none}
+.chips button{flex:none;border:0;border-radius:999px;padding:8px 13px;font:500 13.5px Mitr,sans-serif;background:#fff;color:var(--soft);box-shadow:0 3px 0 var(--blush)}
+.chips button[aria-pressed=true]{background:var(--hot);color:#fff;box-shadow:0 3px 0 #e0608a}
+.card{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:#fff;border-radius:22px;padding:12px;margin-bottom:10px;box-shadow:0 3px 0 var(--blush);border:0;width:100%;text-align:left;animation:pop .3s backwards}
+.card img{width:58px;height:58px;border-radius:14px;object-fit:cover;background:var(--blush)}
+.card b{display:block;font:500 15px Mitr,sans-serif;line-height:1.3}.card small{color:var(--soft);display:block;line-height:1.4}
+.pill{border-radius:999px;padding:4px 10px;font:500 12px Mitr,sans-serif;white-space:nowrap}
+.s-new{background:var(--butter)}.s-paid{background:var(--mint)}.s-packing{background:var(--lav)}.s-shipped{background:#d8ecff}.s-received{background:var(--blush)}.s-cancelled{background:#eee;color:#999}
+.empty{text-align:center;color:var(--soft);padding:30px 0}
+.panel{position:fixed;inset:0;z-index:50;background:rgba(107,33,71,.28);display:grid;align-items:end}
+.panel .in{background:var(--card);border-radius:30px 30px 0 0;max-height:94vh;overflow:auto;padding:18px 16px 30px;animation:up .35s cubic-bezier(.3,1.3,.5,1);max-width:560px;width:100%;margin:0 auto}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+.ptop{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.ptop h2{font-size:20px}
+.x{border:0;width:40px;height:40px;border-radius:50%;background:var(--blush);font-size:18px}
+.box{background:#fff;border-radius:20px;padding:12px 14px;margin-bottom:10px;box-shadow:0 3px 0 var(--blush)}
+.box h3{font:500 14px Mitr,sans-serif;color:var(--soft);margin-bottom:4px}
+.box p{margin:0;white-space:pre-wrap}
+.box a{color:var(--hot)}
+.pics{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.pics a{display:block;border-radius:16px;overflow:hidden;aspect-ratio:3/4;background:var(--blush)}
+.pics img{width:100%;height:100%;object-fit:cover}
+.stg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.stg button{border:0;border-radius:14px;min-height:44px;font:500 13px Mitr,sans-serif;background:#fff;box-shadow:inset 0 0 0 2px var(--blush)}
+.stg button[aria-pressed=true]{background:var(--hot);color:#fff;box-shadow:0 3px 0 #e0608a}
+.mimgs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mimg{position:relative;aspect-ratio:1;border-radius:20px;background:linear-gradient(135deg,var(--blush),var(--lav));display:grid;place-items:center;text-align:center;font:500 14px Mitr,sans-serif;overflow:hidden;cursor:pointer}
+.mimg input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.mimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mimg .rm{position:absolute;top:6px;right:6px;z-index:2;border:0;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--hot)}
+.cc{display:flex;flex-wrap:wrap;gap:6px}
+.cc button{border:0;border-radius:999px;padding:8px 13px;font:500 14px Mitr,sans-serif;background:#fff;color:var(--soft);box-shadow:0 3px 0 var(--blush)}
+.cc button[aria-pressed=true]{background:var(--hot);color:#fff;box-shadow:0 3px 0 #e0608a}
+.acts{display:flex;gap:6px}.acts button{border:0;border-radius:14px;padding:8px 11px;font:500 13px Mitr,sans-serif;background:var(--lav)}
+.acts .del{background:var(--peach)}
+.login{max-width:380px;margin:12vh auto 0;text-align:center}
+.login .logo{width:120px;height:120px;border-radius:50%;margin-bottom:10px;animation:pop .5s}
+.login .frame{text-align:left}
+.conf{display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap;margin-top:8px;font:14px Mitr,sans-serif}
+.conf .yes{background:var(--hot);color:#fff}
+.anonb{display:inline-block;border-radius:999px;padding:2px 8px;font:500 12px Mitr,sans-serif;background:var(--lav);margin-left:4px}
+</style>
+</head>
+<body>
+<main>
+  <section id="vLogin" class="login" hidden>
+    <img class="logo" src="logo.webp" alt="cherryclub">
+    <h1 style="margin-bottom:14px">หลังบ้าน cherryclub 🍒</h1>
+    <form class="frame" id="fLogin">
+      <label class="field"><span>อีเมล</span><input class="inp" id="lEmail" type="email" autocomplete="username" required></label>
+      <label class="field"><span>รหัสผ่าน</span><input class="inp" id="lPass" type="password" autocomplete="current-password" required></label>
+      <button class="btn" type="submit" style="width:100%">เข้าสู่ระบบ</button>
+      <p class="err" id="lErr"></p>
+    </form>
+  </section>
+  <section id="vNoCfg" class="login" hidden><h1>ยังไม่ได้ใส่ค่า Supabase ใน config.js นะคะ 🥺</h1></section>
+  <section id="vApp" hidden>
+    <div class="hd"><div><h1>หลังบ้าน 🍒</h1><small id="me"></small></div><button class="out" type="button" id="bOut">ออกจากระบบ</button></div>
+    <div class="tabs" id="tabs"><button type="button" data-t="o" aria-pressed="true">คำสั่งซื้อ<em id="cO">0</em></button><button type="button" data-t="p" aria-pressed="false">สินค้า</button><button type="button" data-t="w" aria-pressed="false">ตามหาของ<em id="cW">0</em></button></div>
+    <div id="tabO"><div class="chips" id="oF"></div><div id="oList"></div></div>
+    <div id="tabP" hidden><button class="btn" type="button" id="pNew" style="width:100%;margin-bottom:14px">＋ เพิ่มสินค้าใหม่</button><div id="pList"></div></div>
+    <div id="tabW" hidden><div class="chips" id="wF"><button type="button" data-wf="open" aria-pressed="true">ยังไม่เจอ</button><button type="button" data-wf="done" aria-pressed="false">เจอแล้ว</button></div><div id="wList"></div></div>
+  </section>
+</main>
+<div class="panel" id="panel" hidden><div class="in" id="pin"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const baht=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2});
+const toast=t=>{const el=$('toast');el.textContent=t;el.classList.remove('on');void el.offsetWidth;el.classList.add('on')};
+const when=d=>new Date(d).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const CATS=['Lips','Blush','Cushion','Skincare','Body & Hair','Camera'];
+const STS=[['new','🧾 รอตรวจสลิป'],['paid','💸 ชำระแล้ว'],['packing','🎀 แพ็กของ'],['shipped','🚚 ส่งแล้ว'],['received','💗 ได้รับแล้ว'],['cancelled','✕ ยกเลิก']];
+const stName=s=>(STS.find(x=>x[0]===s)||[,s])[1];
+const CFG=window.CC_CONFIG||{};
+if(!CFG.url||!CFG.key||!window.supabase){$('vNoCfg').hidden=false;throw new Error('no config')}
+const sb=window.supabase.createClient(CFG.url,CFG.key);
+let orders=[],prods=[],wishes=[],oFilter='new',wFilter='open',tab='o';
+const imgSrc=v=>!v?'':/^https?:|^\//.test(v)?v:v;
+
+async function shrink(file){const url=URL.createObjectURL(file);try{const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
+ const sc=Math.min(1,1400/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*sc);c.height=Math.round(im.naturalHeight*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+ return await new Promise(ok=>c.toBlob(b=>ok(b||file),'image/jpeg',.86))}catch(e){return file}finally{URL.revokeObjectURL(url)}}
+async function upShop(file){const b=await shrink(file),path=`p/${Date.now().toString(36)}${Math.random().toString(36).slice(2,7)}.jpg`;const {error}=await sb.storage.from('shop').upload(path,b,{contentType:'image/jpeg'});if(error)throw error;return sb.storage.from('shop').getPublicUrl(path).data.publicUrl}
+async function signed(paths){paths=paths.filter(Boolean);if(!paths.length)return {};const {data}=await sb.storage.from('orders').createSignedUrls(paths,3600);const m={};(data||[]).forEach(d=>{if(d.signedUrl)m[d.path]=d.signedUrl});return m}
+
+/* auth */
+async function boot(){const {data:{session}}=await sb.auth.getSession();if(!session){$('vLogin').hidden=false;$('vApp').hidden=true;return}
+ $('vLogin').hidden=true;$('vApp').hidden=false;$('me').textContent=session.user.email;await Promise.all([loadO(),loadP(),loadW()])}
+$('fLogin').addEventListener('submit',async e=>{e.preventDefault();$('lErr').textContent='';const {error}=await sb.auth.signInWithPassword({email:$('lEmail').value.trim(),password:$('lPass').value});if(error){$('lErr').textContent='อีเมลหรือรหัสผ่านไม่ถูกนะคะ';return}boot()});
+$('bOut').addEventListener('click',async()=>{await sb.auth.signOut();location.reload()});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;$('tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('tabO').hidden=tab!=='o';$('tabP').hidden=tab!=='p';$('tabW').hidden=tab!=='w'});
+
+/* orders */
+async function loadO(){const {data,error}=await sb.from('orders').select('*').order('created_at',{ascending:false}).limit(500);if(error){toast('โหลดคำสั่งซื้อไม่ได้ ลองล็อกอินใหม่นะคะ');return}orders=data||[];drawO()}
+function drawO(){const cnt=s=>orders.filter(o=>o.status===s).length;$('cO').textContent=cnt('new');
+ $('oF').innerHTML=[['all','ทั้งหมด'],...STS].map(([k,n])=>`<button type="button" data-of="${k}" aria-pressed="${k===oFilter}">${n} ${k==='all'?orders.length:cnt(k)}</button>`).join('');
+ const list=oFilter==='all'?orders:orders.filter(o=>o.status===oFilter);
+ $('oList').innerHTML=list.length?list.map((o,i)=>`<button class="card" type="button" data-o="${o.id}" style="animation-delay:${Math.min(i,8)*40}ms"><span style="font-size:30px">${o.status==='new'?'🧾':'📦'}</span><span><b>${esc(o.code)} · ${baht(o.total)}฿</b><small>${o.x_account?'@'+esc(o.x_account)+(o.anonymous?' 🤫':''):'ไม่ได้ใส่แอค'} · ${esc(o.name)}</small><small>${when(o.created_at)}</small></span><span class="pill s-${o.status}">${stName(o.status)}</span></button>`).join(''):'<p class="empty">ยังไม่มีคำสั่งซื้อในหมวดนี้ค่ะ</p>'}
+$('oF').addEventListener('click',e=>{const b=e.target.closest('[data-of]');if(!b)return;oFilter=b.dataset.of;drawO()});
+$('oList').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b)openO(b.dataset.o)});
+let cur=null;
+async function openO(id){const o=orders.find(x=>x.id===id);if(!o)return;cur={...o};
+ $('pin').innerHTML=`<div class="ptop"><h2>${esc(o.code)}</h2><button class="x" type="button" data-close>✕</button></div>
+ <div class="box"><h3>สถานะ</h3><div class="stg">${STS.map(([k,n])=>`<button type="button" data-st="${k}" aria-pressed="${k===o.status}">${n}</button>`).join('')}</div>
+ <label class="field" style="margin:10px 0 0"><span>เลขพัสดุ</span><input class="inp" id="oTrk" value="${esc(o.tracking)}" autocomplete="off"></label>
+ <button class="btn" type="button" id="oSave" style="width:100%;margin-top:10px">บันทึกสถานะ</button></div>
+ <div class="box"><h3>สลิปโอน</h3><div class="pics" id="oSlip"><p>กำลังโหลดรูป...</p></div></div>
+ ${o.pics&&o.pics.length?`<div class="box"><h3>รูปที่ลูกค้าแนบมา</h3><div class="pics" id="oPics"></div></div>`:''}
+ <div class="box"><h3>แอค X</h3><p>${o.x_account?'@'+esc(o.x_account):'-'}${o.anonymous?'<span class="anonb">ไม่ประสงค์ออกนาม 🤫</span>':o.x_account?'<span class="anonb" style="background:var(--mint)">แสดงชื่อได้ 💕</span>':''}</p></div>
+ <div class="box"><h3>สินค้าที่สั่ง</h3><p>${esc(o.items)||'-'}</p><p style="margin-top:6px">ยอดสินค้า ${baht(o.amount)}฿ · ยอดรวม <b>${baht(o.total)}฿</b></p></div>
+ <div class="box"><h3>ที่อยู่จัดส่ง</h3><p>${esc(o.name)}\n<a href="tel:${esc(o.tel)}">${esc(o.tel)}</a>\n${esc(o.address)}</p><button class="out" type="button" id="oCopy" style="margin-top:8px">คัดลอกที่อยู่</button></div>
+ ${o.note?`<div class="box"><h3>หมายเหตุ</h3><p>${esc(o.note)}</p></div>`:''}
+ <p style="text-align:center;color:var(--soft);font-size:13px">สั่งเมื่อ ${when(o.created_at)}${o.received_at?' · ได้รับเมื่อ '+when(o.received_at):''}</p>`;
+ $('panel').hidden=false;document.body.style.overflow='hidden';
+ const m=await signed([o.slip,...(o.pics||[])]);const pic=p=>m[p]?`<a href="${esc(m[p])}" target="_blank" rel="noopener"><img src="${esc(m[p])}" alt=""></a>`:'';
+ if($('oSlip'))$('oSlip').innerHTML=o.slip?pic(o.slip)||'<p>เปิดรูปไม่ได้</p>':'<p>ไม่มีสลิป</p>';if($('oPics'))$('oPics').innerHTML=(o.pics||[]).map(pic).join('')}
+async function saveO(){const {error}=await sb.from('orders').update({status:cur.status,tracking:$('oTrk').value.trim(),updated_at:new Date().toISOString()}).eq('id',cur.id);
+ if(error){toast('บันทึกไม่สำเร็จ ลองอีกครั้งนะคะ');return}toast('บันทึกแล้วค่ะ ✓');const i=orders.findIndex(x=>x.id===cur.id);orders[i]={...orders[i],status:cur.status,tracking:$('oTrk').value.trim()};drawO()}
+
+/* products */
+async function loadP(){const {data}=await sb.from('products').select('*').order('sort').order('created_at',{ascending:false});prods=data||[];drawP()}
+let conf=null;
+function drawP(){$('pList').innerHTML=prods.length?prods.map(p=>`<div class="card"><img src="${esc(imgSrc(p.a))}" alt=""><span><b>${esc(p.name)}</b><small>${esc(p.cat)} · ${baht(p.price)}฿${p.sold?' · SOLD OUT':''}</small></span><span class="acts"><button type="button" data-pe="${esc(p.id)}">แก้ไข</button><button class="del" type="button" data-pd="${esc(p.id)}">ลบ</button></span>${conf===p.id?`<div class="conf" style="grid-column:1/-1">ลบชิ้นนี้ใช่มั้ยคะ? <button class="out" type="button" data-pn>ไม่ลบ</button><button class="out yes" type="button" data-py="${esc(p.id)}">ลบเลย</button></div>`:''}</div>`).join(''):'<p class="empty">ยังไม่มีสินค้าค่ะ</p>'}
+$('pList').addEventListener('click',async e=>{const t=e.target;
+ const pe=t.closest('[data-pe]');if(pe){formP(prods.find(p=>p.id===pe.dataset.pe));return}
+ const pd=t.closest('[data-pd]');if(pd){conf=pd.dataset.pd;drawP();return}
+ if(t.closest('[data-pn]')){conf=null;drawP();return}
+ const py=t.closest('[data-py]');if(py){const {error}=await sb.from('products').delete().eq('id',py.dataset.py);if(error){toast('ลบไม่สำเร็จ ลองอีกครั้งนะคะ');return}conf=null;toast('ลบแล้วค่ะ ✓');loadP()}});
+$('pNew').addEventListener('click',()=>formP(null));
+let ed=null;
+function formP(p){ed={...(p||{name:'',shade:'',note:'',cat:CATS[0],price:'',a:'',b:'',sold:false}),isNew:!p,fa:null,fb:null};const e=ed;
+ const slot=(k,l)=>`<label class="mimg" data-slot="${k}">${e[k]?`<img src="${esc(imgSrc(e[k]))}" alt=""><button class="rm" type="button" data-rm="${k}">✕</button>`:`<span>📷<br>${l}</span>`}<input type="file" accept="image/*" data-file="${k}"></label>`;
+ $('pin').innerHTML=`<div class="ptop"><h2>${e.isNew?'เพิ่มสินค้าใหม่ ✨':'แก้ไขสินค้า'}</h2><button class="x" type="button" data-close>✕</button></div>
+ <div class="field"><span>รูปสินค้า (รูปแรกจะโชว์หน้าการ์ด)</span><div class="mimgs">${slot('a','รูปแพ็กเกจ')}${slot('b','รูปสวอช (ไม่ใส่ก็ได้)')}</div></div>
+ <label class="field"><span>ชื่อสินค้า</span><input class="inp" data-f="name" value="${esc(e.name)}"></label>
+ <label class="field"><span>สี / เบอร์</span><input class="inp" data-f="shade" value="${esc(e.shade)}" placeholder="เช่น สี 05 DARE"></label>
+ <label class="field"><span>ราคา</span><span class="money"><b>฿</b><input data-f="price" inputmode="numeric" value="${esc(e.price)}"></span></label>
+ <div class="field"><span>หมวด</span><div class="cc">${CATS.map(c=>`<button type="button" data-cat="${esc(c)}" aria-pressed="${c===e.cat}">${esc(c)}</button>`).join('')}</div></div>
+ <label class="field"><span>รายละเอียด / สภาพ</span><textarea class="inp" data-f="note">${esc(e.note)}</textarea></label>
+ <div class="field"><span>สถานะ</span><div class="cc"><button type="button" data-sold="0" aria-pressed="${!e.sold}">พร้อมขาย 🍒</button><button type="button" data-sold="1" aria-pressed="${!!e.sold}">SOLD OUT</button></div></div>
+ <p class="err" id="fErr"></p><button class="btn" type="button" id="fSave" style="width:100%">บันทึก 🍒</button>`;
+ $('panel').hidden=false;document.body.style.overflow='hidden';$('pin').scrollTop=0}
+
+/* wishes */
+async function loadW(){const {data}=await sb.from('wishes').select('*').order('created_at',{ascending:false}).limit(300);wishes=data||[];drawW()}
+async function drawW(){$('cW').textContent=wishes.filter(w=>!w.done).length;const list=wishes.filter(w=>wFilter==='done'?w.done:!w.done);
+ const m=await signed(list.map(w=>w.pic));
+ $('wList').innerHTML=list.length?list.map(w=>`<div class="card">${m[w.pic]?`<a href="${esc(m[w.pic])}" target="_blank" rel="noopener"><img src="${esc(m[w.pic])}" alt=""></a>`:'<span style="font-size:30px">🪄</span>'}<span><b>${esc(w.item)}</b>${w.note?`<small>${esc(w.note)}</small>`:''}<small>${w.price?'ราคาในใจ '+esc(w.price)+'฿ · ':''}${w.x_account?'@'+esc(w.x_account)+(w.anonymous?' 🤫':''):'ไม่ได้ใส่แอค'} · ${when(w.created_at)}</small></span><span class="acts"><button type="button" data-wd="${w.id}">${w.done?'ยังไม่เจอ':'เจอแล้ว ✓'}</button></span></div>`).join(''):'<p class="empty">ไม่มีรายการค่ะ</p>'}
+$('wF').addEventListener('click',e=>{const b=e.target.closest('[data-wf]');if(!b)return;wFilter=b.dataset.wf;$('wF').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawW()});
+$('wList').addEventListener('click',async e=>{const b=e.target.closest('[data-wd]');if(!b)return;const w=wishes.find(x=>x.id===b.dataset.wd);const {error}=await sb.from('wishes').update({done:!w.done}).eq('id',w.id);if(error){toast('บันทึกไม่สำเร็จนะคะ');return}w.done=!w.done;drawW()});
+
+/* panel */
+const closeP=()=>{$('panel').hidden=true;document.body.style.overflow='';cur=null;ed=null};
+$('panel').addEventListener('click',async e=>{const t=e.target;
+ if(t===$('panel')||t.closest('[data-close]')){closeP();return}
+ const st=t.closest('[data-st]');if(st&&cur){cur.status=st.dataset.st;$('pin').querySelectorAll('[data-st]').forEach(b=>b.setAttribute('aria-pressed',b===st));return}
+ if(t.closest('#oSave')){saveO();return}
+ if(t.closest('#oCopy')&&cur){try{await navigator.clipboard.writeText(`${cur.name}\n${cur.tel}\n${cur.address}`);toast('คัดลอกที่อยู่แล้วค่ะ ✓')}catch(er){}return}
+ if(!ed)return;
+ const rm=t.closest('[data-rm]');if(rm){e.preventDefault();const k=rm.dataset.rm;ed[k]='';ed['f'+k]=null;const s=$('pin').querySelector(`[data-slot="${k}"]`);s.querySelector('img')?.remove();rm.remove();s.insertAdjacentHTML('afterbegin',`<span>📷<br>${k==='a'?'รูปแพ็กเกจ':'รูปสวอช (ไม่ใส่ก็ได้)'}</span>`);return}
+ const c=t.closest('[data-cat]');if(c){ed.cat=c.dataset.cat;$('pin').querySelectorAll('[data-cat]').forEach(b=>b.setAttribute('aria-pressed',b===c));return}
+ const so=t.closest('[data-sold]');if(so){ed.sold=so.dataset.sold==='1';$('pin').querySelectorAll('[data-sold]').forEach(b=>b.setAttribute('aria-pressed',b===so));return}
+ if(t.closest('#fSave')){const err=$('fErr'),price=Math.round(Number(String(ed.price).replace(/,/g,'')));
+  if(!String(ed.name).trim()){err.textContent='ใส่ชื่อสินค้าก่อนนะคะ';return}if(String(ed.price).trim()===''||!(price>=0)){err.textContent='ใส่ราคาเป็นตัวเลขนะคะ';return}if(!ed.a&&!ed.fa){err.textContent='ใส่รูปแพ็กเกจอย่างน้อย 1 รูปนะคะ';return}
+  const b=$('fSave');b.disabled=true;b.textContent='กำลังอัปโหลด...';
+  try{const a=ed.fa?await upShop(ed.fa):ed.a,bb=ed.fb?await upShop(ed.fb):ed.b;
+   const row={name:String(ed.name).trim(),shade:String(ed.shade||'').trim(),note:String(ed.note||'').trim(),cat:ed.cat,price,a,b:bb,sold:!!ed.sold};
+   const {error}=ed.isNew?await sb.from('products').insert({...row,sort:Math.min(0,...prods.map(p=>p.sort||0))-1}):await sb.from('products').update(row).eq('id',ed.id);if(error)throw error;
+   toast(ed.isNew?'เพิ่มสินค้าแล้วค่ะ ✨':'บันทึกแล้วค่ะ ✓');closeP();loadP()}
+  catch(er){err.textContent='บันทึกไม่สำเร็จ ลองอีกครั้งนะคะ';b.disabled=false;b.textContent='บันทึก 🍒'}}});
+$('panel').addEventListener('input',e=>{const f=e.target.dataset.f;if(f&&ed){ed[f]=e.target.value;$('fErr').textContent=''}});
+$('panel').addEventListener('change',e=>{const k=e.target.dataset.file;if(!k||!ed)return;const f=e.target.files[0];if(!f)return;ed['f'+k]=f;const s=$('pin').querySelector(`[data-slot="${k}"]`);s.querySelector('span')?.remove();s.querySelector('img')?.remove();s.querySelector('.rm')?.remove();
+ s.insertAdjacentHTML('afterbegin',`<img alt=""><button class="rm" type="button" data-rm="${k}">✕</button>`);s.querySelector('img').src=URL.createObjectURL(f)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('panel').hidden)closeP()});
+boot();
+}
+</script>
+</body>
+</html>

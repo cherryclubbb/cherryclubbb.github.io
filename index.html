@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>cherryclub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fde4ec;--card:#fffafc;--ink:#6b2147;--soft:#a2557a;--hot:#ff7aa2;--blush:#ffd2e0;--lav:#e7ddff;--mint:#d3f3e4;--butter:#fff0bf;--peach:#ffe0d0}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans Thai",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Mitr,"Noto Sans Thai",sans-serif;font-weight:500;margin:0}
+main{max-width:520px;margin:0 auto;padding:0 16px 30px}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 18px;border-radius:20px;border:0;background:linear-gradient(180deg,#ffb7cc,#ff98b7);color:#fff;font:500 16px Mitr,sans-serif;text-decoration:none;text-shadow:0 1px 0 rgba(160,40,90,.25);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 4px 0 #f07ba0,0 8px 16px rgba(255,122,162,.25);transition:transform .12s,box-shadow .12s;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:translateY(3px) scale(.98);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 1px 0 #f07ba0}
+.btn.lav{background:linear-gradient(180deg,#efe8ff,#dccfff);color:#5b45a0;text-shadow:none;box-shadow:inset 0 2px 0 #fff,0 4px 0 #c3b2f2,0 8px 16px rgba(160,130,230,.2)}
+.btn.mint{background:linear-gradient(180deg,#e2f9ee,#c4efda);color:#23704a;text-shadow:none;box-shadow:inset 0 2px 0 #fff,0 4px 0 #9fdcbd,0 8px 16px rgba(80,180,130,.18)}
+.btn.cream{background:#fff;color:var(--hot);text-shadow:none;box-shadow:inset 0 0 0 2px var(--blush),0 4px 0 var(--blush)}
+.btn .i{width:20px;height:20px;flex:none}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.frame{position:relative;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#ffc3d6,#dccfff 50%,#c9f0dd) border-box;border:3px solid transparent;border-radius:26px;padding:18px 16px}
+.spark{position:absolute;font-size:18px;color:#ffb3c8;animation:tw 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes tw{50%{transform:scale(1.35) rotate(20deg);opacity:.6}}
+.field{display:grid;gap:6px;margin-bottom:12px}
+.field>span{font:500 14px Mitr,sans-serif}
+.inp{width:100%;min-height:48px;border:0;border-radius:16px;padding:10px 14px;font:16px "Noto Sans Thai",sans-serif;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--blush);outline:none;transition:box-shadow .2s}
+.inp:focus{box-shadow:inset 0 0 0 2px var(--hot),0 0 0 4px rgba(255,122,162,.15)}
+textarea.inp{min-height:80px;resize:vertical}
+.money{display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,var(--butter),var(--peach));border-radius:18px;padding:4px 6px 4px 14px;box-shadow:inset 0 0 0 2px #fff}
+.money b{font:600 18px Mitr,sans-serif;color:#d67a3a}
+.money input{flex:1;border:0;background:#fff;border-radius:14px;min-height:42px;padding:4px 12px;font:500 18px Mitr,sans-serif;color:var(--ink);outline:none;width:100%}
+.err{color:#e0457a;font-size:13px;margin:6px 0 0}.err:empty{display:none}
+.toast{position:fixed;left:50%;bottom:24px;z-index:90;transform:translate(-50%,40px);opacity:0;background:#fff;color:var(--ink);font:500 15px Mitr,sans-serif;padding:12px 18px;border-radius:20px;box-shadow:0 8px 24px rgba(160,40,90,.2);pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{animation:tst 3.4s ease forwards}
+@keyframes tst{10%,85%{transform:translate(-50%,0);opacity:1}100%{transform:translate(-50%,40px);opacity:0}}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.pop{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;text-align:center;padding:30px 16px 18px;overflow:hidden}
+.sky span{position:absolute;font-size:20px;animation:fall linear infinite;top:-40px;opacity:.8;pointer-events:none}
+@keyframes fall{to{transform:translateY(460px) rotate(320deg)}}
+.logo{width:230px;height:230px;display:block;margin:0 auto;animation:bob 3.2s ease-in-out infinite;filter:drop-shadow(0 10px 18px rgba(255,122,162,.3))}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-2deg)}}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.chips span{background:#fff;border-radius:99px;padding:6px 14px;font:14px Mitr,sans-serif;box-shadow:0 3px 0 var(--blush)}
+.chips span:nth-child(2){background:var(--mint)}
+.tick{background:linear-gradient(90deg,var(--blush),var(--lav),var(--mint),var(--blush));color:var(--ink);overflow:hidden;white-space:nowrap;font-family:Mitr,sans-serif;padding:9px 0;transform:rotate(-2deg);margin:6px 0 22px}
+.tick div{display:inline-block;animation:mq 22s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<header class="hero">
+  <div class="sky" id="sky" aria-hidden="true"></div>
+  <h1 style="position:absolute;left:-9999px">cherryclub</h1>
+  <img class="logo" src="logo.webp" alt="cherryclub preloved things, new happy days">
+  <div class="chips"><span>🚚 ค่าส่ง 50.- ไม่บวกเพิ่ม</span><span>⚡ ส่งของไว</span></div>
+</header>
+<div class="tick" aria-hidden="true"><div id="tick"></div></div>
+
+<main>
+<style>
+.sec{margin-top:36px}
+.sub{font:500 22px Mitr,sans-serif;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.sub i{font-style:normal;display:inline-grid;place-items:center;width:38px;height:38px;border-radius:14px;background:#fff;font-size:18px;box-shadow:0 3px 0 var(--blush);transform:rotate(-6deg)}
+.lead{margin:0 0 14px;color:var(--soft);font-size:15px}
+.gacha{text-align:center;overflow:hidden;padding-top:22px}
+.snd{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--lav);font-size:18px;z-index:2}
+.mach{width:200px;margin:0 auto;display:block;overflow:visible}
+#globe{transform-origin:95px 80px}
+.go #globe{animation:shake .25s ease-in-out 6}
+@keyframes shake{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+.ball{transform-box:fill-box;transform-origin:center}
+.go .ball{animation:jig .18s ease-in-out infinite alternate}
+@keyframes jig{to{transform:translate(var(--dx),var(--dy))}}
+#knob{transform-origin:95px 172px;transition:transform 1.5s cubic-bezier(.3,.1,.2,1)}
+#cap{opacity:0}
+.drop #cap{animation:drop .6s cubic-bezier(.4,1.6,.6,1) forwards}
+@keyframes drop{0%{opacity:1;transform:translateY(-30px)}100%{opacity:1;transform:none}}
+.bulb{animation:blink 1.2s steps(1) infinite}
+.bulb:nth-of-type(even){animation-delay:.6s}
+@keyframes blink{50%{fill:#fff}}
+.go .bulb{animation-duration:.25s}
+.mach.bump{animation:bump .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump{30%{transform:scale(1.06,.92)}60%{transform:scale(.97,1.04)}}
+.stage{display:none;margin-top:14px}
+.stage.on{display:block;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.capsule{position:relative;width:120px;height:120px;border:0;background:none;padding:0;margin:0 auto;display:block;animation:wob 1s ease-in-out infinite}
+.capsule span{position:absolute;left:0;width:120px;height:60px;border:4px solid #6b2147;transition:transform .5s cubic-bezier(.3,1.4,.5,1),opacity .5s}
+.capsule .ct{top:0;border-radius:60px 60px 0 0;background:var(--cc,#ff8fb1);border-bottom-width:2px}
+.capsule .ct::after{content:"";position:absolute;left:22px;top:14px;width:22px;height:12px;border-radius:50%;background:#fff;opacity:.7;transform:rotate(-25deg)}
+.capsule .cb{bottom:0;border-radius:0 0 60px 60px;background:#fff;border-top-width:2px}
+.capsule.open{animation:none}
+.capsule.open .ct{transform:translate(-50px,-60px) rotate(-50deg);opacity:0}
+.capsule.open .cb{transform:translate(50px,50px) rotate(40deg);opacity:0}
+@keyframes wob{0%,100%{transform:rotate(0)}20%{transform:rotate(-10deg) translateY(-4px)}40%{transform:rotate(9deg)}60%{transform:rotate(-6deg) translateY(-2px)}80%{transform:rotate(4deg)}}
+.tapme{font:500 15px Mitr,sans-serif;color:var(--hot);margin:10px 0 0;animation:nudge 1.2s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(-4px)}}
+.hearts{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hearts i{position:absolute;bottom:20%;font-style:normal;font-size:20px;animation:rise 1.8s ease-out forwards}
+@keyframes rise{to{transform:translateY(-260px) scale(1.4);opacity:0}}
+.prize{display:none;margin-top:16px}
+.prize.on{display:block;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+.prize .pic{width:180px;aspect-ratio:1;margin:8px auto 12px;border-radius:24px;overflow:hidden;border:6px solid #fff;box-shadow:0 0 0 3px var(--blush),0 10px 20px rgba(255,122,162,.25);transform:rotate(-3deg)}
+.prize .pic img{width:100%;height:100%;object-fit:cover}
+.wow{font:600 22px Mitr,sans-serif;color:var(--hot);margin:0}
+.conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.conf i{position:absolute;top:45%;left:50%;width:9px;height:14px;border-radius:3px;animation:burst 1.2s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+</style>
+<section class="sec" aria-labelledby="g">
+  <h2 class="sub" id="g"><i aria-hidden="true">🎰</i>ตู้กาชาเชอร์รี่</h2>
+  <p class="lead">ไม่รู้จะเลือกอะไร ลองหมุนดูว่าวันนี้ได้ของชิ้นไหน</p>
+  <div class="frame gacha" id="gacha">
+    <span class="spark" style="left:14px;top:14px">✦</span><span class="spark" style="left:40px;top:120px;animation-delay:.8s">✧</span>
+    <button class="snd" id="snd" type="button" aria-label="ปิดเสียง">🔊</button>
+    <svg class="mach" id="mach" viewBox="0 0 190 250" aria-hidden="true">
+      <g id="globe">
+        <circle cx="95" cy="80" r="70" fill="#fff" stroke="#6b2147" stroke-width="4"/>
+        <circle class="ball" style="--dx:6px;--dy:-8px" cx="70" cy="70" r="16" fill="#ff8fb1"/>
+        <circle class="ball" style="--dx:-7px;--dy:6px" cx="110" cy="60" r="16" fill="#dccfff"/>
+        <circle class="ball" style="--dx:5px;--dy:7px" cx="95" cy="100" r="16" fill="#c4efda"/>
+        <circle class="ball" style="--dx:-6px;--dy:-6px" cx="125" cy="98" r="14" fill="#ffb7cc"/>
+        <circle class="ball" style="--dx:8px;--dy:-4px" cx="62" cy="104" r="13" fill="#ffe7a3"/>
+        <circle class="ball" style="--dx:-4px;--dy:8px" cx="92" cy="40" r="12" fill="#ff8fb1"/>
+        <circle cx="68" cy="52" r="8" fill="#fff" opacity=".8"/>
+      </g>
+      <rect x="35" y="140" width="120" height="80" rx="18" fill="#ffb7cc" stroke="#6b2147" stroke-width="4"/>
+      <circle class="bulb" cx="52" cy="150" r="4.5" fill="#ffe7a3"/><circle class="bulb" cx="72" cy="150" r="4.5" fill="#c4efda"/><circle class="bulb" cx="95" cy="150" r="4.5" fill="#dccfff"/><circle class="bulb" cx="118" cy="150" r="4.5" fill="#ffe7a3"/><circle class="bulb" cx="138" cy="150" r="4.5" fill="#c4efda"/><g id="knob"><circle cx="95" cy="172" r="16" fill="#fff" stroke="#6b2147" stroke-width="4"/><rect x="88" y="160" width="14" height="24" rx="5" fill="#6b2147"/></g>
+      <rect x="118" y="190" width="30" height="24" rx="6" fill="#6b2147"/>
+      <g id="cap"><circle cx="133" cy="232" r="14" fill="#c4efda" stroke="#6b2147" stroke-width="3"/><path d="M119 232a14 14 0 0 1 28 0z" fill="#ff8fb1" stroke="#6b2147" stroke-width="3"/></g>
+    </svg>
+    <button class="btn" id="spin" type="button" style="margin-top:6px">หมุนกาชา ✨</button>
+    <div class="stage" id="stage"><button class="capsule" id="capsule" type="button" aria-label="เปิดแคปซูล"><span class="ct"></span><span class="cb"></span></button><p class="tapme">แตะแคปซูลเพื่อเปิด 🎁</p></div>
+    <div class="prize" id="prize" aria-live="polite"></div>
+    <div class="hearts" id="hearts"></div>
+    <div class="conf" id="conf"></div>
+  </div>
+</section>
+
+<style>
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none}
+.cats button{flex:none;min-height:42px;border:0;background:#fff;border-radius:99px;padding:4px 16px;font:15px Mitr,sans-serif;box-shadow:0 3px 0 var(--blush);transition:transform .15s}
+.cats button[aria-pressed=true]{background:linear-gradient(180deg,#ffb7cc,#ff98b7);color:#fff;box-shadow:0 3px 0 #f07ba0}
+.cats button:active{transform:scale(.94)}
+.row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-behavior:smooth;padding:8px 16px 16px;margin:0 -16px;scrollbar-width:none;scroll-padding-inline:16px;-webkit-overflow-scrolling:touch}
+.row .card{transition:transform .35s cubic-bezier(.3,1.4,.5,1),box-shadow .3s;will-change:transform}
+.row .card.in{animation:cin .5s cubic-bezier(.3,1.5,.5,1) backwards}
+@keyframes cin{from{transform:translateX(40px) scale(.9);opacity:0}}
+.card{flex:0 0 160px;scroll-snap-align:start;position:relative;background:#fff;border-radius:24px;padding:8px;display:flex;flex-direction:column;box-shadow:0 6px 0 var(--blush);cursor:pointer;transition:transform .2s}
+.card:active{transform:scale(.97) rotate(-1deg)}
+.pic{position:relative;aspect-ratio:1;border:0;padding:0;background:var(--bg);width:100%;display:block;border-radius:18px;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.hint{position:absolute;right:6px;bottom:6px;background:rgba(255,255,255,.92);color:var(--ink);font:12px Mitr,sans-serif;border-radius:99px;padding:2px 9px}
+.meta{padding:8px 4px 2px;display:flex;flex-direction:column;flex:1}
+.meta h3{font:500 14px/1.3 Mitr,sans-serif}
+.meta p{margin:2px 0 8px;color:var(--soft);font-size:13px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.buy{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.price{font:600 19px Mitr,sans-serif;color:var(--hot)}
+.mini{min-height:38px;padding:4px 14px;border-radius:14px;font-size:14px}
+.sold .pic img{filter:grayscale(.6) brightness(1.12);opacity:.55}
+.sold-badge{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.sold-badge svg{width:64%;animation:wob 3.2s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(255,122,162,.35))}
+.sold-badge svg .ring,.soldbox svg .ring{transform-box:fill-box;transform-origin:center;animation:spinr 14s linear infinite}
+.sold-badge svg .tw,.soldbox svg .tw{animation:tw 1.6s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-6px) rotate(7deg)}}
+@keyframes spinr{to{transform:rotate(360deg)}}
+@keyframes tw{0%,100%{opacity:.2}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.sold-badge svg,.sold-badge svg .ring,.soldbox svg .ring{animation:none}}
+.gone{flex:1;text-align:center;font:600 13px Mitr,sans-serif;letter-spacing:2px;color:#fff;background:linear-gradient(90deg,#ffb7cc,#dccfff);border-radius:14px;padding:9px}
+.empty{text-align:center;color:var(--soft);padding:20px}
+</style>
+<section class="sec" aria-labelledby="s">
+  <h2 class="sub" id="s"><i aria-hidden="true">🛒</i>สินค้าพร้อมส่ง</h2>
+  <p class="lead">เลือกหมวด ปัดดูสินค้า แตะการ์ดเพื่อดูรายละเอียด</p>
+  <div class="cats" id="cats" role="group" aria-label="หมวดหมู่"></div>
+  <div id="grid"></div>
+</section>
+
+<style>
+.steps2{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 16px 12px;margin:0 -16px;scrollbar-width:none}
+.step{flex:0 0 138px;scroll-snap-align:start;border-radius:24px;padding:16px 12px 14px;text-align:center;box-shadow:inset 0 0 0 3px rgba(255,255,255,.7)}
+.step:nth-child(4n+1){background:var(--blush)}.step:nth-child(4n+2){background:var(--lav)}.step:nth-child(4n+3){background:var(--mint)}.step:nth-child(4n+4){background:var(--butter)}
+.step:nth-child(odd){transform:rotate(-2deg)}.step:nth-child(even){transform:rotate(2deg)}
+.step .n{width:44px;height:44px;margin:0 auto 6px;border-radius:50%;background:#fff;color:var(--hot);display:grid;place-items:center;font:600 20px Mitr,sans-serif;box-shadow:0 3px 0 rgba(0,0,0,.06)}
+.step b{display:block;font:500 15px Mitr,sans-serif}
+.step span{font-size:13px;color:var(--soft);line-height:1.35;display:block}
+.cc2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.flip{perspective:900px;height:178px}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:26px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;box-shadow:inset 0 0 0 3px rgba(255,255,255,.75),0 6px 0 rgba(0,0,0,.05)}
+.face.b{transform:rotateY(180deg);background:#fff}
+.flip.ln .face.f{background:linear-gradient(160deg,#e2f9ee,#c4efda)}
+.flip.xx .face.f{background:linear-gradient(160deg,#f2ecff,#dccfff)}
+.bub{width:52px;height:52px;border-radius:18px;background:#fff;display:grid;place-items:center;animation:bob 2.6s ease-in-out infinite;box-shadow:0 4px 0 rgba(0,0,0,.06)}
+.bub svg{width:28px;height:28px}
+.face b{font:600 17px Mitr,sans-serif}
+.face small{font-size:13px;color:var(--soft);margin-top:-4px}
+.face .acts{display:flex;gap:6px;margin-top:4px}
+.face .acts>*{min-height:36px;padding:4px 12px;border-radius:12px;font-size:13px}
+.face.b img{width:96px;height:96px;border-radius:10px;cursor:zoom-in}
+.face.b button.qz{border:0;background:none;padding:0}
+.lb{position:fixed;inset:0;z-index:95;display:grid;place-items:center;background:rgba(107,33,71,.4);padding:20px}
+.lb[hidden]{display:none}
+.lb figure{margin:0;width:min(78vw,290px);background:#fff;border-radius:30px;padding:18px 18px 14px;text-align:center;box-shadow:0 0 0 6px var(--blush),0 0 0 12px #fff,0 20px 40px rgba(107,33,71,.3);animation:pop .4s cubic-bezier(.3,1.6,.5,1);position:relative}
+.lb figure::before{content:"🍒";position:absolute;top:-22px;right:-12px;font-size:34px;transform:rotate(14deg)}
+.lb img{width:100%;display:block}
+.lb figcaption{font:500 15px Mitr,sans-serif;margin-top:6px}
+.face.b small{margin:0}
+.finder .more{display:none}
+.finder .more.on{display:block;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+.pick{position:relative;display:grid;place-items:center;min-height:96px;border-radius:20px;background:linear-gradient(135deg,var(--lav),var(--blush));color:var(--ink);font:15px Mitr,sans-serif;cursor:pointer;overflow:hidden;text-align:center}
+.pick input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.prev{position:relative;display:none;width:150px;margin:0 auto}
+.prev.on{display:block;animation:pop .35s}
+.prev img{width:150px;height:150px;object-fit:cover;border-radius:20px;border:5px solid #fff;box-shadow:0 0 0 3px var(--blush);transform:rotate(-2deg)}
+.prev button{position:absolute;top:-10px;right:-10px;width:36px;height:36px;border-radius:50%;border:0;background:#fff;color:var(--hot);font-size:18px;box-shadow:0 3px 0 var(--blush)}
+.pay .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);border-radius:18px;padding:5px;margin-bottom:14px}
+.pay .seg button{border:0;background:none;min-height:42px;border-radius:14px;font:500 15px Mitr,sans-serif;color:var(--soft)}
+.pay .seg button[aria-pressed=true]{background:#fff;color:var(--hot);box-shadow:0 3px 0 var(--blush)}
+.bar{display:flex;gap:6px;margin-bottom:16px}
+.bar span{flex:1;height:8px;border-radius:99px;background:var(--bg)}
+.bar span.on{background:linear-gradient(90deg,#ffb7cc,#dccfff)}
+.sum{display:grid;gap:10px;margin-bottom:14px}
+.cell{display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:20px;padding:10px 14px}
+.cell:nth-child(1){background:var(--blush)}.cell:nth-child(2){background:var(--mint)}
+.cell>span:first-child{font:500 15px Mitr,sans-serif;flex:none}
+.cell .money{flex:1;max-width:62%;background:#fff}
+.cell strong{font:600 20px Mitr,sans-serif}
+.cell.tot{background:linear-gradient(135deg,#ffb7cc,#dccfff);color:#fff}
+.cell.tot strong{font-size:26px;text-shadow:0 2px 0 rgba(160,40,90,.2)}
+.bill{text-align:center;background:linear-gradient(135deg,var(--blush),var(--lav));border-radius:24px;padding:18px 14px;margin-bottom:12px}
+.bill p{margin:0;font:500 18px Mitr,sans-serif}
+.bill .amt{font:600 34px Mitr,sans-serif;color:var(--hot);margin:4px 0;text-shadow:0 2px 0 #fff}
+.acct{display:flex;align-items:center;gap:12px;width:100%;border:0;background:#fff;border-radius:22px;padding:12px 14px;text-align:left;box-shadow:inset 0 0 0 3px var(--lav),0 4px 0 var(--lav);transition:transform .15s}
+.acct:active{transform:scale(.97)}
+.acct .bk{flex:none;width:46px;height:46px;border-radius:16px;background:var(--lav);color:#5b45a0;display:grid;place-items:center;font:600 13px Mitr,sans-serif}
+.acct b{display:block;font:600 18px Mitr,sans-serif;letter-spacing:.5px;white-space:nowrap}
+.acct small{font-size:12px;color:var(--soft)}
+.acct em{margin-left:auto;font-style:normal;font:13px Mitr,sans-serif;background:var(--mint);color:#23704a;border-radius:12px;padding:6px 10px;white-space:nowrap}
+.thx{text-align:center;color:var(--soft);font-size:14px;margin:12px 0 14px}
+.qr{display:grid;place-items:center;width:200px;margin:0 auto 14px;background:#fff;border-radius:22px;padding:12px;box-shadow:inset 0 0 0 3px var(--blush)}
+.qr img,.qr canvas{width:100%!important;height:auto!important}
+.faq details{background:#fff;border-radius:20px;padding:0 16px;margin-bottom:10px;box-shadow:0 4px 0 var(--blush)}
+.faq details:nth-child(even){box-shadow:0 4px 0 var(--lav)}
+.faq summary{list-style:none;cursor:pointer;min-height:54px;display:flex;align-items:center;justify-content:space-between;font:500 16px Mitr,sans-serif}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--bg);color:var(--hot);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 14px;color:var(--soft);font-size:15px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:26px 16px 40px}
+.bye{font:500 18px Mitr,sans-serif;color:var(--ink);margin:0 0 4px}
+</style>
+<section class="sec" aria-labelledby="hw">
+  <h2 class="sub" id="hw"><i aria-hidden="true">🛍</i>วิธีการสั่งซื้อ</h2>
+  <div class="steps2">
+    <div class="step"><div class="n">1</div><b>เลือกของ</b><span>แตะการ์ดสินค้าที่ชอบ</span></div>
+    <div class="step"><div class="n">2</div><b>จิ้มซื้อเลย</b><span>เลือกทาง LINE หรือ X</span></div>
+    <div class="step"><div class="n">3</div><b>ส่งข้อความ</b><span>วางข้อความที่คัดลอกให้แล้ว</span></div>
+    <div class="step"><div class="n">4</div><b>ชำระเงิน</b><span>ใส่ยอดในช่องด้านล่าง</span></div>
+    <div class="step"><div class="n">5</div><b>ส่งสลิป + ที่อยู่</b><span>รอรับของได้เลย</span></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="l">
+  <h2 class="sub" id="l"><i aria-hidden="true">💬</i>ช่องทางการติดต่อ</h2>
+  <p class="lead">ทักมาคุยกันได้เลยนะคะ</p>
+  <div class="cc2">
+    <div class="flip ln" id="fLine"><div class="in">
+      <div class="face f"><span class="bub"><svg viewBox="0 0 24 24" fill="#23704a" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg></span><b>LINE</b><small>@521uhxyx</small>
+        <div class="acts"><a class="btn mint" href="https://lin.ee/w3Z7IV6">เพิ่มเพื่อน</a><button class="btn cream" type="button" data-flip>QR</button></div></div>
+      <div class="face b"><button class="qz" type="button" data-zoom aria-label="ขยาย QR"><img src="line-qr.png" alt="QR code เพิ่มเพื่อน LINE cherryclub"></button><small>แตะ QR เพื่อขยาย</small><button class="btn cream" type="button" data-flip style="min-height:34px;padding:2px 12px;font-size:13px">↺ กลับ</button></div>
+    </div></div>
+    <div class="flip xx"><div class="in">
+      <div class="face f"><span class="bub"><svg viewBox="0 0 24 24" fill="#5b45a0" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></span><b>X</b><small>@ppjkm327</small>
+        <div class="acts"><a class="btn lav" href="https://x.com/ppjkm327">ทักเลย</a></div></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="wh">
+  <h2 class="sub" id="wh"><i aria-hidden="true">🔎</i>ตามหาของ</h2>
+  <p class="lead">กำลังตามหาอะไรอยู่ บอกเราได้เลย เจอเมื่อไหร่จะทักกลับไปนะคะ</p>
+  <div class="frame finder">
+    <span class="spark" style="right:16px;top:-12px">✦</span>
+    <label class="field"><span>ชื่อสินค้า</span><input class="inp" id="wName" autocomplete="off"></label>
+    <div class="more" id="wMore">
+      <label class="field"><span>รายละเอียด</span><textarea class="inp" id="wNote"></textarea></label>
+      <div class="field"><span>รูปสินค้า</span>
+        <label class="pick" id="wPick">📷 แตะเพื่อแนบรูป<input type="file" accept="image/*" id="wImg"></label>
+        <div class="prev" id="wPrev"><img id="wPrevI" alt="รูปที่แนบ"><button type="button" id="wDel" aria-label="ลบรูป">✕</button></div>
+      </div>
+      <label class="field"><span>กระซิบราคาในใจ 🤫</span><span class="money"><b>฿</b><input id="wPrice" inputmode="numeric" autocomplete="off"></span></label>
+      <div class="whoS" data-whoslot></div>
+      <button class="btn" type="button" id="wSend" style="width:100%" hidden>ส่งให้ cherryclub 🪄</button>
+      <div id="wDone" class="done" hidden><b>ร้านได้รับแล้วนะคะ 💖</b><p>เจอเมื่อไหร่จะทักกลับไปน้า อยากคุยเพิ่มทักมาได้เลย</p></div>
+      <div class="two" id="wChat"><a class="btn mint" data-send="line" data-ch="line" href="https://lin.ee/w3Z7IV6">LINE_I ส่งทาง LINE</a><a class="btn lav" data-send="x" data-ch="x" href="https://x.com/ppjkm327">X_I ส่งทาง X</a></div>
+      <p class="err" id="wErr"></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="ph">
+  <h2 class="sub" id="ph"><i aria-hidden="true">💸</i>ชำระเงิน</h2>
+  <p class="lead">ใส่ยอดสินค้า แล้วทำตามขั้นตอนได้เลยค่ะ</p>
+  <div class="frame pay" id="pay">
+    <div class="seg" id="pMode"><button type="button" aria-pressed="true" data-m="pay">ชำระเงิน</button><button type="button" aria-pressed="false" data-m="slip">แนบสลิป</button></div>
+    <div class="bar" id="pBar"></div>
+    <div data-p="1">
+      <div class="sum">
+        <label class="cell"><span>ยอดสินค้า</span><span class="money"><b>฿</b><input id="pAmt" inputmode="decimal" autocomplete="off"></span></label>
+        <div class="cell"><span>ค่าส่ง</span><strong>50฿</strong></div>
+        <div class="cell tot"><span>ยอดรวมทั้งหมด</span><strong id="pTot">50฿</strong></div>
+      </div>
+      <button class="btn" type="button" data-next style="width:100%">ไปต่อกันเลย →</button>
+    </div>
+    <div data-p="2" hidden>
+      <div class="bill"><p>🎀 ขออนุญาตแจ้งยอดโอนนะคับ 🎀</p><p class="amt" id="pShow"></p></div>
+      <div class="qr" id="pQr" hidden></div>
+      <button class="acct" type="button" id="pAcct"><span class="bk">SCB</span><span><small>ไทยพาณิชย์</small><b id="pNo"></b></span><em id="pCopy">แตะคัดลอก</em></button>
+      <p class="thx">โอนแล้วส่งสลิป + แจ้งชื่อ ที่อยู่ เบอร์โทรได้เลยน้า ขอบคุณค่ะ 💖</p>
+      <div class="two"><button class="btn cream" type="button" data-back>← ย้อนกลับ</button><button class="btn" type="button" data-next>โอนแล้ว →</button></div>
+    </div>
+    <div data-p="3" hidden>
+      <div class="field"><span>แนบสลิปการโอน</span>
+        <label class="pick" id="sPick">🧾 แตะเพื่อแนบสลิป<input type="file" accept="image/*" id="sImg"></label>
+        <div class="prev" id="sPrev"><img id="sPrevI" alt="สลิปที่แนบ"><button type="button" id="sDel" aria-label="ลบสลิป">✕</button></div>
+      </div>
+      <div class="two"><button class="btn cream" type="button" data-back>← ย้อนกลับ</button><button class="btn" type="button" data-next>ถัดไป →</button></div>
+    </div>
+    <div data-p="4" hidden>
+      <p class="lead">ขอข้อมูลสำหรับจัดส่งหน่อยนะคะ</p>
+      <div class="whoS" data-whoslot></div>
+      <label class="field"><span>สินค้าที่สั่ง</span><textarea class="inp" id="aItems" style="min-height:60px" placeholder="เช่น BWB Blush Stick สี 05"></textarea></label>
+      <div class="field"><span>รูปเพิ่มเติม (ถ้ามี)</span>
+        <label class="pick" id="xPick">📷 แตะเพื่อแนบรูป<input type="file" accept="image/*" id="xImg"></label>
+        <div class="prev" id="xPrev"><img id="xPrevI" alt="รูปที่แนบ"><button type="button" id="xDel" aria-label="ลบรูป">✕</button></div>
+      </div>
+      <label class="field"><span>ชื่อผู้รับ</span><input class="inp" id="aName" autocomplete="name"></label>
+      <label class="field"><span>เบอร์โทร</span><input class="inp" id="aTel" inputmode="tel" autocomplete="tel"></label>
+      <label class="field"><span>ที่อยู่</span><textarea class="inp" id="aAddr" autocomplete="street-address"></textarea></label>
+      <label class="field"><span>หมายเหตุ</span><textarea class="inp" id="aNote" style="min-height:60px"></textarea></label>
+      <a class="btn" id="pSend" data-ch="line" href="https://lin.ee/w3Z7IV6" style="width:100%">ส่งให้ cherryclub 🍒</a>
+      <button class="btn" type="button" id="pSubmit" style="width:100%" hidden>ส่งคำสั่งซื้อ 🍒</button>
+      <button class="btn cream" type="button" data-back style="width:100%;margin-top:12px">← ย้อนกลับ</button>
+    </div>
+    <div data-p="5" hidden>
+      <div class="done big"><span class="em">💖</span><b>ได้รับคำสั่งซื้อแล้วค่ะ</b><p>รหัสคำสั่งซื้อของคุณ</p><button class="code" type="button" id="oCode"></button><small>แตะรหัสเพื่อคัดลอก · เก็บไว้เช็กสถานะนะคะ</small></div>
+      <a class="btn mint" id="oLine" data-ch="line" href="https://lin.ee/w3Z7IV6" style="width:100%">LINE_I แจ้งร้านทาง LINE</a>
+      <a class="btn lav" id="oTrack" href="#tk" style="width:100%;margin-top:12px">📦 ดูสถานะคำสั่งซื้อ</a>
+    </div>
+    <p class="err" id="pErr"></p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="tkh" id="tk">
+  <h2 class="sub" id="tkh"><i aria-hidden="true">📦</i>เช็กสถานะคำสั่งซื้อ</h2>
+  <p class="lead">ใส่รหัสคำสั่งซื้อกับเบอร์โทร 4 ตัวท้ายได้เลยค่ะ</p>
+  <div class="frame track">
+    <div class="mine" id="tMine"></div>
+    <div class="two"><label class="field"><span>รหัสคำสั่งซื้อ</span><input class="inp" id="tCode" autocomplete="off" autocapitalize="characters" placeholder="CHxxxxx"></label><label class="field"><span>เบอร์ 4 ตัวท้าย</span><input class="inp" id="tTel" inputmode="numeric" maxlength="4" autocomplete="off"></label></div>
+    <button class="btn" type="button" id="tGo" style="width:100%">เช็กเลย 🔍</button>
+    <p class="err" id="tErr"></p>
+    <div id="tOut"></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="byh" id="by" hidden>
+  <h2 class="sub" id="byh"><i aria-hidden="true">💗</i>ลูกค้าใจดีของเรา</h2>
+  <p class="lead">ขอบคุณทุกคนที่มาอุดหนุน cherryclub นะคะ</p>
+  <div class="buyers" id="byList"></div>
+</section>
+
+<section class="sec" aria-labelledby="fh">
+  <h2 class="sub" id="fh"><i aria-hidden="true">❓</i>คำถามที่พบบ่อย</h2>
+  <div class="faq" style="margin-top:12px">
+    <details><summary>ค่าส่งเท่าไหร่</summary><p>ค่าส่ง 50 บาท ไม่บวกเพิ่มค่ะ</p></details>
+    <details><summary>สภาพสินค้าเป็นยังไง</summary><p>สามารถทักมาขอดูรูปเพิ่มเติมได้เลยนะคะ 💌</p></details>
+    <details><summary>ชำระเงินยังไง</summary><p>ใส่ยอดสินค้าในช่องชำระเงิน ระบบจะบวกค่าส่งให้ โอนเข้า SCB แล้วส่งสลิปพร้อมที่อยู่มาทาง LINE ได้เลยค่ะ</p></details>
+    <details><summary>ขอต่อราคาได้มั้ย</summary><p>ได้เลยค่ะ 🥺 กดปุ่ม "ขอลดหน่อยได้มั้ย" ในหน้าสินค้า แล้วกระซิบราคาในใจมาได้เลย เดี๋ยวเราคุยกันน้า</p></details>
+  </div>
+</section>
+</main>
+<footer><p class="bye">ขอบคุณที่แวะมาหา cherryclub นะคะ 🍒</p>ขอให้วันนี้เป็นวันน่ารัก ๆ ของคุณนะ ♡</footer>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(107,33,71,.35)}
+.sheet[hidden]{display:none}
+.panel{background:var(--card);width:100%;max-width:520px;max-height:92vh;overflow-y:auto;border-radius:30px 30px 0 0;padding:10px 16px calc(22px + env(safe-area-inset-bottom));animation:up .3s cubic-bezier(.2,.9,.3,1)}
+@keyframes up{from{transform:translateY(60%)}}
+.grab{width:46px;height:5px;border-radius:99px;background:var(--blush);margin:0 auto 10px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.tag{font:13px Mitr,sans-serif;background:var(--lav);color:#5b45a0;border-radius:99px;padding:3px 12px}
+.x{width:42px;height:42px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:18px}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;border-radius:24px;scrollbar-width:none}
+.gal figure{flex:0 0 100%;margin:0;scroll-snap-align:start;position:relative}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:24px;display:block}
+.gal figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);font:13px Mitr,sans-serif;border-radius:99px;padding:2px 12px}
+.dots{display:flex;justify-content:center;gap:6px;margin:10px 0 4px}
+.dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:var(--blush)}
+.dots button[aria-current=true]{background:var(--hot);width:22px;border-radius:99px}
+.panel h2{margin:10px 0 2px;font-size:22px;line-height:1.25}
+.sh{margin:0;color:var(--soft)}
+.note{margin:12px 0;background:linear-gradient(135deg,var(--butter),var(--peach));border-radius:20px;padding:12px 14px;font-size:15px;display:flex;gap:8px}
+.pr{display:flex;align-items:center;justify-content:space-between;margin:6px 0 14px;background:#fff;border-radius:20px;padding:10px 16px;box-shadow:inset 0 0 0 3px var(--blush)}
+.pr span{font:15px Mitr,sans-serif;color:var(--soft)}
+.pr b{font:600 22px Mitr,sans-serif;color:var(--hot)}
+.duo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px}
+.duo .btn{padding:10px 8px;font-size:15px}
+.drawer{display:none;margin-top:12px;border-radius:24px;padding:14px;background:linear-gradient(135deg,#fff4f8,#f4efff)}
+.drawer.on{display:block;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+.drawer p{margin:0 0 10px;font:500 15px Mitr,sans-serif;text-align:center}
+.who{margin-bottom:12px;padding-bottom:12px;border-bottom:2px solid #fde4ec}
+.anon{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.anon button{border:0;border-radius:18px;padding:11px 4px;font:500 13px Mitr,sans-serif;color:var(--soft);background:#fff;box-shadow:0 3px 0 var(--blush);transition:.2s}
+.anon button[aria-pressed=true]{color:#fff;background:linear-gradient(180deg,#ffa8c3,var(--hot));box-shadow:0 3px 0 #e0608a;transform:translateY(-1px)}
+.soldbox{text-align:center;border-radius:24px;padding:20px 14px;background:linear-gradient(135deg,var(--blush),var(--lav));margin:12px 0}
+.soldbox svg{width:100px;display:block;margin:0 auto 4px;animation:wob 3.2s ease-in-out infinite}
+.soldbox p{margin:0;font:15px Mitr,sans-serif}
+.own{margin-top:18px;border-radius:24px;padding:14px;background:var(--mint);display:grid;gap:10px}
+.own b{font:500 15px Mitr,sans-serif}
+.own .tog{min-height:48px;border:0;border-radius:16px;font:500 15px Mitr,sans-serif;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.06)}
+.own .tog[aria-pressed=true]{background:var(--hot);color:#fff}
+.shine{overflow:hidden;animation:nud 2.4s ease-in-out infinite}
+.shine::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);animation:sh 2.4s ease-in-out infinite}
+@keyframes sh{60%,100%{left:130%}}
+@keyframes nud{0%,70%,100%{transform:none}80%{transform:scale(1.04) rotate(-1deg)}90%{transform:scale(.98)}}
+
+.mgr-fab{position:fixed;right:14px;bottom:18px;z-index:40;border:0;border-radius:999px;padding:12px 18px;font:500 15px Mitr,sans-serif;color:#fff;background:linear-gradient(180deg,#ffa8c3,var(--hot));box-shadow:0 4px 0 #e0608a,0 10px 24px rgba(255,122,162,.35);animation:bob 3s ease-in-out infinite}
+.mgr{position:fixed;inset:0;z-index:60;background:rgba(107,33,71,.28);display:grid;align-items:end}
+.mgr .mp{background:var(--card);border-radius:30px 30px 0 0;max-height:92vh;overflow:auto;padding:18px 16px 28px;animation:up .35s cubic-bezier(.3,1.3,.5,1)}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+.mgr h2{margin:0 0 4px;font:600 21px Mitr,sans-serif}
+.mgr .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.mgr .x{border:0;width:40px;height:40px;border-radius:50%;background:var(--blush);font-size:18px;color:var(--ink)}
+.mrow{display:grid;grid-template-columns:58px 1fr auto;gap:10px;align-items:center;padding:10px;border-radius:20px;background:#fff;box-shadow:0 3px 0 var(--blush);margin-bottom:10px}
+.mrow img{width:58px;height:58px;border-radius:14px;object-fit:cover}
+.mrow b{display:block;font:500 15px Mitr,sans-serif;line-height:1.25}
+.mrow small{color:var(--soft)}
+.mrow .acts{display:flex;gap:6px}
+.mrow .acts button,.mconf button{border:0;border-radius:14px;padding:8px 11px;font:500 13px Mitr,sans-serif;background:var(--lav);color:var(--ink)}
+.mrow .acts .del{background:var(--peach)}
+.mconf{grid-column:1/-1;display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap;font:14px Mitr,sans-serif}
+.mconf .yes{background:var(--hot)!important;color:#fff!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:0;border-radius:999px;padding:8px 13px;font:500 14px Mitr,sans-serif;background:#fff;color:var(--soft);box-shadow:0 3px 0 var(--blush)}
+.chips button[aria-pressed=true]{background:var(--hot);color:#fff;box-shadow:0 3px 0 #e0608a}
+.mimgs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mimg{position:relative;aspect-ratio:1;border-radius:20px;background:linear-gradient(135deg,var(--blush),var(--lav));display:grid;place-items:center;text-align:center;font:500 14px Mitr,sans-serif;color:var(--ink);overflow:hidden;cursor:pointer}
+.mimg input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.mimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mimg .rm{position:absolute;top:6px;right:6px;z-index:2;border:0;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--hot);font-size:14px}
+.mbar{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:6px}
+.merr{color:#d9467a;font:14px Mitr,sans-serif;min-height:1em;margin:6px 0 0}
+
+.whoS .who{border:0;padding:0;margin:0}
+.done{text-align:center;border-radius:24px;padding:16px;background:linear-gradient(135deg,var(--blush),var(--lav));margin:6px 0 12px;animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
+.done b{font:600 18px Mitr,sans-serif;display:block}.done p{margin:4px 0;color:var(--soft)}
+.done.big .em{font-size:44px;display:block;animation:bob 2s ease-in-out infinite}
+.code{border:0;border-radius:18px;background:#fff;padding:10px 20px;font:600 26px Mitr,sans-serif;letter-spacing:3px;color:var(--hot);box-shadow:0 4px 0 var(--blush);margin:6px 0}
+.done small{display:block;color:var(--soft)}
+.track .two{grid-template-columns:3fr 2fr}
+.mine{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.mine button{border:0;border-radius:999px;padding:6px 12px;font:500 13px Mitr,sans-serif;background:var(--butter);color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:16px 0 10px;position:relative}
+.steps::before{content:"";position:absolute;left:12%;right:12%;top:24px;height:6px;border-radius:9px;background:#f6e3ec}
+.steps i{position:absolute;left:12%;top:24px;height:6px;border-radius:9px;background:linear-gradient(90deg,var(--hot),#c9a8ff);transition:width .8s cubic-bezier(.3,1.2,.5,1)}
+.st{position:relative;text-align:center;font:500 12.5px Mitr,sans-serif;color:#c9a3b6}
+.st span{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 6px;border-radius:50%;background:#fff;font-size:24px;box-shadow:0 3px 0 #f6e3ec;filter:grayscale(1);opacity:.55;transition:.4s}
+.st.on{color:var(--ink)}.st.on span{filter:none;opacity:1;box-shadow:0 3px 0 var(--blush)}
+.st.now span{background:linear-gradient(180deg,#ffd2e0,#fff);animation:bob 1.6s ease-in-out infinite}
+.tinfo{border-radius:20px;background:#fff;padding:12px 14px;margin:8px 0;box-shadow:0 3px 0 var(--blush);font-size:14px}
+.tinfo b{font:500 15px Mitr,sans-serif}
+.buyers{display:flex;flex-wrap:wrap;gap:8px}
+.buyers span{border-radius:999px;padding:8px 14px;background:#fff;font:500 14px Mitr,sans-serif;color:var(--ink);box-shadow:0 3px 0 var(--blush);animation:pop .4s backwards}
+.buyers span:nth-child(3n+2){background:var(--lav)}.buyers span:nth-child(3n){background:var(--mint)}
+</style>
+<div class="lb" id="lb" hidden><figure><img src="line-qr.png" alt="QR code เพิ่มเพื่อน LINE cherryclub"><figcaption>LINE @521uhxyx</figcaption></figure></div>
+<script type="application/json" id="cc-data">[{"id": "getbeaute-always-you", "name": "GetBeaute Blush Stick", "shade": "สี Always You · ชมพูโรสโกลว์", "note": "สีละมุนมาก เผื่อใครอยากลอง", "cat": "Blush", "price": 150, "a": "p1.jpg", "b": "p2.jpg", "sold": false}, {"id": "bwb-05-dare", "name": "BWB Blush Stick", "shade": "สี 05 DARE", "note": "ทิ้งไว้สักพักสีละมุนมาก ลดได้", "cat": "Blush", "price": 200, "a": "bwb-a.jpg", "sold": false, "b": "bwb-b.jpg"}, {"id": "colorkey-lip-m01", "name": "Color Key ลิป", "shade": "สี M01", "note": "เนื้อฟุ้งๆ ละมุน สวยมาก", "cat": "Lips", "price": 150, "a": "ckm01-a.jpg", "b": "ckm01-b.jpg", "sold": false}, {"id": "sasi-pudding", "name": "Sasi Cuddle Joy Blur Pudding", "shade": "ลิปเนื้อนุ่ม โทนอมส้ม", "note": "สายลิปอมส้มจัดห้ามพลาด", "cat": "Lips", "price": 30, "a": "sasi-a.jpg", "b": "sasi-b.jpg", "sold": false}, {"id": "kate-04", "name": "KATE ลิปสติก", "shade": "สี 04 Pumpkin Wine", "note": "เนื้อดี ค่อนข้างทน", "cat": "Lips", "price": 100, "a": "kate-a.jpg", "b": "kate-b.jpg", "sold": false}, {"id": "timephoria-003", "name": "Time Phoria ลิปกด", "shade": "เบอร์ 003 Pinkish Dawn", "note": "มี 2 แท่ง ราคาต่อแท่ง", "cat": "Lips", "price": 70, "a": "timephoria-a.jpg", "sold": false, "b": "tp003-b.jpg"}, {"id": "timephoria-009", "name": "Time Phoria ลิปกด", "shade": "เบอร์ 009 Ruby Dew", "note": "มี 1 แท่ง", "cat": "Lips", "price": 70, "a": "timephoria-a.jpg", "sold": false, "b": "tp009-b.jpg"}, {"id": "loreal-220", "name": "L'Oréal Infallible Laque Resistance", "shade": "สี 220 Paris Sunset", "note": "ลองทาไปแค่ 2 รอบ", "cat": "Lips", "price": 100, "a": "loreal-a.jpg", "sold": false, "b": "loreal-b.jpg"}, {"id": "babyglam", "name": "Baby Glam ลิป", "shade": "สี Orange 02", "note": "ซื้อมาผิดสี", "cat": "Lips", "price": 170, "a": "babyglam-a.jpg", "sold": false, "b": "babyglam-b.jpg"}, {"id": "colorkey-cushion", "name": "Color Key คุชชั่น", "shade": "สี P0-01", "note": "ใช้ไปประมาณ 3 รอบ แถมพัฟใหม่", "cat": "Cushion", "price": 150, "a": "cushion-a.jpg", "sold": false, "b": "cushion-b.jpg"}, {"id": "originote", "name": "The Originote Brightening Moisturizer", "shade": "มอยส์เจอไรเซอร์ผิวกระจ่างใส", "note": "ใช้ไม่เยอะ แค่ลองใช้", "cat": "Skincare", "price": 60, "a": "origi-a.jpg", "b": "origi-b.jpg", "sold": false}, {"id": "boots-vitc", "name": "Boots Vitamin C Brightening Cream", "shade": "มอยส์เจอไรซิ่งครีม 50 ml", "note": "กลิ่นหอม เนื้อครีมนุ่ม", "cat": "Skincare", "price": 50, "a": "vitc-a.jpg", "b": "vitc-b.jpg", "sold": false}, {"id": "boots-body-serum", "name": "Boots Body Serum สูตรสีม่วง", "shade": "Niacinamide Pro-Retinol 200 ml", "note": "ใช้ไปไม่เกิน 10 ครั้ง ซึมไว กลิ่นหอม", "cat": "Body & Hair", "price": 70, "a": "bodyserum-a.jpg", "b": "bodyserum-b.jpg", "sold": false}, {"id": "grace-glow", "name": "Grace and Glow Hair Mist", "shade": "ขวดชมพู + ขวดม่วง (2 ขวด)", "note": "ฉีดให้ผมหอม ลดได้", "cat": "Body & Hair", "price": 50, "a": "gg-a.jpg", "b": "gg-b.jpg", "sold": false}, {"id": "instax-mini-evo", "name": "Fujifilm Instax mini Evo", "shade": "กล้องโพลารอยด์ มีกล่อง", "note": "ราคารวมส่งแล้ว", "cat": "Camera", "price": 5100, "a": "cam-a.jpg", "b": "cam-b.jpg", "sold": false}]</script>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="dName"><div class="panel" id="panel"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+{
+const CATS=['Lips','Blush','Cushion','Skincare','Body & Hair','Camera'],ALL='All';
+const XURL='https://x.com/ppjkm327',LINE_URL='https://lin.ee/w3Z7IV6';
+const PROMPTPAY='';
+const SCB_NO='4403061104';
+const SHIP=50;
+let items=[],over={},cat=ALL,db=null,owner=false,mute=false,actx=null,openId=null,lastFocus=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const baht=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
+const view=p=>{const o=over[p.id]||{};return {...p,price:o.price??p.price,sold:o.sold??p.sold}};
+const find=id=>view(items.find(x=>x.id===id));
+const shade=p=>p.shade.split('·')[0].trim();
+const LI='<svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>';
+const XI='<svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>';
+const CHERRY_SOLD='<svg viewBox="0 0 120 124" aria-hidden="true"><g class="ring" fill="#ffb7cc"><circle cx="104.0" cy="62.0" r="13"/><circle cx="99.6" cy="81.1" r="13"/><circle cx="87.4" cy="96.4" r="13"/><circle cx="69.8" cy="104.9" r="13"/><circle cx="50.2" cy="104.9" r="13"/><circle cx="32.6" cy="96.4" r="13"/><circle cx="20.4" cy="81.1" r="13"/><circle cx="16.0" cy="62.0" r="13"/><circle cx="20.4" cy="42.9" r="13"/><circle cx="32.6" cy="27.6" r="13"/><circle cx="50.2" cy="19.1" r="13"/><circle cx="69.8" cy="19.1" r="13"/><circle cx="87.4" cy="27.6" r="13"/><circle cx="99.6" cy="42.9" r="13"/><circle cx="60" cy="62" r="46"/></g><circle cx="60" cy="62" r="38" fill="#fffafc"/><circle cx="60" cy="62" r="33" fill="none" stroke="#ffd2e0" stroke-width="2.5"/><g transform="translate(60 22)"><path d="M0 0C-6-9-20-10-18 1-17 9-6 6 0 0z" fill="#ff8fb1"/><path d="M0 0C6-9 20-10 18 1 17 9 6 6 0 0z" fill="#ff8fb1"/><path d="M-2 2-8 13M2 2 8 13" stroke="#ff8fb1" stroke-width="4" stroke-linecap="round"/><circle r="4.5" fill="#ff7aa2"/></g><text x="60" y="62" text-anchor="middle" font-family="Mitr,sans-serif" font-weight="600" font-size="17" letter-spacing="1.5" fill="#ff7aa2">SOLD</text><text x="60" y="81" text-anchor="middle" font-family="Mitr,sans-serif" font-weight="600" font-size="17" letter-spacing="1.5" fill="#ff7aa2">OUT</text><text x="60" y="94" text-anchor="middle" font-size="9" fill="#ff9fbd">♡ ♡ ♡</text><g class="tw" fill="#fff"><path d="M18 20l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M104 100l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/></g></svg>';
+const CHERRY_OLD='<svg viewBox="0 0 120 110" aria-hidden="true"><path d="M60 8c-2 18-14 30-26 44M60 8c4 20 16 30 26 44" stroke="#5f9e6e" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M60 8c12-8 28-4 32 4-10 5-22 4-32-4z" fill="#8cc79a"/><circle cx="34" cy="66" r="22" fill="#ff7aa2"/><circle cx="86" cy="66" r="22" fill="#ff8fb1"/><circle cx="27" cy="58" r="6" fill="#fff" opacity=".7"/><circle cx="79" cy="58" r="6" fill="#fff" opacity=".7"/><rect x="6" y="74" width="108" height="30" rx="15" fill="#fff" stroke="#ffb7cc" stroke-width="3"/><text x="60" y="95" text-anchor="middle" font-family="Mitr,sans-serif" font-weight="600" font-size="17" letter-spacing="2" fill="#6b2147">SOLD OUT</text></svg>';
+document.querySelectorAll('.finder .btn,#oLine').forEach(b=>b.innerHTML=b.innerHTML.replace('LINE_I',LI).replace('X_I',XI));
+$('tick').textContent='cherryclub 🍒 ส่งต่อด้วยรัก ♡ ของแท้ทุกชิ้น ♡ ค่าส่ง 50.- ไม่บวกเพิ่ม ♡ ส่งของไว ♡ '.repeat(5);
+$('sky').innerHTML=Array.from({length:10},(_,i)=>`<span style="left:${i*10+Math.random()*6}%;animation-duration:${7+Math.random()*6}s;animation-delay:${-Math.random()*10}s">${['🍒','🎀','✦'][i%3]}</span>`).join('');
+
+function toast(t){let el=$('toast');if(!el){el=document.createElement('div');el.id='toast';el.className='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=t;el.classList.remove('on');void el.offsetWidth;el.classList.add('on')}
+const LINE_OA='@521uhxyx',X_ID='';
+const lnLink=t=>`https://line.me/R/oaMessage/${encodeURIComponent(LINE_OA)}/?${encodeURIComponent(t)}`;
+const xLink=t=>X_ID?`https://x.com/messages/compose?recipient_id=${X_ID}&text=${encodeURIComponent(t)}`:XURL;
+const isLine=el=>el.dataset.ch==='line';
+const setLinks=(els,t)=>els.forEach(el=>{el.href=isLine(el)?lnLink(t):xLink(t)});
+const copySend=(t,el)=>{navigator.clipboard?.writeText(t).catch(()=>{});if(el&&!isLine(el)&&!X_ID)setTimeout(()=>toast('คัดลอกข้อความให้แล้ว วางในแชทได้เลยนะคะ 💌'),150)};
+
+/* sound */
+function tone(f,t,d,type='sine',v=.15){if(mute)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain(),s=actx.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,s);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(actx.destination);o.start(s);o.stop(s+d)}catch(e){}}
+const ratchet=()=>{for(let i=0;i<14;i++)tone(900+Math.random()*300,i*.1+i*i*.002,.04,'square',.05)};
+const thunk=()=>{tone(180,0,.15,'triangle',.22);tone(120,.05,.2,'sine',.18)};
+const fanfare=()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.35,'triangle',.12));
+const blip=()=>tone(1200,0,.06,'sine',.07);
+$('snd').addEventListener('click',()=>{mute=!mute;$('snd').textContent=mute?'🔇':'🔊';$('snd').setAttribute('aria-label',mute?'เปิดเสียง':'ปิดเสียง');if(!mute)blip()});
+
+/* products */
+function drawCats(){const list=items.map(view),used=[ALL,...CATS.filter(c=>list.some(p=>p.cat===c))];
+ $('cats').innerHTML=used.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('')}
+const card=p=>`<article class="card${p.sold?' sold':''}" data-id="${esc(p.id)}" tabindex="0" role="button" aria-label="${esc(p.name)}">
+ <div class="pic"><img src="${esc(p.a)}" alt="" loading="lazy">${p.sold?`<span class="sold-badge">${CHERRY_SOLD}</span>`:''}</div>
+ <div class="meta"><h3>${esc(p.name)}</h3><p>${esc(p.shade)}</p>
+ <div class="buy">${p.sold?'<span class="gone">SOLD OUT</span>':`<span class="price">${baht(p.price)}฿</span><span class="btn mini">ซื้อ</span>`}</div></div></article>`;
+function draw(){drawCats();const list=items.map(view).sort((x,y)=>x.sold-y.sold),ps=cat===ALL?list:list.filter(p=>p.cat===cat);
+ $('grid').innerHTML=ps.length?`<div class="row">${ps.map(card).join('')}</div>`:'<p class="empty">หมวดนี้ยังไม่มีสินค้า</p>';if(openId)fill(openId);
+ const row=$('grid').querySelector('.row');if(!row)return;row.querySelectorAll('.card').forEach((c,i)=>{c.classList.add('in');c.style.animationDelay=Math.min(i,6)*60+'ms'});
+ const fx=()=>{const r=row.getBoundingClientRect(),mid=r.left+r.width/2;row.querySelectorAll('.card').forEach(c=>{const b=c.getBoundingClientRect(),d=Math.max(-1,Math.min(1,(b.left+b.width/2-mid)/r.width));c.style.transform=`translateY(${Math.abs(d)*8}px) rotate(${d*4}deg) scale(${1-Math.abs(d)*.06})`})};
+ let raf=0;row.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(fx)},{passive:true});setTimeout(fx,520)}
+$('cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;draw();blip()});
+$('grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openSheet(c.dataset.id)});
+$('grid').addEventListener('keydown',e=>{const c=e.target.closest('.card');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openSheet(c.dataset.id)}});
+
+/* sheet */
+let who={x:'',anon:'tag'};try{Object.assign(who,JSON.parse(localStorage.getItem('cc_who')||'{}'))}catch(e){}
+const xAcc=()=>who.x.trim().replace(/^@+/,'');const anon='tag';
+const whoLine=()=>xAcc()?`\nแอค X: @${xAcc()} (${who.anon==='tag'?'ยินดีให้แสดงชื่อแอค 💕':'ไม่ประสงค์ออกนาม 🤫'})`:'';
+const WHO=()=>`<div class="who"><label class="field"><span>ชื่อแอค X ของคุณ</span><span class="money"><b>@</b><input data-who="x" value="${esc(xAcc())}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="เช่น cherryclub"></span></label><div class="field"><span>ให้แสดงชื่อแอคได้มั้ยคะ</span><div class="anon"><button type="button" data-a="tag" aria-pressed="${who.anon==='tag'}">แสดงได้เลย 💕</button><button type="button" data-a="anon" aria-pressed="${who.anon==='anon'}">ไม่ประสงค์ออกนาม 🤫</button></div></div></div>`;
+const buyMsg=p=>`สวัสดีค่ะ สนใจ ${p.name} ${shade(p)} ราคา ${baht(p.price)}฿ ค่ะ 🍒${whoLine()}`;
+const offerMsg=(p,v)=>`สวัสดีค่ะ สนใจ ${p.name} ${shade(p)} ขอลดเหลือ ${v}฿ ได้มั้ยคะ 🥺${whoLine()}`;
+function fill(id){const p=find(id),imgs=[[p.a,'แพ็กเกจ'],...(p.b?[[p.b,'สวอช']]:[])];
+ $('panel').innerHTML=`<div class="grab"></div><div class="top"><span class="tag">${esc(p.cat)}</span><button class="x" type="button" data-x aria-label="ปิด">✕</button></div>
+ <div class="gal" id="gal">${imgs.map(([s,l])=>`<figure><img src="${esc(s)}" alt="${esc(p.name)} ${l}"><figcaption>${l}</figcaption></figure>`).join('')}</div>
+ ${imgs.length>1?`<div class="dots">${imgs.map((_,i)=>`<button type="button" data-dot="${i}" aria-label="รูปที่ ${i+1}" aria-current="${i===0}"></button>`).join('')}</div>`:''}
+ <h2 id="dName">${esc(p.name)}</h2><p class="sh">${esc(p.shade)}</p>
+ ${p.note?`<div class="note"><span>📝</span><span>${esc(p.note)}</span></div>`:''}
+ ${p.sold?`<div class="soldbox">${CHERRY_SOLD}<p>ชิ้นนี้มีเจ้าของแล้วนะคะ ขอบคุณที่แวะมาดู 💗</p></div>`:`<div class="pr"><span>ราคา</span><b>${baht(p.price)}฿</b></div>
+ <div class="duo"><button class="btn shine" type="button" data-open="buy">ซื้อสินค้านี้จิ้มเลย!</button><button class="btn cream" type="button" data-open="deal">ขอลดหน่อยได้มั้ย 🥺</button></div>
+ <div class="drawer" id="dBuy">${WHO()}<p>ส่งข้อความหาเราทางไหนดีคะ</p><div class="two"><a class="btn mint" data-ch="line" href="${lnLink(buyMsg(p))}" data-msg="buy">${LI} LINE</a><a class="btn lav" data-ch="x" href="${xLink(buyMsg(p))}" data-msg="buy">${XI} X</a></div></div>
+ <div class="drawer" id="dDeal">${WHO()}<label class="field"><span>กระซิบราคาในใจ 🤫</span><span class="money"><b>฿</b><input id="dPrice" inputmode="numeric" autocomplete="off"></span></label><div class="two"><a class="btn mint" data-ch="line" href="${LINE_URL}" data-msg="deal">${LI} ส่งทาง LINE</a><a class="btn lav" data-ch="x" href="${XURL}" data-msg="deal">${XI} ส่งทาง X</a></div><p class="err" id="dErr"></p></div>`}
+ ${owner?`<div class="own"><b>เฉพาะเจ้าของร้าน</b><label class="field" style="margin:0"><span>ราคา</span><span class="money"><b>฿</b><input id="oPrice" inputmode="numeric" value="${esc(p.price)}"></span></label><button class="tog" type="button" id="oSold" aria-pressed="${p.sold}">${p.sold?'🍒 ติดป้าย SOLD OUT อยู่ · แตะเพื่อขายต่อ':'แตะเพื่อติดป้าย SOLD OUT'}</button></div>`:''}`;
+ const g=$('gal');g?.addEventListener('scroll',()=>{const i=Math.round(g.scrollLeft/g.clientWidth);document.querySelectorAll('[data-dot]').forEach((d,k)=>d.setAttribute('aria-current',k===i))},{passive:true})}
+function openSheet(id){openId=id;lastFocus=document.activeElement;fill(id);$('sheet').hidden=false;document.body.style.overflow='hidden';$('panel').scrollTop=0;$('panel').querySelector('[data-x]').focus();blip()}
+function closeSheet(){openId=null;$('sheet').hidden=true;document.body.style.overflow='';lastFocus?.focus?.()}
+$('sheet').addEventListener('click',e=>{
+ if(e.target===$('sheet')||e.target.closest('[data-x]')){closeSheet();return}
+ const d=e.target.closest('[data-dot]');if(d){const g=$('gal');g.scrollTo({left:g.clientWidth*d.dataset.dot,behavior:'smooth'});return}
+ const o=e.target.closest('[data-open]');if(o){const a=$(o.dataset.open==='buy'?'dBuy':'dDeal'),b=$(o.dataset.open==='buy'?'dDeal':'dBuy');b.classList.remove('on');a.classList.toggle('on');blip();if(o.dataset.open==='deal')setTimeout(()=>$('dPrice')?.focus(),60);return}
+ const m=e.target.closest('[data-msg]');if(m){const p=find(openId);if(m.dataset.msg==='deal'){const v=$('dPrice').value.trim();if(!/^\d+$/.test(v)){e.preventDefault();$('dErr').textContent='กระซิบราคาเป็นตัวเลขก่อนนะคะ';return}copySend(offerMsg(p,v),m)}else copySend(buyMsg(p),m);fanfare();return}
+ if(e.target.closest('#oSold')){const p=find(openId);save(openId,{sold:!p.sold});if(!p.sold)confetti()}
+});
+const sheetSync=()=>{const p=find(openId);if(!p)return;setLinks(document.querySelectorAll('[data-msg="buy"]'),buyMsg(p));const v=($('dPrice')?.value||'').trim();if(/^\d+$/.test(v))setLinks(document.querySelectorAll('[data-msg="deal"]'),offerMsg(p,v))};
+const saveWho=()=>{try{localStorage.setItem('cc_who',JSON.stringify(who))}catch(e){}};
+$('sheet').addEventListener('click',e=>{const a=e.target.closest('.who [data-a]');if(!a)return;who.anon=a.dataset.a;document.querySelectorAll('.who [data-a]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.a===who.anon));saveWho();sheetSync();blip()});
+$('sheet').addEventListener('input',e=>{if(e.target.dataset.who==='x'){const v=e.target.value.replace(/^@+/,'');if(v!==e.target.value)e.target.value=v;who.x=v;document.querySelectorAll('[data-who="x"]').forEach(i=>{if(i!==e.target)i.value=v});saveWho();sheetSync();return}
+ if(e.target.id!=='dPrice')return;$('dErr').textContent='';const v=e.target.value.trim(),p=find(openId);if(p&&/^\d+$/.test(v))setLinks(document.querySelectorAll('[data-msg="deal"]'),offerMsg(p,v))});
+$('sheet').addEventListener('change',e=>{if(e.target.id!=='oPrice')return;const v=Math.round(Number(e.target.value));if(e.target.value===''||!(v>=0)){toast('ใส่ราคาเป็นตัวเลขนะคะ');return}save(openId,{price:v})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('lb').hidden)$('lb').hidden=true;else if(!$('sheet').hidden)closeSheet()}});
+
+/* gacha */
+const spin=$('spin'),mach=$('mach'),prize=$('prize');let turns=0;
+function confetti(where){const box=where||$('conf'),cs=['#ffb7cc','#dccfff','#c4efda','#ffe7a3','#ff8fb1'];box.innerHTML=Array.from({length:36},()=>{const a=Math.random()*Math.PI*2,r=120+Math.random()*160;return `<i style="background:${cs[Math.random()*5|0]};--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r-60}px;--r:${Math.random()*720}deg"></i>`}).join('');setTimeout(()=>box.innerHTML='',1300)}
+let picked=null;
+const caps=['#ff8fb1','#dccfff','#c4efda','#ffe7a3','#ffb7cc'];
+function hearts(){const box=$('hearts');box.innerHTML=Array.from({length:10},(_,i)=>`<i style="left:${10+Math.random()*80}%;animation-delay:${i*80}ms">${['💗','🍒','✨','🎀'][i%4]}</i>`).join('');setTimeout(()=>box.innerHTML='',2400)}
+spin.addEventListener('click',()=>{const pool=items.map(view).filter(p=>!p.sold);
+ prize.classList.remove('on');$('stage').classList.remove('on');$('capsule').classList.remove('open');mach.classList.remove('go','drop','bump');void mach.getBoundingClientRect();
+ mach.classList.add('go');turns+=720;$('knob').style.transform=`rotate(${turns}deg)`;spin.disabled=true;spin.textContent='หมุน หมุน หมุน...';ratchet();
+ picked=pool[Math.floor(Math.random()*pool.length)]||null;
+ setTimeout(()=>{mach.classList.remove('go');mach.classList.add('drop','bump');thunk()},1500);
+ setTimeout(()=>{$('capsule').style.setProperty('--cc',caps[Math.random()*caps.length|0]);$('stage').classList.add('on');blip();spin.textContent='แตะแคปซูลเลย!'},2100)});
+$('capsule').addEventListener('click',()=>{if($('capsule').classList.contains('open'))return;$('capsule').classList.add('open');tone(880,0,.08,'sine',.1);tone(1320,.06,.12,'sine',.1);
+ setTimeout(()=>{$('stage').classList.remove('on');const p=picked;
+  prize.innerHTML=p?`<p class="wow">ได้แล้ว! ✨</p><div class="pic"><img src="${esc(p.a)}" alt="${esc(p.name)}"></div><h3>${esc(p.name)}</h3><p style="margin:2px 0;color:var(--soft)">${esc(p.shade)}</p><b style="color:var(--hot);font:600 24px Mitr,sans-serif">${baht(p.price)}฿</b><div style="margin-top:12px"><button class="btn" type="button" data-pid="${esc(p.id)}">ดูรายละเอียด</button></div>`:'<p>ตอนนี้ของหมดแล้ว รอรอบหน้านะคะ</p>';
+  prize.classList.add('on');confetti();hearts();fanfare();spin.disabled=false;spin.textContent='หมุนอีกรอบ ✨'},450)});
+prize.addEventListener('click',e=>{const b=e.target.closest('[data-pid]');if(b)openSheet(b.dataset.pid)});
+
+/* contact flip */
+$('fLine').addEventListener('click',e=>{if(e.target.closest('[data-zoom]')){$('lb').hidden=false;blip();return}if(e.target.closest('[data-flip]')){$('fLine').classList.toggle('on');blip()}});
+$('lb').addEventListener('click',()=>{$('lb').hidden=true});
+
+/* image pick with remove */
+function picker(inp,prev,img,del,pick,onChange){
+ $(inp).addEventListener('change',()=>{const f=$(inp).files[0];if(!f)return;$(img).src=URL.createObjectURL(f);$(prev).classList.add('on');$(pick).style.display='none';onChange&&onChange()});
+ $(del).addEventListener('click',()=>{$(inp).value='';$(prev).classList.remove('on');$(pick).style.display='';blip();onChange&&onChange()})}
+
+/* finder */
+picker('wImg','wPrev','wPrevI','wDel','wPick');
+let wText=()=>{const n=$('wName').value.trim(),d=$('wNote').value.trim(),pr=$('wPrice').value.trim();
+ return ['ตามหาของค่ะ 🪄',`สินค้า: ${n}`,d&&`รายละเอียด: ${d}`,pr&&`ราคาในใจ: ${pr}฿`,$('wImg').files[0]&&'(มีรูปตัวอย่าง ส่งตามในแชทนี้นะคะ)'].filter(Boolean).join('\n')};
+$('wName').addEventListener('input',()=>{if($('wName').value.trim())$('wMore').classList.add('on')});
+const wSync=()=>setLinks(document.querySelectorAll('.finder [data-send]'),wText());
+['input','change'].forEach(ev=>document.querySelector('.finder').addEventListener(ev,wSync));$('wDel').addEventListener('click',()=>setTimeout(wSync));
+document.querySelector('.finder').addEventListener('click',e=>{const b=e.target.closest('[data-send]');if(!b)return;copySend(wText(),b);fanfare()});
+
+/* payment */
+const f2=(id,v)=>id+String(v.length).padStart(2,'0')+v;
+function crc16(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=c&0x8000?(c<<1)^0x1021:c<<1;c&=0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
+function ppPayload(id,amt){const t=id.replace(/\D/g,'');const acc=t.length>=13?f2('02',t):f2('01',('0000000000000'+'66'+t.replace(/^0/,'')).slice(-13));const p=f2('00','01')+f2('01','12')+f2('29',f2('00','A000000677010111')+acc)+f2('53','764')+f2('54',amt.toFixed(2))+f2('58','TH')+'6304';return p+crc16(p)}
+let mode='pay',step=1,total=0;
+const flow=()=>mode==='pay'?[1,2,3,4]:[3,4];
+function pShow(){document.querySelectorAll('[data-p]').forEach(d=>d.hidden=+d.dataset.p!==step);const f=flow(),i=f.indexOf(step);
+ $('pBar').innerHTML=f.map((_,k)=>`<span class="${k<=i?'on':''}"></span>`).join('');$('pErr').textContent='';
+ document.querySelectorAll('[data-p] [data-back]').forEach(b=>b.style.display=b.closest(`[data-p="${f[0]}"]`)?'none':'')}
+const payMsg=()=>['ชำระเงิน cherryclub 🍒',total?`🎀 ขออนุญาตแจ้งยอดโอนนะคับ ${baht(total)}฿ 🎀`:'',xAcc()&&whoLine().trim(),`ชื่อผู้รับ: ${$('aName').value.trim()}`,`เบอร์โทร: ${$('aTel').value.trim()}`,`ที่อยู่: ${$('aAddr').value.trim()}`,$('aNote').value.trim()&&`หมายเหตุ: ${$('aNote').value.trim()}`,'(แนบสลิปยืนยันอีกครั้งนึงได้เลยค่ะ 🙇🏻‍♀️✨)'].filter(Boolean).join('\n');
+$('pAmt').addEventListener('input',()=>{const v=Number($('pAmt').value.replace(/,/g,''))||0;$('pTot').textContent=baht(v+SHIP)+'฿';$('pErr').textContent=''});
+$('pMode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;$('pMode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));mode=b.dataset.m;step=flow()[0];pShow();blip()});
+picker('sImg','sPrev','sPrevI','sDel','sPick',()=>$('pErr').textContent='');
+$('pay').addEventListener('click',e=>{
+ if(e.target.closest('[data-back]')){const f=flow();step=f[Math.max(0,f.indexOf(step)-1)];pShow();return}
+ if(!e.target.closest('[data-next]'))return;
+ if(step===1){const v=Number($('pAmt').value.replace(/,/g,''));if(!(v>0)){$('pErr').textContent='ใส่ยอดสินค้าก่อนนะคะ';$('pAmt').focus();return}
+  total=Math.round((v+SHIP)*100)/100;$('pShow').textContent=baht(total)+'฿';
+  const q=$('pQr');q.innerHTML='';q.hidden=!(PROMPTPAY&&window.QRCode);if(!q.hidden)new QRCode(q,{text:ppPayload(PROMPTPAY,total),width:360,height:360,correctLevel:QRCode.CorrectLevel.M});
+  $('pNo').textContent=SCB_NO.replace(/(\d{3})(\d)(\d{5})(\d)/,'$1-$2-$3-$4');step=2}
+ else if(step===2)step=3;
+ else if(step===3){if(!$('sImg').files[0]){$('pErr').textContent='แนบสลิปก่อนนะคะ';return}step=4}
+ pShow();blip()});
+$('pAcct').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(SCB_NO);$('pCopy').textContent='คัดลอกแล้ว ✓';fanfare();setTimeout(()=>$('pCopy').textContent='แตะคัดลอก',2000)}catch(err){$('pCopy').textContent='กดค้างเพื่อคัดลอก'}});
+$('pSend').addEventListener('click',e=>{if(!$('aName').value.trim()||!$('aTel').value.trim()||!$('aAddr').value.trim()){e.preventDefault();$('pErr').textContent='กรอกชื่อ เบอร์โทร และที่อยู่ให้ครบนะคะ';return}copySend(payMsg(),$('pSend'));fanfare()});
+pShow();
+const pSync=()=>setLinks([$('pSend')],payMsg());['input','change','click'].forEach(ev=>$('pay').addEventListener(ev,()=>setTimeout(pSync)));
+
+try{const d=JSON.parse($('cc-data').textContent);items=Array.isArray(d)?d:[]}catch(e){items=[]}draw();
+
+const save=()=>{};
+/* ===== standalone: Supabase ===== */
+const CFG=window.CC_CONFIG||{};let sb=null;
+try{if(CFG.url&&CFG.key&&window.supabase)sb=window.supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:false}})}catch(e){sb=null}
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const imgUrl=v=>!v?'':/^https?:|^\//.test(v)?v:v;
+async function loadItems(){if(!sb)return;try{const {data,error}=await sb.from('products').select('*').order('sort',{ascending:true}).order('created_at',{ascending:false});if(error)throw error;if(Array.isArray(data)){items=data.map(p=>({...p,price:Number(p.price),b:p.b||''}));draw()}}catch(e){}}
+
+/* who block in finder + payment */
+document.querySelectorAll('[data-whoslot]').forEach(el=>el.innerHTML=WHO());
+const syncWho=()=>{document.querySelectorAll('[data-who="x"]').forEach(i=>{if(document.activeElement!==i)i.value=xAcc()});document.querySelectorAll('.who [data-a]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===who.anon))};
+document.addEventListener('input',e=>{if(e.target.dataset.who!=='x'||e.target.closest('#sheet'))return;const v=e.target.value.replace(/^@+/,'');if(v!==e.target.value)e.target.value=v;who.x=v;store.set('cc_who',who);syncWho();wSync&&wSync()});
+document.addEventListener('click',e=>{const a=e.target.closest('.who [data-a]');if(!a||a.closest('#sheet'))return;who.anon=a.dataset.a;store.set('cc_who',who);syncWho();blip();wSync&&wSync()});
+
+/* remember what they tapped to buy */
+document.addEventListener('click',e=>{const m=e.target.closest('[data-msg="buy"]');if(!m)return;const p=find(openId);if(!p)return;const c=store.get('cc_cart',[]),t=`${p.name} ${shade(p)} ${baht(p.price)}฿`;if(!c.includes(t)){c.push(t);store.set('cc_cart',c.slice(-10))}},true);
+
+/* image helpers */
+async function shrink(file){const url=URL.createObjectURL(file);try{const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
+ const sc=Math.min(1,1400/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*sc);c.height=Math.round(im.naturalHeight*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+ return await new Promise(ok=>c.toBlob(b=>ok(b||file),'image/jpeg',.85))}catch(e){return file}finally{URL.revokeObjectURL(url)}}
+const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+async function upOrder(file,dir){const b=await shrink(file);const path=`${dir}/${rid()}.jpg`;const {error}=await sb.storage.from('orders').upload(path,b,{contentType:'image/jpeg',upsert:false});if(error)throw error;return path}
+
+/* finder -> save to shop */
+picker('xImg','xPrev','xPrevI','xDel','xPick');
+if(sb){$('wSend').hidden=false;$('wChat').hidden=true}
+$('wSend').addEventListener('click',async()=>{const n=$('wName').value.trim();if(!n){$('wErr').textContent='ใส่ชื่อสินค้าก่อนนะคะ';return}
+ const btn=$('wSend');btn.disabled=true;btn.textContent='กำลังส่ง...';$('wErr').textContent='';
+ try{const f=$('wImg').files[0],pic=f?await upOrder(f,'wishes'):'';
+  const {error}=await sb.from('wishes').insert({item:n,note:$('wNote').value.trim(),price:$('wPrice').value.trim(),pic,x_account:xAcc(),anonymous:who.anon==='anon'});if(error)throw error;
+  btn.hidden=true;$('wDone').hidden=false;$('wChat').hidden=false;wSync();confetti();fanfare()}
+ catch(e){$('wErr').textContent='ส่งไม่สำเร็จ ลองอีกครั้งนะคะ';btn.disabled=false;btn.textContent='ส่งให้ cherryclub 🪄'}});
+const wText2=wText;
+wText=()=>wText2()+(sb&&!$('wDone').hidden?'\n(ส่งรายละเอียดในเว็บแล้วค่ะ 🪄)':'')+whoLine();
+wSync();
+
+/* payment -> order */
+const fillItems=()=>{if(!$('aItems').value.trim()){const c=store.get('cc_cart',[]);if(c.length)$('aItems').value=c.join('\n')}};
+$('pay').addEventListener('click',()=>{if(step===4)fillItems()});
+if(sb){$('pSend').hidden=true;$('pSubmit').hidden=false}
+let lastCode='';
+$('pSubmit').addEventListener('click',async()=>{const err=$('pErr');
+ if(!$('aName').value.trim()||!$('aTel').value.trim()||!$('aAddr').value.trim()){err.textContent='กรอกชื่อ เบอร์โทร และที่อยู่ให้ครบนะคะ';return}
+ if(!$('sImg').files[0]){err.textContent='แนบสลิปก่อนนะคะ';return}
+ const btn=$('pSubmit');btn.disabled=true;btn.textContent='กำลังส่งคำสั่งซื้อ...';err.textContent='';
+ try{const slip=await upOrder($('sImg').files[0],'slips'),pics=$('xImg').files[0]?[await upOrder($('xImg').files[0],'pics')]:[];
+  const amt=Number($('pAmt').value.replace(/,/g,''))||0;
+  const {data,error}=await sb.rpc('place_order',{p:{x:xAcc(),anon:who.anon==='anon',items:$('aItems').value.trim(),amount:amt,total:total||0,name:$('aName').value.trim(),tel:$('aTel').value.trim(),address:$('aAddr').value.trim(),note:$('aNote').value.trim(),slip,pics}});
+  if(error||!data)throw error||0;lastCode=data;
+  const tel4=$('aTel').value.replace(/\D/g,'').slice(-4),mine=store.get('cc_orders',[]).filter(o=>o.c!==data);mine.unshift({c:data,t:tel4});store.set('cc_orders',mine.slice(0,5));store.set('cc_cart',[]);
+  $('oCode').textContent=data;
+  const msg=['ชำระเงิน cherryclub 🍒',`รหัสคำสั่งซื้อ: ${data}`,total?`🎀 ขออนุญาตแจ้งยอดโอนนะคับ ${baht(total)}฿ 🎀`:'',xAcc()&&whoLine().trim(),`ชื่อผู้รับ: ${$('aName').value.trim()}`,'(แนบสลิปในเว็บแล้วค่ะ 🙇🏻‍♀️✨)'].filter(Boolean).join('\n');
+  $('oLine').href=lnLink(msg);$('oLine').dataset.msgText=msg;
+  step=5;pShow();$('pBar').querySelectorAll('span').forEach(x=>x.className='on');confetti();fanfare();mineDraw()}
+ catch(e){err.textContent='ส่งไม่สำเร็จ ลองอีกครั้งนะคะ';btn.disabled=false;btn.textContent='ส่งคำสั่งซื้อ 🍒'}});
+$('oCode').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(lastCode);toast('คัดลอกรหัสแล้วค่ะ ✓')}catch(e){}});
+$('oLine').addEventListener('click',()=>{navigator.clipboard?.writeText($('oLine').dataset.msgText||'').catch(()=>{})});
+$('oTrack').addEventListener('click',e=>{e.preventDefault();const m=store.get('cc_orders',[])[0];if(m){$('tCode').value=m.c;$('tTel').value=m.t}$('tk').scrollIntoView({behavior:'smooth'});track()});
+
+/* tracking */
+const ST=[['paid','💸','ชำระแล้ว'],['packing','🎀','แพ็กของ'],['shipped','🚚','ส่งแล้ว'],['received','💗','ได้รับแล้ว']];
+function mineDraw(){const m=store.get('cc_orders',[]);$('tMine').innerHTML=m.length?m.map(o=>`<button type="button" data-mc="${esc(o.c)}" data-mt="${esc(o.t)}">📦 ${esc(o.c)}</button>`).join(''):''}
+$('tMine').addEventListener('click',e=>{const b=e.target.closest('[data-mc]');if(!b)return;$('tCode').value=b.dataset.mc;$('tTel').value=b.dataset.mt;track()});
+function tRender(o){const i=ST.findIndex(x=>x[0]===o.status);const pct=i<0?0:i/3*76;
+ const head=o.status==='new'?'<div class="tinfo">🧾 <b>รอร้านตรวจสลิปนะคะ</b><br>ตรวจเสร็จแล้วสถานะจะขยับเองค่ะ</div>':o.status==='cancelled'?'<div class="tinfo">🥺 <b>คำสั่งซื้อนี้ถูกยกเลิก</b><br>ทักร้านทาง LINE ได้เลยนะคะ</div>':'';
+ $('tOut').innerHTML=`${head}<div class="steps"><i style="width:0"></i>${ST.map((s,k)=>`<div class="st${k<=i?' on':''}${k===i?' now':''}"><span>${s[1]}</span>${s[2]}</div>`).join('')}</div>
+ <div class="tinfo"><b>${esc(o.code)}</b> · สั่งเมื่อ ${new Date(o.created_at).toLocaleDateString('th-TH',{day:'numeric',month:'short'})}${o.total?` · ${baht(o.total)}฿`:''}${o.items?`<br>${esc(o.items).replace(/\n/g,'<br>')}`:''}</div>
+ ${o.tracking?`<button class="tinfo" type="button" id="tTrk" style="width:100%;text-align:left;border:0">🚚 เลขพัสดุ <b>${esc(o.tracking)}</b> · แตะเพื่อคัดลอก</button>`:''}
+ ${o.status==='shipped'?'<button class="btn" type="button" id="tGot" style="width:100%">ได้รับของแล้ว 💗</button>':''}
+ ${o.status==='received'?'<div class="done"><b>ได้รับของแล้ว 💗</b><p>ขอบคุณที่อุดหนุน cherryclub นะคะ</p></div>':''}`;
+ requestAnimationFrame(()=>setTimeout(()=>{const bar=$('tOut').querySelector('.steps i');if(bar)bar.style.width=pct+'%'},60))}
+async function track(){const c=$('tCode').value.trim().toUpperCase(),t=$('tTel').value.replace(/\D/g,'');$('tErr').textContent='';
+ if(!sb){$('tErr').textContent='ระบบเช็กสถานะยังไม่เปิดนะคะ ทักร้านทาง LINE ได้เลย';return}
+ if(!c||t.length<4){$('tErr').textContent='ใส่รหัสคำสั่งซื้อกับเบอร์ 4 ตัวท้ายนะคะ';return}
+ $('tGo').disabled=true;try{const {data,error}=await sb.rpc('track_order',{c,t});if(error)throw error;const o=Array.isArray(data)?data[0]:data;
+  if(!o){$('tOut').innerHTML='';$('tErr').textContent='ไม่เจอคำสั่งซื้อนี้ ลองเช็กรหัสกับเบอร์อีกครั้งนะคะ';return}tRender(o);blip()}
+ catch(e){$('tErr').textContent='เช็กไม่สำเร็จ ลองอีกครั้งนะคะ'}finally{$('tGo').disabled=false}}
+$('tGo').addEventListener('click',track);
+$('tOut').addEventListener('click',async e=>{
+ if(e.target.closest('#tTrk')){try{await navigator.clipboard.writeText(e.target.closest('#tTrk').querySelector('b').textContent);toast('คัดลอกเลขพัสดุแล้วค่ะ ✓')}catch(er){}return}
+ if(!e.target.closest('#tGot'))return;const b=$('tGot');b.disabled=true;
+ try{const {data,error}=await sb.rpc('confirm_received',{c:$('tCode').value.trim().toUpperCase(),t:$('tTel').value.replace(/\D/g,'')});if(error||!data)throw 0;confetti();hearts&&hearts();fanfare();track()}
+ catch(er){b.disabled=false;toast('กดไม่สำเร็จ ลองอีกครั้งนะคะ')}});
+mineDraw();
+{const q=new URLSearchParams(location.search).get('order');if(q){$('tCode').value=q.toUpperCase();const m=store.get('cc_orders',[]).find(o=>o.c===q.toUpperCase());if(m){$('tTel').value=m.t;track()}}}
+
+/* buyers wall */
+async function buyers(){if(!sb)return;try{const {data}=await sb.rpc('public_buyers');if(data&&data.length){$('byList').innerHTML=data.map((r,i)=>`<span style="animation-delay:${i*50}ms">@${esc(r.x)}</span>`).join('');$('by').hidden=false}}catch(e){}}
+loadItems();buyers();
+
+}
+</script>
+</body>
+</html>
