@@ -185,6 +185,123 @@ textarea.inp{min-height:80px;resize:vertical}
   <div id="grid"></div>
 </section>
 
+<section class="sec" aria-labelledby="byh" id="by" hidden>
+  <h2 class="sub" id="byh"><i aria-hidden="true">🍒</i>ของที่ขายออกล่าสุด</h2>
+  <p class="lead">ไปอยู่บ้านใหม่แล้ว ขอบคุณทุกคนที่มาอุดหนุนนะคะ 💗</p>
+  <div class="soldrow" id="byList"></div>
+</section>
+
+<section class="sec" aria-labelledby="hw">
+  <h2 class="sub" id="hw"><i aria-hidden="true">🛍</i>วิธีการสั่งซื้อ</h2>
+  <div class="steps2">
+    <div class="step"><div class="n">1</div><b>เลือกของ</b><span>แตะการ์ดสินค้าที่ชอบ</span></div>
+    <div class="step"><div class="n">2</div><b>จิ้มซื้อเลย</b><span>ของจะไปรอในหน้าชำระเงิน</span></div>
+    <div class="step"><div class="n">3</div><b>โอน + แนบสลิป</b><span>กรอกชื่อ ที่อยู่ เบอร์โทร</span></div>
+    <div class="step"><div class="n">4</div><b>ได้รหัสคำสั่งซื้อ</b><span>เช็กสถานะได้ตลอดเลย</span></div>
+    <div class="step"><div class="n">5</div><b>รอรับของ</b><span>มีเลขพัสดุให้เช็กด้วยน้า</span></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="ph">
+  <h2 class="sub" id="ph"><i aria-hidden="true">💸</i>ชำระเงิน</h2>
+  <p class="lead">ใส่ยอดสินค้า แล้วทำตามขั้นตอนได้เลยค่ะ</p>
+  <div class="frame pay" id="pay">
+    <div class="seg" id="pMode"><button type="button" aria-pressed="true" data-m="pay">ชำระเงิน<small>สั่งซื้อในเว็บ</small></button><button type="button" aria-pressed="false" data-m="slip">แนบสลิป<small>สั่งผ่านแชทไว้แล้ว</small></button></div>
+    <div class="bar" id="pBar"></div>
+    <div data-p="1">
+      <div class="field"><span>สินค้าที่สั่ง</span><div class="cart" id="cart1"></div></div>
+      <div class="sum">
+        <label class="cell"><span>ยอดสินค้า</span><span class="money"><b>฿</b><input id="pAmt" inputmode="decimal" autocomplete="off"></span></label>
+        <div class="cell"><span>ค่าส่ง</span><strong>50฿</strong></div>
+        <div class="cell tot"><span>ยอดรวมทั้งหมด</span><strong id="pTot">50฿</strong></div>
+      </div>
+      <button class="btn" type="button" data-next style="width:100%">ไปต่อกันเลย →</button>
+    </div>
+    <div data-p="2" hidden>
+      <div class="bill"><p>🎀 ขออนุญาตแจ้งยอดโอนนะคับ 🎀</p><p class="amt" id="pShow"></p></div>
+      <div class="qr" id="pQr" hidden></div>
+      <button class="acct" type="button" id="pAcct"><span class="bk">SCB</span><span><small>ไทยพาณิชย์</small><b id="pNo"></b></span><em id="pCopy">แตะคัดลอก</em></button>
+      <p class="thx">โอนแล้วส่งสลิป + แจ้งชื่อ ที่อยู่ เบอร์โทรได้เลยน้า ขอบคุณค่ะ 💖</p>
+      <div class="two"><button class="btn cream" type="button" data-back>← ย้อนกลับ</button><button class="btn" type="button" data-next>โอนแล้ว →</button></div>
+    </div>
+    <div data-p="3" hidden>
+      <div class="field"><span>แนบสลิปการโอน</span>
+        <label class="pick" id="sPick">🧾 แตะเพื่อแนบสลิป<input type="file" accept="image/*" id="sImg"></label>
+        <div class="prev" id="sPrev"><img id="sPrevI" alt="สลิปที่แนบ"><button type="button" id="sDel" aria-label="ลบสลิป">✕</button></div>
+      </div>
+      <div class="two"><button class="btn cream" type="button" data-back>← ย้อนกลับ</button><button class="btn" type="button" data-next>ถัดไป →</button></div>
+    </div>
+    <div data-p="4" hidden>
+      <p class="lead">ขอข้อมูลสำหรับจัดส่งหน่อยนะคะ</p>
+      <div class="whoS" data-whoslot></div>
+      <div class="field"><span>สินค้าที่สั่ง</span><div class="cart" id="cart4"></div></div>
+      <label class="field"><span>ชื่อผู้รับ</span><input class="inp" id="aName" autocomplete="name"></label>
+      <label class="field"><span>เบอร์โทร</span><input class="inp" id="aTel" inputmode="numeric" autocomplete="tel" maxlength="12" placeholder="0xx xxx xxxx"></label>
+      <label class="field"><span>ที่อยู่</span><textarea class="inp" id="aAddr" autocomplete="street-address"></textarea></label>
+      <label class="field"><span>หมายเหตุ</span><textarea class="inp" id="aNote" style="min-height:60px"></textarea></label>
+      <a class="btn" id="pSend" data-ch="line" href="https://lin.ee/w3Z7IV6" style="width:100%">ส่งให้ cherryclub 🍒</a>
+      <button class="btn" type="button" id="pSubmit" style="width:100%" hidden>ส่งคำสั่งซื้อ 🍒</button>
+      <button class="btn cream" type="button" data-back style="width:100%;margin-top:12px">← ย้อนกลับ</button>
+    </div>
+    <div data-p="5" hidden>
+      <div class="done big"><span class="em">💖</span><b>ได้รับคำสั่งซื้อแล้วค่ะ</b><p>รหัสคำสั่งซื้อของคุณ</p><button class="code" type="button" id="oCode"></button><small>แตะรหัสเพื่อคัดลอก · เก็บไว้เช็กสถานะนะคะ</small></div>
+      <a class="btn mint" id="oLine" data-ch="line" href="https://lin.ee/w3Z7IV6" style="width:100%">LINE_I ยืนยันคำสั่งซื้อและส่งสลิปทาง LINE ด้วยนะคะ (จิ้มเลย)</a>
+      <a class="btn lav" id="oTrack" href="#tk" style="width:100%;margin-top:12px">📦 ดูสถานะคำสั่งซื้อ</a>
+    </div>
+    <p class="err" id="pErr"></p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="tkh" id="tk">
+  <h2 class="sub" id="tkh"><i aria-hidden="true">📦</i>เช็กสถานะคำสั่งซื้อ</h2>
+  <p class="lead">ใส่รหัสคำสั่งซื้อกับเบอร์โทร 4 ตัวท้ายได้เลยค่ะ</p>
+  <div class="frame track">
+    <div class="mine" id="tMine"></div>
+    <div class="two"><label class="field"><span>รหัสคำสั่งซื้อ</span><input class="inp" id="tCode" autocomplete="off" autocapitalize="characters" placeholder="CHxxxxx"></label><label class="field"><span>เบอร์ 4 ตัวท้าย</span><input class="inp" id="tTel" inputmode="numeric" maxlength="4" autocomplete="off"></label></div>
+    <button class="btn" type="button" id="tGo" style="width:100%">เช็กเลย 🔍</button>
+    <p class="err" id="tErr"></p>
+    <div id="tOut"></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="l">
+  <h2 class="sub" id="l"><i aria-hidden="true">💬</i>ช่องทางการติดต่อ</h2>
+  <p class="lead">ทักมาสอบถามได้เลยนะคะ (แอดไลน์ไวกว่าค่ะ 💚)</p>
+  <div class="cc2">
+    <div class="flip ln" id="fLine"><div class="in">
+      <div class="face f"><span class="bub"><svg viewBox="0 0 24 24" fill="#23704a" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg></span><b>LINE</b><small>@521uhxyx</small>
+        <div class="acts"><a class="btn mint" href="https://lin.ee/w3Z7IV6">เพิ่มเพื่อน</a><button class="btn cream" type="button" data-flip>QR</button></div></div>
+      <div class="face b"><button class="qz" type="button" data-zoom aria-label="ขยาย QR"><img src="line-qr.png" alt="QR code เพิ่มเพื่อน LINE cherryclub"></button><small>แตะ QR เพื่อขยาย</small><button class="btn cream" type="button" data-flip style="min-height:34px;padding:2px 12px;font-size:13px">↺ กลับ</button></div>
+    </div></div>
+    <div class="flip xx"><div class="in">
+      <div class="face f"><span class="bub"><svg viewBox="0 0 24 24" fill="#5b45a0" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></span><b>X</b><small>@ppjkm327</small>
+        <div class="acts"><a class="btn lav" href="https://x.com/ppjkm327">ทักเลย</a></div></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="wh">
+  <h2 class="sub" id="wh"><i aria-hidden="true">🔎</i>ตามหาของ</h2>
+  <p class="lead">กำลังตามหาอะไรอยู่ บอกเราได้เลย เจอเมื่อไหร่จะทักกลับไปนะคะ</p>
+  <div class="frame finder">
+    <span class="spark" style="right:16px;top:-12px">✦</span>
+    <label class="field"><span>ชื่อสินค้า</span><input class="inp" id="wName" autocomplete="off"></label>
+    <div class="more" id="wMore">
+      <label class="field"><span>รายละเอียด</span><textarea class="inp" id="wNote"></textarea></label>
+      <div class="field"><span>รูปสินค้า</span>
+        <label class="pick" id="wPick">📷 แตะเพื่อแนบรูป<input type="file" accept="image/*" id="wImg"></label>
+        <div class="prev" id="wPrev"><img id="wPrevI" alt="รูปที่แนบ"><button type="button" id="wDel" aria-label="ลบรูป">✕</button></div>
+      </div>
+      <label class="field"><span>กระซิบราคาในใจ 🤫</span><span class="money"><b>฿</b><input id="wPrice" inputmode="numeric" autocomplete="off"></span></label>
+      <div class="whoS" data-whoslot></div>
+      <button class="btn" type="button" id="wSend" style="width:100%" hidden>ส่งให้ cherryclub 🪄</button>
+      <div id="wDone" class="done" hidden><b>ร้านได้รับแล้วนะคะ 💖</b><p>เจอเมื่อไหร่จะทักกลับไปน้า อยากคุยเพิ่มทักมาได้เลย</p></div>
+      <div class="two" id="wChat"><a class="btn mint" data-send="line" data-ch="line" href="https://lin.ee/w3Z7IV6">LINE_I ส่งทาง LINE</a><a class="btn lav" data-send="x" data-ch="x" href="https://x.com/ppjkm327">X_I ส่งทาง X</a></div>
+      <p class="err" id="wErr"></p>
+    </div>
+  </div>
+</section>
+
 <style>
 .steps2{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 16px 12px;margin:0 -16px;scrollbar-width:none}
 .step{flex:0 0 138px;scroll-snap-align:start;border-radius:24px;padding:16px 12px 14px;text-align:center;box-shadow:inset 0 0 0 3px rgba(255,255,255,.7)}
@@ -225,7 +342,8 @@ textarea.inp{min-height:80px;resize:vertical}
 .prev img{width:150px;height:150px;object-fit:cover;border-radius:20px;border:5px solid #fff;box-shadow:0 0 0 3px var(--blush);transform:rotate(-2deg)}
 .prev button{position:absolute;top:-10px;right:-10px;width:36px;height:36px;border-radius:50%;border:0;background:#fff;color:var(--hot);font-size:18px;box-shadow:0 3px 0 var(--blush)}
 .pay .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);border-radius:18px;padding:5px;margin-bottom:14px}
-.pay .seg button{border:0;background:none;min-height:42px;border-radius:14px;font:500 15px Mitr,sans-serif;color:var(--soft)}
+.pay .seg button small{display:block;font:400 11.5px 'Noto Sans Thai',sans-serif;opacity:.8;margin-top:-2px}
+.pay .seg button{border:0;background:none;min-height:42px;line-height:1.25;padding:6px 4px;border-radius:14px;font:500 15px Mitr,sans-serif;color:var(--soft)}
 .pay .seg button[aria-pressed=true]{background:#fff;color:var(--hot);box-shadow:0 3px 0 var(--blush)}
 .bar{display:flex;gap:6px;margin-bottom:16px}
 .bar span{flex:1;height:8px;border-radius:99px;background:var(--bg)}
@@ -260,122 +378,6 @@ textarea.inp{min-height:80px;resize:vertical}
 footer{text-align:center;color:var(--soft);font-size:14px;padding:26px 16px 40px}
 .bye{font:500 18px Mitr,sans-serif;color:var(--ink);margin:0 0 4px}
 </style>
-<section class="sec" aria-labelledby="hw">
-  <h2 class="sub" id="hw"><i aria-hidden="true">🛍</i>วิธีการสั่งซื้อ</h2>
-  <div class="steps2">
-    <div class="step"><div class="n">1</div><b>เลือกของ</b><span>แตะการ์ดสินค้าที่ชอบ</span></div>
-    <div class="step"><div class="n">2</div><b>จิ้มซื้อเลย</b><span>เลือกทาง LINE หรือ X</span></div>
-    <div class="step"><div class="n">3</div><b>ส่งข้อความ</b><span>วางข้อความที่คัดลอกให้แล้ว</span></div>
-    <div class="step"><div class="n">4</div><b>ชำระเงิน</b><span>ใส่ยอดในช่องด้านล่าง</span></div>
-    <div class="step"><div class="n">5</div><b>ส่งสลิป + ที่อยู่</b><span>รอรับของได้เลย</span></div>
-  </div>
-</section>
-
-<section class="sec" aria-labelledby="l">
-  <h2 class="sub" id="l"><i aria-hidden="true">💬</i>ช่องทางการติดต่อ</h2>
-  <p class="lead">ทักมาคุยกันได้เลยนะคะ</p>
-  <div class="cc2">
-    <div class="flip ln" id="fLine"><div class="in">
-      <div class="face f"><span class="bub"><svg viewBox="0 0 24 24" fill="#23704a" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg></span><b>LINE</b><small>@521uhxyx</small>
-        <div class="acts"><a class="btn mint" href="https://lin.ee/w3Z7IV6">เพิ่มเพื่อน</a><button class="btn cream" type="button" data-flip>QR</button></div></div>
-      <div class="face b"><button class="qz" type="button" data-zoom aria-label="ขยาย QR"><img src="line-qr.png" alt="QR code เพิ่มเพื่อน LINE cherryclub"></button><small>แตะ QR เพื่อขยาย</small><button class="btn cream" type="button" data-flip style="min-height:34px;padding:2px 12px;font-size:13px">↺ กลับ</button></div>
-    </div></div>
-    <div class="flip xx"><div class="in">
-      <div class="face f"><span class="bub"><svg viewBox="0 0 24 24" fill="#5b45a0" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></span><b>X</b><small>@ppjkm327</small>
-        <div class="acts"><a class="btn lav" href="https://x.com/ppjkm327">ทักเลย</a></div></div>
-    </div></div>
-  </div>
-</section>
-
-<section class="sec" aria-labelledby="wh">
-  <h2 class="sub" id="wh"><i aria-hidden="true">🔎</i>ตามหาของ</h2>
-  <p class="lead">กำลังตามหาอะไรอยู่ บอกเราได้เลย เจอเมื่อไหร่จะทักกลับไปนะคะ</p>
-  <div class="frame finder">
-    <span class="spark" style="right:16px;top:-12px">✦</span>
-    <label class="field"><span>ชื่อสินค้า</span><input class="inp" id="wName" autocomplete="off"></label>
-    <div class="more" id="wMore">
-      <label class="field"><span>รายละเอียด</span><textarea class="inp" id="wNote"></textarea></label>
-      <div class="field"><span>รูปสินค้า</span>
-        <label class="pick" id="wPick">📷 แตะเพื่อแนบรูป<input type="file" accept="image/*" id="wImg"></label>
-        <div class="prev" id="wPrev"><img id="wPrevI" alt="รูปที่แนบ"><button type="button" id="wDel" aria-label="ลบรูป">✕</button></div>
-      </div>
-      <label class="field"><span>กระซิบราคาในใจ 🤫</span><span class="money"><b>฿</b><input id="wPrice" inputmode="numeric" autocomplete="off"></span></label>
-      <div class="whoS" data-whoslot></div>
-      <button class="btn" type="button" id="wSend" style="width:100%" hidden>ส่งให้ cherryclub 🪄</button>
-      <div id="wDone" class="done" hidden><b>ร้านได้รับแล้วนะคะ 💖</b><p>เจอเมื่อไหร่จะทักกลับไปน้า อยากคุยเพิ่มทักมาได้เลย</p></div>
-      <div class="two" id="wChat"><a class="btn mint" data-send="line" data-ch="line" href="https://lin.ee/w3Z7IV6">LINE_I ส่งทาง LINE</a><a class="btn lav" data-send="x" data-ch="x" href="https://x.com/ppjkm327">X_I ส่งทาง X</a></div>
-      <p class="err" id="wErr"></p>
-    </div>
-  </div>
-</section>
-
-<section class="sec" aria-labelledby="ph">
-  <h2 class="sub" id="ph"><i aria-hidden="true">💸</i>ชำระเงิน</h2>
-  <p class="lead">ใส่ยอดสินค้า แล้วทำตามขั้นตอนได้เลยค่ะ</p>
-  <div class="frame pay" id="pay">
-    <div class="seg" id="pMode"><button type="button" aria-pressed="true" data-m="pay">ชำระเงิน</button><button type="button" aria-pressed="false" data-m="slip">แนบสลิป</button></div>
-    <div class="bar" id="pBar"></div>
-    <div data-p="1">
-      <div class="field"><span>สินค้าที่สั่ง</span><div class="cart" id="cart1"></div></div>
-      <div class="sum">
-        <label class="cell"><span>ยอดสินค้า</span><span class="money"><b>฿</b><input id="pAmt" inputmode="decimal" autocomplete="off"></span></label>
-        <div class="cell"><span>ค่าส่ง</span><strong>50฿</strong></div>
-        <div class="cell tot"><span>ยอดรวมทั้งหมด</span><strong id="pTot">50฿</strong></div>
-      </div>
-      <button class="btn" type="button" data-next style="width:100%">ไปต่อกันเลย →</button>
-    </div>
-    <div data-p="2" hidden>
-      <div class="bill"><p>🎀 ขออนุญาตแจ้งยอดโอนนะคับ 🎀</p><p class="amt" id="pShow"></p></div>
-      <div class="qr" id="pQr" hidden></div>
-      <button class="acct" type="button" id="pAcct"><span class="bk">SCB</span><span><small>ไทยพาณิชย์</small><b id="pNo"></b></span><em id="pCopy">แตะคัดลอก</em></button>
-      <p class="thx">โอนแล้วส่งสลิป + แจ้งชื่อ ที่อยู่ เบอร์โทรได้เลยน้า ขอบคุณค่ะ 💖</p>
-      <div class="two"><button class="btn cream" type="button" data-back>← ย้อนกลับ</button><button class="btn" type="button" data-next>โอนแล้ว →</button></div>
-    </div>
-    <div data-p="3" hidden>
-      <div class="field"><span>แนบสลิปการโอน</span>
-        <label class="pick" id="sPick">🧾 แตะเพื่อแนบสลิป<input type="file" accept="image/*" id="sImg"></label>
-        <div class="prev" id="sPrev"><img id="sPrevI" alt="สลิปที่แนบ"><button type="button" id="sDel" aria-label="ลบสลิป">✕</button></div>
-      </div>
-      <div class="two"><button class="btn cream" type="button" data-back>← ย้อนกลับ</button><button class="btn" type="button" data-next>ถัดไป →</button></div>
-    </div>
-    <div data-p="4" hidden>
-      <p class="lead">ขอข้อมูลสำหรับจัดส่งหน่อยนะคะ</p>
-      <div class="whoS" data-whoslot></div>
-      <div class="field"><span>สินค้าที่สั่ง</span><div class="cart" id="cart4"></div></div>
-      <label class="field"><span>ชื่อผู้รับ</span><input class="inp" id="aName" autocomplete="name"></label>
-      <label class="field"><span>เบอร์โทร</span><input class="inp" id="aTel" inputmode="tel" autocomplete="tel"></label>
-      <label class="field"><span>ที่อยู่</span><textarea class="inp" id="aAddr" autocomplete="street-address"></textarea></label>
-      <label class="field"><span>หมายเหตุ</span><textarea class="inp" id="aNote" style="min-height:60px"></textarea></label>
-      <a class="btn" id="pSend" data-ch="line" href="https://lin.ee/w3Z7IV6" style="width:100%">ส่งให้ cherryclub 🍒</a>
-      <button class="btn" type="button" id="pSubmit" style="width:100%" hidden>ส่งคำสั่งซื้อ 🍒</button>
-      <button class="btn cream" type="button" data-back style="width:100%;margin-top:12px">← ย้อนกลับ</button>
-    </div>
-    <div data-p="5" hidden>
-      <div class="done big"><span class="em">💖</span><b>ได้รับคำสั่งซื้อแล้วค่ะ</b><p>รหัสคำสั่งซื้อของคุณ</p><button class="code" type="button" id="oCode"></button><small>แตะรหัสเพื่อคัดลอก · เก็บไว้เช็กสถานะนะคะ</small></div>
-      <a class="btn mint" id="oLine" data-ch="line" href="https://lin.ee/w3Z7IV6" style="width:100%">LINE_I แจ้งร้านทาง LINE</a>
-      <a class="btn lav" id="oTrack" href="#tk" style="width:100%;margin-top:12px">📦 ดูสถานะคำสั่งซื้อ</a>
-    </div>
-    <p class="err" id="pErr"></p>
-  </div>
-</section>
-
-<section class="sec" aria-labelledby="tkh" id="tk">
-  <h2 class="sub" id="tkh"><i aria-hidden="true">📦</i>เช็กสถานะคำสั่งซื้อ</h2>
-  <p class="lead">ใส่รหัสคำสั่งซื้อกับเบอร์โทร 4 ตัวท้ายได้เลยค่ะ</p>
-  <div class="frame track">
-    <div class="mine" id="tMine"></div>
-    <div class="two"><label class="field"><span>รหัสคำสั่งซื้อ</span><input class="inp" id="tCode" autocomplete="off" autocapitalize="characters" placeholder="CHxxxxx"></label><label class="field"><span>เบอร์ 4 ตัวท้าย</span><input class="inp" id="tTel" inputmode="numeric" maxlength="4" autocomplete="off"></label></div>
-    <button class="btn" type="button" id="tGo" style="width:100%">เช็กเลย 🔍</button>
-    <p class="err" id="tErr"></p>
-    <div id="tOut"></div>
-  </div>
-</section>
-
-<section class="sec" aria-labelledby="byh" id="by" hidden>
-  <h2 class="sub" id="byh"><i aria-hidden="true">🍒</i>ของที่ขายออกล่าสุด</h2>
-  <p class="lead">ไปอยู่บ้านใหม่แล้ว ขอบคุณทุกคนที่มาอุดหนุนนะคะ 💗</p>
-  <div class="soldrow" id="byList"></div>
-</section>
 
 <section class="sec" aria-labelledby="fh">
   <h2 class="sub" id="fh"><i aria-hidden="true">❓</i>คำถามที่พบบ่อย</h2>
@@ -407,7 +409,8 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:26px 16px 40px
 .dots button[aria-current=true]{background:var(--hot);width:22px;border-radius:99px}
 .panel h2{margin:10px 0 2px;font-size:22px;line-height:1.25}
 .sh{margin:0;color:var(--soft)}
-.note{margin:12px 0;background:linear-gradient(135deg,var(--butter),var(--peach));border-radius:20px;padding:12px 14px;font-size:15px;display:flex;gap:8px}
+.note{margin:10px 0 12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:400 14.5px/1.5 'Noto Sans Thai',sans-serif;color:var(--soft)}
+.note i{font-style:normal;font:500 11.5px Mitr,sans-serif;letter-spacing:.5px;color:#a0567a;background:var(--blush);border-radius:8px;padding:2px 8px}
 .pr{display:flex;align-items:center;justify-content:space-between;margin:6px 0 14px;background:#fff;border-radius:20px;padding:10px 16px;box-shadow:inset 0 0 0 3px var(--blush)}
 .pr span{font:15px Mitr,sans-serif;color:var(--soft)}
 .pr b{font:600 22px Mitr,sans-serif;color:var(--hot)}
@@ -518,9 +521,10 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:26px 16px 40px
 .tp img{width:86px;height:86px;object-fit:cover;border-radius:16px;border:3px solid #fff;box-shadow:0 3px 8px rgba(120,80,200,.15);margin-bottom:4px}
 .ttext{margin:0;font-size:14px}
 .ttot{margin-top:8px;text-align:right;font-size:14px}.ttot b{font:600 18px Mitr,sans-serif;color:var(--hot)}
-.trk{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border-radius:16px;padding:10px 12px}
+.trk{width:100%;border:0;font:inherit;color:var(--ink);text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border-radius:16px;padding:10px 12px}
 .trk b{font:600 18px Mitr,sans-serif;letter-spacing:1px;word-break:break-all}
 .trk em{flex:none;font:500 12px Mitr,sans-serif;font-style:normal;background:var(--mint);color:#23704a;border-radius:99px;padding:4px 10px}
+.tgo{width:100%;margin-top:10px;min-height:44px;font-size:14px}
 .tinfo.tw{background:linear-gradient(135deg,var(--butter),var(--peach))}
 /* ของที่ขายออก */
 .soldrow{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x proximity}
@@ -542,6 +546,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:26px 16px 40px
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="dName"><div class="panel" id="panel"></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script>
@@ -581,7 +586,6 @@ const thunk=()=>{tone(180,0,.15,'triangle',.22);tone(120,.05,.2,'sine',.18)};
 const fanfare=()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.35,'triangle',.12));
 const blip=()=>tone(1200,0,.06,'sine',.07);
 
-
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,button,.card,[role="button"]');if(!b||b.matches('.x,[data-x],.rm,.ch'))return;b.classList.remove('boing');void b.offsetWidth;b.classList.add('boing')},{passive:true});
 document.addEventListener('animationend',e=>{if(e.animationName==='boing'||e.animationName==='cboing')e.target.classList.remove('boing')});
 ['spin','tGo','wSend','pSubmit'].forEach(id=>$(id)?.classList.add('wig'));
@@ -610,18 +614,17 @@ $('grid').addEventListener('keydown',e=>{const c=e.target.closest('.card');if(c&
 let who={x:'',anon:'tag'};try{Object.assign(who,JSON.parse(localStorage.getItem('cc_who')||'{}'))}catch(e){}
 const xAcc=()=>String(who.x||'').trim();const anon='tag';
 const whoLine=()=>xAcc()?`\nชื่อ: ${xAcc()}`:'';
-const WHO=()=>`<div class="who"><label class="field"><span>ชื่อเรียกของคุณ 🎀</span><span class="money"><b>🍒</b><input data-who="x" value="${esc(xAcc())}" autocomplete="nickname" spellcheck="false" placeholder="ชื่อจริง ชื่อเล่น หรือนามแฝงก็ได้น้า"></span></label></div>`;
+const WHO=()=>`<div class="who"><label class="field"><span>ชื่อของคุณ 🎀</span><span class="money"><b>🍒</b><input data-who="x" value="${esc(xAcc())}" autocomplete="nickname" spellcheck="false"></span></label></div>`;
 const buyMsg=p=>`สวัสดีค่ะ สนใจ ${p.name} ${shade(p)} ราคา ${baht(p.price)}฿ ค่ะ 🍒${whoLine()}`;
 const offerMsg=(p,v)=>`สวัสดีค่ะ สนใจ ${p.name} ${shade(p)} ขอลดเหลือ ${v}฿ ได้มั้ยคะ 🥺${whoLine()}`;
 function fill(id){const p=find(id),imgs=[[p.a,'แพ็กเกจ'],...(p.b?[[p.b,'สวอช']]:[])];
  $('panel').innerHTML=`<div class="phead"><div class="grab"></div><div class="top"><span class="tag">${esc(p.cat)}</span><button class="x" type="button" data-x aria-label="ปิด">✕</button></div></div>
- <div class="gal" id="gal">${imgs.map(([s,l])=>`<figure><img src="${esc(s)}" alt="${esc(p.name)} ${l}"><figcaption>${l}</figcaption></figure>`).join('')}</div>
+ <div class="gal" id="gal">${imgs.map(([s,l])=>`<figure><img src="${esc(s)}" alt="${esc(p.name)} ${l}"></figure>`).join('')}</div>
  ${imgs.length>1?`<div class="dots">${imgs.map((_,i)=>`<button type="button" data-dot="${i}" aria-label="รูปที่ ${i+1}" aria-current="${i===0}"></button>`).join('')}</div>`:''}
  <h2 id="dName">${esc(p.name)}</h2><p class="sh">${esc(p.shade)}</p>
- ${p.note?`<div class="note"><span>📝</span><span>${esc(p.note)}</span></div>`:''}
+ ${p.note?`<p class="note"><i>โน้ต</i><span>“${esc(p.note)}”</span></p>`:''}
  ${p.sold?`<div class="soldbox">${CHERRY_SOLD}<p>ชิ้นนี้มีเจ้าของแล้วนะคะ ขอบคุณที่แวะมาดู 💗</p></div>`:`<div class="pr"><span>ราคา</span><b>${baht(p.price)}฿</b></div>
  <div class="duo"><button class="btn shine" type="button" data-open="buy">ซื้อสินค้านี้จิ้มเลย!</button><button class="btn cream" type="button" data-open="deal">ขอลดหน่อยได้มั้ย 🥺</button></div>
- <div class="drawer" id="dBuy">${WHO()}<p>ส่งข้อความหาเราทางไหนดีคะ</p><div class="two"><a class="btn mint" data-ch="line" href="${lnLink(buyMsg(p))}" data-msg="buy">${LI} LINE</a><a class="btn lav" data-ch="x" href="${xLink(buyMsg(p))}" data-msg="buy">${XI} X</a></div></div>
  <div class="drawer" id="dDeal">${WHO()}<label class="field"><span>กระซิบราคาในใจ 🤫</span><span class="money"><b>฿</b><input id="dPrice" inputmode="numeric" autocomplete="off"></span></label><div class="two"><a class="btn mint" data-ch="line" href="${LINE_URL}" data-msg="deal">${LI} ส่งทาง LINE</a><a class="btn lav" data-ch="x" href="${XURL}" data-msg="deal">${XI} ส่งทาง X</a></div><p class="err" id="dErr"></p></div>`}
  ${owner?`<div class="own"><b>เฉพาะเจ้าของร้าน</b><label class="field" style="margin:0"><span>ราคา</span><span class="money"><b>฿</b><input id="oPrice" inputmode="numeric" value="${esc(p.price)}"></span></label><button class="tog" type="button" id="oSold" aria-pressed="${p.sold}">${p.sold?'🍒 ติดป้าย SOLD OUT อยู่ · แตะเพื่อขายต่อ':'แตะเพื่อติดป้าย SOLD OUT'}</button></div>`:''}`;
  const g=$('gal');g?.addEventListener('scroll',()=>{const i=Math.round(g.scrollLeft/g.clientWidth);document.querySelectorAll('[data-dot]').forEach((d,k)=>d.setAttribute('aria-current',k===i))},{passive:true})}
@@ -633,7 +636,7 @@ function closeSheet(){openId=null;$('sheet').hidden=true;unlockScroll();lastFocu
 $('sheet').addEventListener('click',e=>{
  if(e.target===$('sheet')||e.target.closest('[data-x]')){closeSheet();return}
  const d=e.target.closest('[data-dot]');if(d){const g=$('gal');g.scrollTo({left:g.clientWidth*d.dataset.dot,behavior:'smooth'});return}
- const o=e.target.closest('[data-open]');if(o){const a=$(o.dataset.open==='buy'?'dBuy':'dDeal'),b=$(o.dataset.open==='buy'?'dDeal':'dBuy');b.classList.remove('on');a.classList.toggle('on');blip();if(o.dataset.open==='deal')setTimeout(()=>$('dPrice')?.focus(),60);return}
+ const o=e.target.closest('[data-open]');if(o&&o.dataset.open==='buy'){goPay(openId);return}if(o){$('dDeal').classList.toggle('on');blip();if(o.dataset.open==='deal')setTimeout(()=>$('dPrice')?.focus(),60);return}
  const m=e.target.closest('[data-msg]');if(m){const p=find(openId);if(m.dataset.msg==='deal'){const v=$('dPrice').value.trim();if(!/^\d+$/.test(v)){e.preventDefault();$('dErr').textContent='กระซิบราคาเป็นตัวเลขก่อนนะคะ';return}copySend(offerMsg(p,v),m)}else copySend(buyMsg(p),m);fanfare();return}
  if(e.target.closest('#oSold')){const p=find(openId);save(openId,{sold:!p.sold});if(!p.sold)confetti()}
 });
@@ -693,8 +696,18 @@ function pShow(){document.querySelectorAll('[data-p]').forEach(d=>d.hidden=+d.da
 const payMsg=()=>['ชำระเงิน cherryclub 🍒',itemsLines(),total?`🎀 ขออนุญาตแจ้งยอดโอนนะคับ ${baht(total)}฿ 🎀`:'',xAcc()&&whoLine().trim(),`ชื่อผู้รับ: ${$('aName').value.trim()}`,`เบอร์โทร: ${$('aTel').value.trim()}`,`ที่อยู่: ${$('aAddr').value.trim()}`,$('aNote').value.trim()&&`หมายเหตุ: ${$('aNote').value.trim()}`,'(แนบสลิปยืนยันอีกครั้งนึงได้เลยค่ะ 🙇🏻‍♀️✨)'].filter(Boolean).join('\n');
 $('pAmt').addEventListener('input',()=>{const v=Number($('pAmt').value.replace(/,/g,''))||0;$('pTot').textContent=baht(v+SHIP)+'฿';$('pErr').textContent=''});
 $('pMode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;$('pMode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));mode=b.dataset.m;step=flow()[0];pShow();cartDraw();blip()});
-picker('sImg','sPrev','sPrevI','sDel','sPick',()=>$('pErr').textContent='');
-$('pay').addEventListener('click',e=>{
+picker('sImg','sPrev','sPrevI','sDel','sPick',()=>{$('pErr').textContent='';slipCheck=$('sImg').files[0]?checkSlip($('sImg').files[0]):null});
+/* เช็กว่าเป็นสลิปจริง (สลิปโอนเงินทุกธนาคารมี QR สำหรับตรวจสอบ) */
+let slipCheck=null;
+async function checkSlip(file){if(typeof jsQR!=='function')return true;const url=URL.createObjectURL(file);
+ try{const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
+  const c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});
+  for(const max of [1000,1600,700]){const sc=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));c.width=Math.round(im.naturalWidth*sc);c.height=Math.round(im.naturalHeight*sc);x.drawImage(im,0,0,c.width,c.height);
+   const d=x.getImageData(0,0,c.width,c.height);if(jsQR(d.data,c.width,c.height,{inversionAttempts:'attemptBoth'}))return true;
+   const h=Math.round(c.height/2),d2=x.getImageData(0,h,c.width,c.height-h);if(jsQR(d2.data,c.width,c.height-h))return true}
+  return false}catch(e){return true}finally{URL.revokeObjectURL(url)}}
+const slipBad=()=>{$('pErr').textContent='รูปนี้ไม่ใช่สลิปโอนเงินนะคะ 🥺 แนบสลิปที่มี QR code มุมล่างได้เลยค่ะ';$('sImg').value='';$('sPrev').classList.remove('on');$('sPick').style.display='';slipCheck=null};
+$('pay').addEventListener('click',async e=>{
  if(e.target.closest('[data-back]')){const f=flow();step=f[Math.max(0,f.indexOf(step)-1)];pShow();return}
  if(!e.target.closest('[data-next]'))return;
  if(step===1){if(!cart.length){$('pErr').textContent='เลือกสินค้าที่สั่งก่อนนะคะ';return}const v=Number($('pAmt').value.replace(/,/g,''));if(!(v>0)){$('pErr').textContent='ใส่ยอดสินค้าก่อนนะคะ';$('pAmt').focus();return}
@@ -702,10 +715,10 @@ $('pay').addEventListener('click',e=>{
   const q=$('pQr');q.innerHTML='';q.hidden=!(PROMPTPAY&&window.QRCode);if(!q.hidden)new QRCode(q,{text:ppPayload(PROMPTPAY,total),width:360,height:360,correctLevel:QRCode.CorrectLevel.M});
   $('pNo').textContent=SCB_NO.replace(/(\d{3})(\d)(\d{5})(\d)/,'$1-$2-$3-$4');step=2}
  else if(step===2)step=3;
- else if(step===3){if(!$('sImg').files[0]){$('pErr').textContent='แนบสลิปก่อนนะคะ';return}step=4}
+ else if(step===3){if(!$('sImg').files[0]){$('pErr').textContent='แนบสลิปก่อนนะคะ';return}const nb=e.target.closest('[data-next]');nb.disabled=true;const ok=await (slipCheck||checkSlip($('sImg').files[0]));nb.disabled=false;if(!ok){slipBad();return}step=4}
  pShow();blip()});
 $('pAcct').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(SCB_NO);$('pCopy').textContent='คัดลอกแล้ว ✓';fanfare();setTimeout(()=>$('pCopy').textContent='แตะคัดลอก',2000)}catch(err){$('pCopy').textContent='กดค้างเพื่อคัดลอก'}});
-$('pSend').addEventListener('click',e=>{if(!$('aName').value.trim()||!$('aTel').value.trim()||!$('aAddr').value.trim()){e.preventDefault();$('pErr').textContent='กรอกชื่อ เบอร์โทร และที่อยู่ให้ครบนะคะ';return}copySend(payMsg(),$('pSend'));fanfare()});
+$('pSend').addEventListener('click',e=>{if(!telOk()&&$('aTel').value.trim()){e.preventDefault();$('pErr').textContent='เบอร์โทรต้องมี 10 หลักนะคะ';return}if(!$('aName').value.trim()||!$('aTel').value.trim()||!$('aAddr').value.trim()){e.preventDefault();$('pErr').textContent='กรอกชื่อ เบอร์โทร และที่อยู่ให้ครบนะคะ';return}copySend(payMsg(),$('pSend'));fanfare()});
 pShow();
 const pSync=()=>setLinks([$('pSend')],payMsg());['input','change','click'].forEach(ev=>$('pay').addEventListener(ev,()=>setTimeout(pSync)));
 
@@ -733,6 +746,18 @@ document.addEventListener('click',e=>{
  const un=e.target.closest('[data-unc]');if(un){cart=cart.filter(i=>i!==un.dataset.unc);saveCart();cartDraw();blip();return}
  const m=e.target.closest('[data-msg]');if(m&&openId&&!cart.includes(openId)){cart.push(openId);saveCart();cartDraw()}},true);
 $('pAmt').addEventListener('input',()=>{$('pAmt').dataset.touched=$('pAmt').value?'1':''});
+
+/* กดซื้อ → ไปหน้าชำระเงินเลย */
+function goPay(id){if(id&&!cart.includes(id)){cart.push(id);saveCart()}closeSheet();mode='pay';step=1;
+ $('pMode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m==='pay'));delete $('pAmt').dataset.touched;pShow();cartDraw();fanfare();
+ setTimeout(()=>{document.getElementById('ph').scrollIntoView({behavior:'smooth',block:'start'});toast('ใส่ตะกร้าแล้ว ชำระเงินต่อได้เลยค่ะ 🛍')},120)}
+/* ขนส่ง */
+const CARRIERS={ems:['ไปรษณีย์ไทย EMS','📮',n=>`https://track.thailandpost.co.th/?trackNumber=${encodeURIComponent(n)}`],flash:['Flash Express','⚡',n=>`https://www.flashexpress.co.th/fle/tracking?se=${encodeURIComponent(n)}`],kerry:['Kerry Express (KEX)','🚚',n=>`https://th.kex-express.com/th/track/?track=${encodeURIComponent(n)}`]};
+const parseTrk=t=>{const m=String(t||'').match(/^(ems|flash|kerry):(.*)$/);return m?{c:m[1],n:m[2].trim()}:{c:'',n:String(t||'').trim()}};
+/* เบอร์โทร 000 000 0000 */
+const telDigits=()=>$('aTel').value.replace(/\D/g,'');
+$('aTel').addEventListener('input',()=>{const d=telDigits().slice(0,10);const f=d.length>6?`${d.slice(0,3)} ${d.slice(3,6)} ${d.slice(6)}`:d.length>3?`${d.slice(0,3)} ${d.slice(3)}`:d;if($('aTel').value!==f)$('aTel').value=f});
+const telOk=()=>/^0\d{9}$/.test(telDigits());
 /* ===== standalone: Supabase ===== */
 const CFG=window.CC_CONFIG||{};let sb=null;
 try{if(CFG.url&&CFG.key&&window.supabase)sb=window.supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:false}})}catch(e){sb=null}
@@ -745,7 +770,6 @@ document.querySelectorAll('[data-whoslot]').forEach(el=>el.innerHTML=WHO());
 const syncWho=()=>{document.querySelectorAll('[data-who="x"]').forEach(i=>{if(document.activeElement!==i)i.value=xAcc()});document.querySelectorAll('.who [data-a]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===who.anon))};
 document.addEventListener('input',e=>{if(e.target.dataset.who!=='x'||e.target.closest('#sheet'))return;const v=e.target.value;who.x=v;store.set('cc_who',who);syncWho();wSync&&wSync()});
 document.addEventListener('click',e=>{const a=e.target.closest('.who [data-a]');if(!a||a.closest('#sheet'))return;who.anon=a.dataset.a;store.set('cc_who',who);syncWho();blip();wSync&&wSync()});
-
 
 /* image helpers */
 async function shrink(file){const url=URL.createObjectURL(file);try{const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
@@ -767,20 +791,22 @@ wText=()=>wText2()+(sb&&!$('wDone').hidden?'\n(ส่งรายละเอี
 wSync();
 
 /* payment -> order */
-if(sb){$('pSend').hidden=true;$('pSubmit').hidden=false}
+$('pSend').hidden=true;$('pSubmit').hidden=false;
 let lastCode='';
 $('pSubmit').addEventListener('click',async()=>{const err=$('pErr');
  if(!$('aName').value.trim()||!$('aTel').value.trim()||!$('aAddr').value.trim()){err.textContent='กรอกชื่อ เบอร์โทร และที่อยู่ให้ครบนะคะ';return}
+ if(!telOk()){err.textContent='เบอร์โทรต้องมี 10 หลักนะคะ เช่น 081 234 5678';$('aTel').focus();return}
  if(!cart.length){err.textContent='เลือกสินค้าที่สั่งก่อนนะคะ';return}
  if(!$('sImg').files[0]){err.textContent='แนบสลิปก่อนนะคะ';return}
  const btn=$('pSubmit');btn.disabled=true;btn.textContent='กำลังส่งคำสั่งซื้อ...';err.textContent='';
- try{const lines0=itemsLines();const slip=await upOrder($('sImg').files[0],'slips'),pics=[];
+ try{const lines0=itemsLines(),tot0=total||(cartSum()?cartSum()+SHIP:0),tel0=$('aTel').value.trim();let data='';
+  if(sb){const slip=await upOrder($('sImg').files[0],'slips'),pics=[];
   const amt=Number($('pAmt').value.replace(/,/g,''))||0;
-  const {data,error}=await sb.rpc('place_order',{p:{x:xAcc(),anon:false,items:itemsText(),amount:amt,total:total||0,name:$('aName').value.trim(),tel:$('aTel').value.trim(),address:$('aAddr').value.trim(),note:$('aNote').value.trim(),slip,pics}});
-  if(error||!data)throw error||0;lastCode=data;
-  const tel4=$('aTel').value.replace(/\D/g,'').slice(-4),mine=store.get('cc_orders',[]).filter(o=>o.c!==data);mine.unshift({c:data,t:tel4});store.set('cc_orders',mine.slice(0,5));cart=[];saveCart();
-  $('oCode').textContent=data;
-  const msg=['ชำระเงิน cherryclub 🍒',`รหัสคำสั่งซื้อ: ${data}`,lines0,total?`🎀 ขออนุญาตแจ้งยอดโอนนะคับ ${baht(total)}฿ 🎀`:'',xAcc()&&whoLine().trim(),`ชื่อผู้รับ: ${$('aName').value.trim()}`,'(แนบสลิปในเว็บแล้วค่ะ 🙇🏻‍♀️✨)'].filter(Boolean).join('\n');
+  const {data:r0,error}=await sb.rpc('place_order',{p:{prefix:((xAcc().match(/[A-Za-z]/g)||[]).join('')||(($('aName').value.match(/[A-Za-z]/g)||[]).join(''))||'CH').slice(0,2).toUpperCase(),x:xAcc(),anon:false,items:itemsText(),amount:amt,total:total||0,name:$('aName').value.trim(),tel:telDigits(),address:$('aAddr').value.trim(),note:$('aNote').value.trim(),slip,pics}});
+  if(error||!r0)throw error||0;data=r0}lastCode=data;
+  const tel4=$('aTel').value.replace(/\D/g,'').slice(-4);if(data){const mine=store.get('cc_orders',[]).filter(o=>o.c!==data);mine.unshift({c:data,t:tel4});store.set('cc_orders',mine.slice(0,5))}cart=[];saveCart();cartDraw();
+  $('oCode').textContent=data;$('oCode').closest('.done').querySelectorAll('p,.code,small').forEach(x=>x.hidden=!data);if(data){$('tCode').value=data;$('tTel').value=tel4}
+  const note0=$('aNote').value.trim();const msg=['ชำระเงิน cherryclub 🍒',lines0,tot0?`🎀 ขออนุญาตแจ้งยอดโอนนะคับ ${baht(tot0)}฿ 🎀`:'',`ชื่อผู้รับ: ${$('aName').value.trim()}`,`เบอร์โทร: ${tel0}`,`ที่อยู่: ${$('aAddr').value.trim()}`,note0&&`หมายเหตุ: ${note0}`,'(แนบสลิปยืนยันอีกครั้งนึงได้เลยค่ะ 🙇🏻‍♀️✨)'].filter(Boolean).join('\n');
   $('oLine').href=lnLink(msg);$('oLine').dataset.msgText=msg;
   step=5;pShow();$('pBar').querySelectorAll('span').forEach(x=>x.className='on');confetti();fanfare();mineDraw()}
  catch(e){err.textContent='ส่งไม่สำเร็จ ลองอีกครั้งนะคะ';btn.disabled=false;btn.textContent='ส่งคำสั่งซื้อ 🍒'}});
@@ -801,7 +827,7 @@ function tRender(o){const i=ST.findIndex(x=>x[0]===o.status);const pct=i<0?0:i/3
  ${pics.length?`<div class="tpics">${pics.map(p=>`<div class="tp"><img src="${esc(p.a)}" alt=""><span>${esc(p.name)}</span></div>`).join('')}</div>`:''}
  ${!pics.length&&it.text?`<p class="ttext">${esc(it.text).replace(/\n/g,'<br>')}</p>`:''}
  ${o.total?`<div class="ttot">ยอดรวม <b>${baht(o.total)}฿</b></div>`:''}</div>
- ${o.tracking?`<button class="tbox tmint" type="button" id="tTrk"><span class="th">🚚 เลขพัสดุ</span><span class="trk"><b>${esc(o.tracking)}</b><em>แตะคัดลอก</em></span></button>`:''}
+ ${o.tracking?(()=>{const t=parseTrk(o.tracking),c=CARRIERS[t.c];return `<div class="tbox tmint"><div class="th">${c?c[1]:'🚚'} ${c?esc(c[0]):'เลขพัสดุ'}</div><button class="trk" type="button" id="tTrk"><b>${esc(t.n)}</b><em>แตะคัดลอก</em></button>${c?`<a class="btn mint tgo" href="${esc(c[2](t.n))}" target="_blank" rel="noopener">🔎 เช็กพัสดุกับ ${esc(c[0])}</a>`:''}</div>`})():''}
  ${o.status==='shipped'?'<button class="btn" type="button" id="tGot" style="width:100%">ได้รับของแล้ว 💗</button>':''}
  ${o.status==='received'?'<div class="done"><b>ได้รับของแล้ว 💗</b><p>ขอบคุณที่อุดหนุน cherryclub นะคะ</p></div>':''}`;
  requestAnimationFrame(()=>setTimeout(()=>{const bar=$('tOut').querySelector('.steps i');if(bar)bar.style.width=pct+'%'},60))}
@@ -813,11 +839,12 @@ async function track(){const c=$('tCode').value.trim().toUpperCase(),t=$('tTel')
  catch(e){$('tErr').textContent='เช็กไม่สำเร็จ ลองอีกครั้งนะคะ'}finally{$('tGo').disabled=false}}
 $('tGo').addEventListener('click',track);
 $('tOut').addEventListener('click',async e=>{
- if(e.target.closest('#tTrk')){try{await navigator.clipboard.writeText(e.target.closest('#tTrk').querySelector('.trk b').textContent);toast('คัดลอกเลขพัสดุแล้วค่ะ ✓')}catch(er){}return}
+ if(e.target.closest('#tTrk')){try{await navigator.clipboard.writeText(e.target.closest('#tTrk').querySelector('b').textContent);toast('คัดลอกเลขพัสดุแล้วค่ะ ✓')}catch(er){}return}
  if(!e.target.closest('#tGot'))return;const b=$('tGot');b.disabled=true;
  try{const {data,error}=await sb.rpc('confirm_received',{c:$('tCode').value.trim().toUpperCase(),t:$('tTel').value.replace(/\D/g,'')});if(error||!data)throw 0;confetti();hearts&&hearts();fanfare();track()}
  catch(er){b.disabled=false;toast('กดไม่สำเร็จ ลองอีกครั้งนะคะ')}});
 mineDraw();
+{const m0=store.get('cc_orders',[])[0];if(m0&&!$('tCode').value){$('tCode').value=m0.c;$('tTel').value=m0.t}}
 {const q=new URLSearchParams(location.search).get('order');if(q){$('tCode').value=q.toUpperCase();const m=store.get('cc_orders',[]).find(o=>o.c===q.toUpperCase());if(m){$('tTel').value=m.t;track()}}}
 
 /* ของที่ขายออกล่าสุด */
