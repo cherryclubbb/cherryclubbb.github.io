@@ -211,6 +211,8 @@ body{background:linear-gradient(180deg,#fde4ec 0%,#efe8ff 45%,#e3f7ee 100%) fixe
 .mcard .mst{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .mcard .mst button{border:0;border-radius:12px;padding:7px 4px;font:500 13px Mitr,sans-serif;background:#faf6f8;color:var(--soft)}
 .mcard .mst button[data-mst="paid"][aria-pressed=true]{background:#7fd3a8;color:#fff}.mcard .mst button[data-mst="renew"][aria-pressed=true]{background:#ffb98a;color:#fff}.mcard .mst button[data-mst="cancelled"][aria-pressed=true]{background:#bdbdbd;color:#fff}
+
+.mcell.pd{box-shadow:inset 0 0 0 2px #d9ccff}.mcell small .pend{font-style:normal;background:#efe8ff;color:#5b45a0;border-radius:99px;padding:1px 7px}
 </style>
 </head>
 <body>
@@ -243,7 +245,7 @@ body{background:linear-gradient(180deg,#fde4ec 0%,#efe8ff 45%,#e3f7ee 100%) fixe
 <script src="config.js"></script>
 <script>
 /* auto-refresh when a newer version is uploaded */
-const APP_V='18';
+const APP_V='19';
 (function(){if(!/github\.io$/.test(location.hostname))return;const go=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APP_V='(\d+)'/);if(m&&m[1]!==APP_V){const u=new URL(location.href);if(u.searchParams.get('v')===m[1])return;u.searchParams.set('v',m[1]);location.replace(u.toString())}}).catch(()=>{});go();document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()})})();
 {
 const $=id=>document.getElementById(id);
@@ -257,6 +259,9 @@ const STS=[['new','🧾 รอตรวจสลิป'],['paid','💸 ชำร
 const SSTS=[['new','🧾 รอตรวจสลิป'],['paid','💗 เป็นสมาชิกแล้ว'],['renew','⏰ ถึงรอบต่อสมาชิก'],['cancelled','✕ ยกเลิกสมาชิก']];
 const stName=(s,so)=>((so?SSTS:STS).find(x=>x[0]===s)||STS.find(x=>x[0]===s)||[,s])[1];
 const isSO=o=>!!(o&&o.share&&o.share.only&&o.share.subs&&o.share.subs.length);
+const inMem=o=>isSO(o)&&o.status!=='new';
+const MSTS=SSTS.filter(x=>x[0]!=='new');
+function clearPend(sh){if(!sh||!sh.subs)return null;let ch=false;const c=JSON.parse(JSON.stringify(sh));c.subs.forEach(u=>(u.paid||[]).forEach(x=>{if(x.p){delete x.p;ch=true}}));return ch?c:null}
 const CFG=window.CC_CONFIG||{};
 if(!CFG.url||!CFG.key||!window.supabase){$('vNoCfg').hidden=false;throw new Error('no config')}
 const sb=window.supabase.createClient(CFG.url,CFG.key);
@@ -295,15 +300,15 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!
 
 /* orders */
 async function loadO(){const {data,error}=await sb.from('orders').select('*').order('created_at',{ascending:false}).limit(500);if(error){toast('โหลดคำสั่งซื้อไม่ได้ ลองล็อกอินใหม่นะคะ');return}orders=data||[];drawO();dbWarn()}
-function drawO(){drawM();const OO=orders.filter(o=>!isSO(o)),cnt=s=>OO.filter(o=>o.status===s).length;$('cO').textContent=cnt('new');
+function drawO(){drawM();const OO=orders.filter(o=>!inMem(o)),cnt=s=>OO.filter(o=>o.status===s).length;$('cO').textContent=cnt('new');
  $('oF').innerHTML=[['all','ทั้งหมด'],...STS].map(([k,n])=>`<button type="button" data-of="${k}" aria-pressed="${k===oFilter}">${n} ${k==='all'?OO.length:cnt(k)}</button>`).join('');
  const list=oFilter==='all'?OO:OO.filter(o=>o.status===oFilter);
- $('oList').innerHTML=list.length?list.map((o,i)=>`<button class="card" type="button" data-o="${o.id}" style="animation-delay:${Math.min(i,8)*40}ms"><span class="oi s-${o.status}">${({new:'🧾',paid:'💸',packing:'🎀',shipped:'🚚',received:'💗',cancelled:'🥺'})[o.status]||'📦'}</span><span><b>${esc(o.code)} · ${baht(o.total)}฿</b><small>${o.x_account?'🍒 '+esc(o.x_account)+' · ':''}${esc(o.name)}</small><small>${when(o.created_at)}</small></span><span class="pill s-${o.status}">${stName(o.status)}</span></button>`).join(''):'<p class="empty">ยังไม่มีคำสั่งซื้อในหมวดนี้ค่ะ</p>'}
+ $('oList').innerHTML=list.length?list.map((o,i)=>`<button class="card" type="button" data-o="${o.id}" style="animation-delay:${Math.min(i,8)*40}ms"><span class="oi s-${o.status}">${({new:'🧾',paid:'💸',packing:'🎀',shipped:'🚚',received:'💗',cancelled:'🥺'})[o.status]||'📦'}</span><span><b>${esc(o.code)} · ${baht(o.total)}฿</b><small>${o.x_account?'🍒 '+esc(o.x_account)+' · ':''}${esc(o.name)}</small><small>${when(o.created_at)}</small></span><span class="pill s-${o.status}">${isSO(o)?'🎬 หารแอป':stName(o.status)}</span></button>`).join(''):'<p class="empty">ยังไม่มีคำสั่งซื้อในหมวดนี้ค่ะ</p>'}
 $('oF').addEventListener('click',e=>{const b=e.target.closest('[data-of]');if(!b)return;oFilter=b.dataset.of;drawO()});
 $('oList').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b)openO(b.dataset.o)});
 let mFilter='all';
-function drawM(){const L=orders.filter(isSO).flatMap(o=>o.share.subs.map((u,i)=>({o,u,i})));const cnt=s=>L.filter(x=>x.o.status===s).length;$('cM').textContent=cnt('new')+cnt('renew');
- $('mF').innerHTML=[['all','ทั้งหมด'],...SSTS].map(([k,n])=>`<button type="button" data-mf="${k}" aria-pressed="${k===mFilter}">${n} ${k==='all'?L.length:cnt(k)}</button>`).join('');
+function drawM(){const L=orders.filter(inMem).flatMap(o=>o.share.subs.map((u,i)=>({o,u,i})));const cnt=s=>L.filter(x=>x.o.status===s).length;$('cM').textContent=cnt('renew');
+ $('mF').innerHTML=[['all','ทั้งหมด'],...MSTS].map(([k,n])=>`<button type="button" data-mf="${k}" aria-pressed="${k===mFilter}">${n} ${k==='all'?L.length:cnt(k)}</button>`).join('');
  const list=mFilter==='all'?L:L.filter(x=>x.o.status===mFilter);
  $('mList').innerHTML=list.length?list.map(({o,u},i)=>{const p=prods.find(x=>x.id===u.id)||{},D=subDates(u,o),soon=D.due&&(D.due-new Date())<3*864e5;
   const tag=u.plan==='ongoing'?'🔁 หารต่อเนื่อง':u.pay==='monthly'?'💳 จ่ายทีละเดือน':`🗓 ${(u.months||[]).length||1} เดือน`;
@@ -311,7 +316,7 @@ function drawM(){const L=orders.filter(isSO).flatMap(o=>o.share.subs.map((u,i)=>
   <small class="${soon&&o.status!=='cancelled'?'hot':''}">${D.due?`ต่อภายใน ${thD(D.due)}`:D.end?`ใช้ได้ถึง ${thD(D.end)}`:''}</small></div><span class="pill s-${o.status}">${stName(o.status,true)}</span>
   <div class="mst">${[['paid','เป็นสมาชิก'],['renew','ถึงรอบต่อ'],['cancelled','ยกเลิก']].map(([k,n])=>`<button type="button" data-mst="${k}" data-oid="${o.id}" aria-pressed="${o.status===k}">${n}</button>`).join('')}</div></div>`}).join(''):'<p class="empty">ยังไม่มีสมาชิกในหมวดนี้ค่ะ</p>'}
 $('mF').addEventListener('click',e=>{const b=e.target.closest('[data-mf]');if(!b)return;mFilter=b.dataset.mf;drawM()});
-$('mList').addEventListener('click',async e=>{const q=e.target.closest('[data-mst]');if(q){const id=q.dataset.oid,st=q.dataset.mst;const {error}=await sb.from('orders').update({status:st,updated_at:new Date().toISOString()}).eq('id',id);if(error){toast(/check|status/i.test(error.message||'')?'ต้องรันไฟล์ update-5 ใน Supabase ก่อนนะคะ':'บันทึกไม่สำเร็จ ลองอีกครั้งนะคะ');return}const o=orders.find(x=>x.id===id);if(o)o.status=st;yay();toast('อัปเดตสถานะแล้วค่ะ ✓');drawO();return}
+$('mList').addEventListener('click',async e=>{const q=e.target.closest('[data-mst]');if(q){const id=q.dataset.oid,st=q.dataset.mst,o0=orders.find(x=>x.id===id),cp=st==='paid'?clearPend(o0&&o0.share):null;const up={status:st,updated_at:new Date().toISOString()};if(cp)up.share=cp;const {error}=await sb.from('orders').update(up).eq('id',id);if(error){toast(/check|status/i.test(error.message||'')?'ต้องรันไฟล์ update-5 ใน Supabase ก่อนนะคะ':'บันทึกไม่สำเร็จ ลองอีกครั้งนะคะ');return}const o=orders.find(x=>x.id===id);if(o){o.status=st;if(cp)o.share=cp}yay();toast('อัปเดตสถานะแล้วค่ะ ✓');drawO();return}
  const c=e.target.closest('[data-mo]');if(c)openO(c.dataset.mo)});
 const thD=d=>d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'});
 const addM=(d,n)=>{const y=d.getFullYear(),m=d.getMonth()+n,day=d.getDate(),last=new Date(y,m+1,0).getDate();return new Date(y,m,Math.min(day,last))};
@@ -348,19 +353,19 @@ async function openO(id,keep){const o=orders.find(x=>x.id===id);if(!o)return;con
 const ymOf=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
 const ymAdd=(k,n)=>{const [y,m]=k.split('-').map(Number);return ymOf(new Date(y,m-1+n,1))};
 function subBox(u,i,o){const p=prods.find(x=>x.id===u.id)||{},paid=(u.paid||[]).slice().sort((a,b)=>a.m.localeCompare(b.m)),ms=u.months||[],D=subDates(u,o);
- const cells=(u.plan==='ongoing'?paid.map(x=>x.m):ms).map(mm=>{const x=paid.find(y=>y.m===mm);return `<div class="mcell${x?' ok':''}"><b>${mLabel(mm)}</b>${x?(x.s?`<button type="button" class="sth" data-subslip="${esc(x.s)}"><span>🧾</span></button>`:'<div class="sth none">ไม่มีสลิป</div>'):'<div class="sth none">ยังไม่จ่าย</div>'}<small>${x?`จ่ายแล้ว ${baht(x.amt)}฿`:'&nbsp;'}</small>${x?`<button type="button" class="srm" data-subrm="${i}" data-m="${mm}" aria-label="ลบ">✕</button>`:''}</div>`}).join('');
+ const cells=(u.plan==='ongoing'?paid.map(x=>x.m):ms).map(mm=>{const x=paid.find(y=>y.m===mm);return `<div class="mcell${x?(x.p?' pd':' ok'):''}"><b>${mLabel(mm)}</b>${x?(x.s?`<button type="button" class="sth" data-subslip="${esc(x.s)}"><span>🧾</span></button>`:'<div class="sth none">ไม่มีสลิป</div>'):'<div class="sth none">ยังไม่จ่าย</div>'}<small>${x?(x.p?`<em class="pend">รอตรวจ</em> ${baht(x.amt)}฿`:`จ่ายแล้ว ${baht(x.amt)}฿`):'&nbsp;'}</small>${x?`<button type="button" class="srm" data-subrm="${i}" data-m="${mm}" aria-label="ลบ">✕</button>`:''}</div>`}).join('');
  const last=paid.length?paid[paid.length-1].m:null,now=ymOf(new Date());
- const opts=u.plan==='ongoing'?[last?ymAdd(last,1):now,last?ymAdd(last,2):ymAdd(now,1),last?ymAdd(last,3):ymAdd(now,2)]:ms.filter(mm=>!paid.some(y=>y.m===mm));
+ const lastOk=paid.filter(x=>!x.p).map(x=>x.m).pop()||null;const opts=u.plan==='ongoing'?[lastOk?ymAdd(lastOk,1):now]:ms.filter(mm=>!paid.some(y=>y.m===mm));
  const plan=u.plan==='ongoing'?'หารต่อเนื่อง':`หารเป็นเดือน · ${u.pay==='monthly'?'จ่ายทีละเดือน':'จ่ายครั้งเดียว'}`;
  return `<div class="box b-sub"><h3>🎬 สมาชิกหาร</h3><div class="subhd">${p.a?`<img src="${esc(imgSrc(p.a))}" alt="">`:''}<div><b>${esc(u.name||p.name||'')}</b><small>${plan} · ${baht(u.price)}฿/เดือน</small></div></div>
  <div class="sdates"><label><small>วันที่สมัคร (แก้ได้)</small><input type="date" data-substart="${i}" value="${ymd(D.st)}"></label>${D.due?`<div class="due"><small>ต่อรอบถัดไป ภายใน</small><b>${thD(D.due)}</b></div>`:D.end?`<div><small>ใช้ได้ถึง</small><b>${thD(D.end)}</b></div>`:''}</div>
  <div class="mgrid">${cells||'<p>ยังไม่มีเดือนที่จ่าย</p>'}</div>
- ${opts.length?`<div class="subadd"><h4>${u.plan==='ongoing'?'＋ ต่อเดือนถัดไป':'＋ บันทึกการโอนเดือนที่เหลือ'}</h4>
- <div class="mrow">${opts.map((mm,j)=>`<button type="button" data-subm="${i}" data-m="${mm}" aria-pressed="${j===0}">${mLabel(mm)}</button>`).join('')}</div>
+ ${opts.length?`<div class="subadd"><h4>${u.plan==='ongoing'?`＋ ต่อเดือน ${mLabel(opts[0])}`:'＋ บันทึกการโอนเดือนที่เหลือ'}</h4>
+ <div class="mrow"${u.plan==='ongoing'?' hidden':''}>${opts.map((mm,j)=>`<button type="button" data-subm="${i}" data-m="${mm}" aria-pressed="${j===0}">${mLabel(mm)}</button>`).join('')}</div>
  <div class="two2"><label class="field"><span>ยอดที่โอน</span><span class="money"><b>฿</b><input id="subAmt${i}" inputmode="numeric" value="${esc(u.price)}"></span></label>
  <label class="pickS"><input type="file" accept="image/*" id="subSlip${i}"><span id="subSlipL${i}">🧾 แนบสลิป<br><small>(ที่ลูกค้าส่งใน LINE)</small></span></label></div>
  <button class="btn mint" type="button" data-subsave="${i}" style="width:100%">ต่อแล้ว ✓</button></div>`:'<p class="subdone">จ่ายครบทุกเดือนแล้วค่ะ 💗</p>'}</div>`}
-async function saveShare(sh,msg,st){const up={share:sh,updated_at:new Date().toISOString()};if(st)up.status=st;const {error}=await sb.from('orders').update(up).eq('id',cur.id);if(error){toast(/share|column/i.test(error.message||'')?'ต้องรันไฟล์ update-4 ใน Supabase ก่อนนะคะ':'บันทึกไม่สำเร็จ ลองอีกครั้งนะคะ');return false}const i=orders.findIndex(x=>x.id===cur.id);orders[i]={...orders[i],share:sh,...(st?{status:st}:{})};yay();toast(msg);drawO();openO(cur.id,true);return true}
+async function saveShare(sh,msg,st){if(st==='paid'){const cp=clearPend(sh);if(cp)sh=cp}const up={share:sh,updated_at:new Date().toISOString()};if(st)up.status=st;const {error}=await sb.from('orders').update(up).eq('id',cur.id);if(error){toast(/share|column/i.test(error.message||'')?'ต้องรันไฟล์ update-4 ใน Supabase ก่อนนะคะ':'บันทึกไม่สำเร็จ ลองอีกครั้งนะคะ');return false}const i=orders.findIndex(x=>x.id===cur.id);orders[i]={...orders[i],share:sh,...(st?{status:st}:{})};yay();toast(msg);drawO();openO(cur.id,true);return true}
 document.addEventListener('click',async e=>{const t=e.target;
  const sm=t.closest('[data-subm]');if(sm){sm.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===sm));return}
  const sv=t.closest('[data-subsave]');if(sv&&cur){const i=+sv.dataset.subsave,sh=JSON.parse(JSON.stringify(cur.share)),u=sh.subs[i];const mb=$('pin').querySelector(`[data-subm="${i}"][aria-pressed="true"]`);if(!mb){toast('เลือกเดือนก่อนนะคะ');return}
@@ -371,8 +376,8 @@ document.addEventListener('click',async e=>{const t=e.target;
  const rm=t.closest('[data-subrm]');if(rm&&cur){if(!confirm(`ลบการจ่ายเดือน ${mLabel(rm.dataset.m)} ใช่มั้ยคะ`))return;const sh=JSON.parse(JSON.stringify(cur.share)),u=sh.subs[+rm.dataset.subrm];u.paid=(u.paid||[]).filter(x=>x.m!==rm.dataset.m);await saveShare(sh,'ลบแล้วค่ะ');return}
 });
 document.addEventListener('change',e=>{const ss=e.target.dataset&&e.target.dataset.substart;if(ss!==undefined&&cur&&e.target.value){const sh=JSON.parse(JSON.stringify(cur.share));sh.subs[+ss].start=e.target.value;saveShare(sh,'บันทึกวันที่สมัครแล้วค่ะ ✓');return}const id=e.target.id||'';if(id.startsWith('subSlip')){const l=$('subSlipL'+id.slice(7));if(l&&e.target.files[0])l.innerHTML='✅ แนบสลิปแล้ว<br><small>แตะเพื่อเปลี่ยน</small>'}});
-async function saveO(){const trk=$('oTrk').value.trim(),trkv=trk?(cur.carr?cur.carr+':'+trk:trk):'';if(trk&&!cur.carr){toast('เลือกขนส่งก่อนนะคะ');return}const {error}=await sb.from('orders').update({status:cur.status,tracking:trkv,updated_at:new Date().toISOString()}).eq('id',cur.id);
- if(error){toast(/check|status/i.test(error.message||'')?'ต้องรันไฟล์ update-5 ใน Supabase ก่อนนะคะ':'บันทึกไม่สำเร็จ ลองอีกครั้งนะคะ');return}yay();toast('บันทึกแล้วค่ะ ✓');const i=orders.findIndex(x=>x.id===cur.id);orders[i]={...orders[i],status:cur.status,tracking:trkv};drawO()}
+async function saveO(){const trk=$('oTrk').value.trim(),trkv=trk?(cur.carr?cur.carr+':'+trk:trk):'';if(trk&&!cur.carr){toast('เลือกขนส่งก่อนนะคะ');return}const cp=cur.status==='paid'?clearPend(cur.share):null;const up={status:cur.status,tracking:trkv,updated_at:new Date().toISOString()};if(cp)up.share=cp;const {error}=await sb.from('orders').update(up).eq('id',cur.id);
+ if(error){toast(/check|status/i.test(error.message||'')?'ต้องรันไฟล์ update-5 ใน Supabase ก่อนนะคะ':'บันทึกไม่สำเร็จ ลองอีกครั้งนะคะ');return}yay();toast('บันทึกแล้วค่ะ ✓');const i=orders.findIndex(x=>x.id===cur.id);orders[i]={...orders[i],status:cur.status,tracking:trkv,...(cp?{share:cp}:{})};drawO();if(cp||isSO(orders[i]))openO(cur.id,true)}
 
 /* products */
 async function loadCats(){try{const {data}=await sb.from('settings').select('value').eq('key','cats').maybeSingle();if(data&&Array.isArray(data.value)&&data.value.length)CATS=data.value.map(String)}catch(e){}}

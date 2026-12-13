@@ -221,11 +221,20 @@ textarea.inp{min-height:80px;resize:vertical}
       <div class="two"><button class="btn cream" type="button" data-back>← ย้อนกลับ</button><button class="btn" type="button" data-next>โอนแล้ว →</button></div>
     </div>
     <div data-p="3" hidden>
-      <div class="field"><span>แนบสลิปการโอน</span>
+      <div class="seg sk" id="sKind" hidden><button type="button" data-sk="buy" aria-pressed="true">ซื้อของ<small>สั่งผ่านแชทไว้แล้ว</small></button><button type="button" data-sk="renew" aria-pressed="false">ต่อสมาชิกรายเดือน<small>หารแอปกับร้าน</small></button></div>
+      <div id="rnBox" hidden>
+        <div class="field"><span>ต่อสมาชิกแอปไหนคะ</span><div class="rnapps" id="rnApps"></div></div>
+        <label class="field"><span>รหัสสมาชิก (รหัสคำสั่งซื้อเดิม)</span><input class="inp" id="rnCode" autocomplete="off" autocapitalize="characters" placeholder="เช่น BO8695"></label>
+        <div class="mine" id="rnMine"></div>
+        <div class="bill"><p>🎀 ยอดต่อสมาชิกเดือนนี้ 🎀</p><p class="amt" id="rnAmt">-</p></div>
+        <button class="acct" type="button" id="rnAcct"><span class="bk">SCB</span><span><small>ไทยพาณิชย์</small><b class="scbno"></b></span><em>แตะคัดลอก</em></button>
+      </div>
+      <div class="field" id="sField"><span>แนบสลิปการโอน</span>
         <label class="pick" id="sPick">🧾 แตะเพื่อแนบสลิป<input type="file" accept="image/*" id="sImg"></label>
         <p class="sok" id="sOk"></p><div class="prev" id="sPrev"><img id="sPrevI" alt="สลิปที่แนบ"><button type="button" id="sDel" aria-label="ลบสลิป">✕</button></div>
       </div>
-      <div class="two"><button class="btn cream" type="button" data-back>← ย้อนกลับ</button><button class="btn" type="button" data-next>ถัดไป →</button></div>
+      <div class="two" id="s3Btns"><button class="btn cream" type="button" data-back>← ย้อนกลับ</button><button class="btn" type="button" data-next>ถัดไป →</button></div>
+      <div id="rnOut" hidden></div>
     </div>
     <div data-p="4" hidden>
       <p class="lead">ขอข้อมูลสำหรับจัดส่งหน่อยนะคะ</p>
@@ -291,7 +300,7 @@ textarea.inp{min-height:80px;resize:vertical}
       <label class="field"><span>กระซิบราคาในใจ 🤫</span><span class="money"><b>฿</b><input id="wPrice" inputmode="numeric" autocomplete="off"></span></label>
       <div class="whoS" data-whoslot></div>
       <button class="btn" type="button" id="wSend" style="width:100%" hidden>ส่งให้ cherryclub 🪄</button>
-      <div id="wDone" class="done" hidden><b>ร้านได้รับแล้วนะคะ 💖</b><p>เจอเมื่อไหร่จะทักกลับไปน้า อยากคุยเพิ่มทักมาได้เลย</p></div>
+      <div id="wDone" class="done" hidden><b>cherryclub ได้รับข้อมูลเรียบร้อยนะคะ 💖</b></div>
       <div class="two" id="wChat"><a class="btn mint" data-send="line" data-ch="line" href="https://lin.ee/w3Z7IV6">LINE_I ส่งทาง LINE</a><a class="btn lav" data-send="x" data-ch="x" href="https://x.com/ppjkm327">X_I ส่งทาง X</a></div>
       <p class="err" id="wErr"></p>
     </div>
@@ -588,6 +597,13 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:26px 16px 40px
 .sdates small{display:block;font-size:11.5px;color:var(--soft)}.sdates b{font:500 14px Mitr,sans-serif}.sdates .due{box-shadow:inset 0 0 0 2px #ffd2e0}.sdates .due b{color:var(--hot)}
 .snote{margin:0 0 8px;font-size:12.5px;color:var(--soft)}
 .tinfo.tok{background:linear-gradient(135deg,#d9f5e6,#efe8ff)}
+
+.pay .seg.sk{margin-top:-4px}.pay .seg.sk small{display:block;font-size:11.5px;opacity:.8}
+.rnapps{display:grid;gap:8px}.rnapps button{display:flex;align-items:center;gap:10px;border:0;border-radius:18px;padding:8px 10px;background:#fff;box-shadow:inset 0 0 0 2px #e7ddff;text-align:left;font:inherit;color:var(--ink)}
+.rnapps img{width:46px;height:46px;border-radius:12px;object-fit:cover}.rnapps b{display:block;font:500 15px Mitr,sans-serif}.rnapps small{color:var(--soft);font-size:12.5px}
+.rnapps button[aria-pressed=true]{background:linear-gradient(180deg,#efe8ff,#dccfff);box-shadow:0 3px 0 #b9a5f5}
+#rnMine{margin:-4px 0 10px}
+.mc b{font-weight:600;margin-right:6px}.mc.pd{background:#efe8ff;color:#5b45a0;box-shadow:none}
 </style>
 <div class="lb" id="lb" hidden><figure><img src="line-qr.png" alt="QR code เพิ่มเพื่อน LINE cherryclub"><figcaption>LINE @521uhxyx</figcaption></figure></div>
 <script type="application/json" id="cc-data">[{"id": "getbeaute-always-you", "name": "GetBeaute Blush Stick", "shade": "สี Always You · ชมพูโรสโกลว์", "note": "สีละมุนมาก เผื่อใครอยากลอง", "cat": "Blush", "price": 150, "a": "p1.jpg", "b": "p2.jpg", "sold": false}, {"id": "bwb-05-dare", "name": "BWB Blush Stick", "shade": "สี 05 DARE", "note": "ทิ้งไว้สักพักสีละมุนมาก ลดได้", "cat": "Blush", "price": 200, "a": "bwb-a.jpg", "sold": false, "b": "bwb-b.jpg"}, {"id": "colorkey-lip-m01", "name": "Color Key ลิป", "shade": "สี M01", "note": "เนื้อฟุ้งๆ ละมุน สวยมาก", "cat": "Lips", "price": 150, "a": "ckm01-a.jpg", "b": "ckm01-b.jpg", "sold": false}, {"id": "sasi-pudding", "name": "Sasi Cuddle Joy Blur Pudding", "shade": "ลิปเนื้อนุ่ม โทนอมส้ม", "note": "สายลิปอมส้มจัดห้ามพลาด", "cat": "Lips", "price": 30, "a": "sasi-a.jpg", "b": "sasi-b.jpg", "sold": false}, {"id": "kate-04", "name": "KATE ลิปสติก", "shade": "สี 04 Pumpkin Wine", "note": "เนื้อดี ค่อนข้างทน", "cat": "Lips", "price": 100, "a": "kate-a.jpg", "b": "kate-b.jpg", "sold": false}, {"id": "timephoria-003", "name": "Time Phoria ลิปกด", "shade": "เบอร์ 003 Pinkish Dawn", "note": "มี 2 แท่ง ราคาต่อแท่ง", "cat": "Lips", "price": 70, "a": "timephoria-a.jpg", "sold": false, "b": "tp003-b.jpg"}, {"id": "timephoria-009", "name": "Time Phoria ลิปกด", "shade": "เบอร์ 009 Ruby Dew", "note": "มี 1 แท่ง", "cat": "Lips", "price": 70, "a": "timephoria-a.jpg", "sold": false, "b": "tp009-b.jpg"}, {"id": "loreal-220", "name": "L'Oréal Infallible Laque Resistance", "shade": "สี 220 Paris Sunset", "note": "ลองทาไปแค่ 2 รอบ", "cat": "Lips", "price": 100, "a": "loreal-a.jpg", "sold": false, "b": "loreal-b.jpg"}, {"id": "babyglam", "name": "Baby Glam ลิป", "shade": "สี Orange 02", "note": "ซื้อมาผิดสี", "cat": "Lips", "price": 170, "a": "babyglam-a.jpg", "sold": false, "b": "babyglam-b.jpg"}, {"id": "colorkey-cushion", "name": "Color Key คุชชั่น", "shade": "สี P0-01", "note": "ใช้ไปประมาณ 3 รอบ แถมพัฟใหม่", "cat": "Cushion", "price": 150, "a": "cushion-a.jpg", "sold": false, "b": "cushion-b.jpg"}, {"id": "originote", "name": "The Originote Brightening Moisturizer", "shade": "มอยส์เจอไรเซอร์ผิวกระจ่างใส", "note": "ใช้ไม่เยอะ แค่ลองใช้", "cat": "Skincare", "price": 60, "a": "origi-a.jpg", "b": "origi-b.jpg", "sold": false}, {"id": "boots-vitc", "name": "Boots Vitamin C Brightening Cream", "shade": "มอยส์เจอไรซิ่งครีม 50 ml", "note": "กลิ่นหอม เนื้อครีมนุ่ม", "cat": "Skincare", "price": 50, "a": "vitc-a.jpg", "b": "vitc-b.jpg", "sold": false}, {"id": "boots-body-serum", "name": "Boots Body Serum สูตรสีม่วง", "shade": "Niacinamide Pro-Retinol 200 ml", "note": "ใช้ไปไม่เกิน 10 ครั้ง ซึมไว กลิ่นหอม", "cat": "Body & Hair", "price": 70, "a": "bodyserum-a.jpg", "b": "bodyserum-b.jpg", "sold": false}, {"id": "grace-glow", "name": "Grace and Glow Hair Mist", "shade": "ขวดชมพู + ขวดม่วง (2 ขวด)", "note": "ฉีดให้ผมหอม ลดได้", "cat": "Body & Hair", "price": 50, "a": "gg-a.jpg", "b": "gg-b.jpg", "sold": false}, {"id": "instax-mini-evo", "name": "Fujifilm Instax mini Evo", "shade": "กล้องโพลารอยด์ มีกล่อง", "note": "ราคารวมส่งแล้ว", "cat": "Camera", "price": 5100, "a": "cam-a.jpg", "b": "cam-b.jpg", "sold": false}]</script>
@@ -599,7 +615,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:26px 16px 40px
 <script src="config.js"></script>
 <script>
 /* auto-refresh when a newer version is uploaded */
-const APP_V='18';
+const APP_V='19';
 (function(){if(!/github\.io$/.test(location.hostname))return;const go=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APP_V='(\d+)'/);if(m&&m[1]!==APP_V){const u=new URL(location.href);if(u.searchParams.get('v')===m[1])return;u.searchParams.set('v',m[1]);location.replace(u.toString())}}).catch(()=>{});go();document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()})})();
 {
 let CATS=['Lips','Blush','Cushion','Skincare','Body & Hair','Camera'];const ALL='All';
@@ -612,7 +628,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const baht=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
 const view=p=>{const o=over[p.id]||{};return {...p,price:o.price??p.price,sold:o.sold??p.sold}};
-const find=id=>view(items.find(x=>x.id===id));
+const find=id=>{const p=items.find(x=>x.id===id);return p?view(p):undefined};
 const shade=p=>String(p.shade||'').split('·')[0].trim();
 const kindOf=p=>p.kind||'cosmetic',metaOf=p=>p.meta||{};
 const mLabel=k=>{const [y,m]=String(k).split('-').map(Number);return y?new Date(y,m-1,1).toLocaleDateString('th-TH',{month:'short',year:'2-digit'}):k};
@@ -779,15 +795,49 @@ const f2=(id,v)=>id+String(v.length).padStart(2,'0')+v;
 function crc16(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=c&0x8000?(c<<1)^0x1021:c<<1;c&=0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
 function ppPayload(id,amt){const t=id.replace(/\D/g,'');const acc=t.length>=13?f2('02',t):f2('01',('0000000000000'+'66'+t.replace(/^0/,'')).slice(-13));const p=f2('00','01')+f2('01','12')+f2('29',f2('00','A000000677010111')+acc)+f2('53','764')+f2('54',amt.toFixed(2))+f2('58','TH')+'6304';return p+crc16(p)}
 let mode='pay',step=1,total=0;
-const flow=()=>mode==='pay'?[1,2,3,4]:[3,4];
-function pShow(){document.querySelectorAll('[data-p]').forEach(d=>d.hidden=+d.dataset.p!==step);const f=flow(),i=f.indexOf(step);
+let sKind='buy',rnApp='',rnDone=false;
+const flow=()=>mode==='pay'?[1,2,3,4]:sKind==='renew'?[3]:[3,4];
+function pShow(){document.querySelectorAll('[data-p]').forEach(d=>d.hidden=+d.dataset.p!==step);rnSync();const f=flow(),i=f.indexOf(step);
  $('pBar').innerHTML=f.map((_,k)=>`<span class="${k<=i?'on':''}"></span>`).join('');$('pErr').textContent='';
  document.querySelectorAll('[data-p] [data-back]').forEach(b=>b.style.display=b.closest(`[data-p="${f[0]}"]`)?'none':'')}
 const payMsg=()=>['ชำระเงิน cherryclub 🍒',itemsLines(),total?`🎀 ขออนุญาตแจ้งยอดโอนนะคับ ${baht(total)}฿ 🎀`:'',xAcc()&&whoLine().trim(),`ชื่อผู้รับ: ${$('aName').value.trim()}`,`เบอร์โทร: ${$('aTel').value.trim()}`,`ที่อยู่: ${$('aAddr').value.trim()}`,$('aNote').value.trim()&&`หมายเหตุ: ${$('aNote').value.trim()}`,'(แนบสลิปยืนยันอีกครั้งนึงได้เลยค่ะ 🙇🏻‍♀️✨)'].filter(Boolean).join('\n');
 $('pAmt').addEventListener('input',()=>{const v=Number($('pAmt').value.replace(/,/g,''))||0;$('pTot').textContent=baht(v+shipFee())+'฿';$('pErr').textContent=''});
-$('pMode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;$('pMode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));mode=b.dataset.m;step=flow()[0];pShow();cartDraw();blip()});
+$('pMode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;rnDone=false;$('pMode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));mode=b.dataset.m;step=flow()[0];pShow();cartDraw();blip()});
 picker('sImg','sPrev','sPrevI','sDel','sPick',()=>{$('pErr').textContent='';$('sOk')&&($('sOk').textContent='');slipCheck=$('sImg').files[0]?slipVerify($('sImg').files[0]):null;if(slipCheck)slipShow()});
 async function slipShow(){const p=slipCheck,el=$('sOk');if(!el)return;el.className='sok wait';el.textContent='🔎 กำลังตรวจสลิป...';const r=await p;if(p!==slipCheck)return;if(r.ok){el.className='sok good';el.textContent=r.amt?`✓ ยอดในสลิปตรงกับ ${baht(r.amt)}฿ เรียบร้อยค่ะ`:'✓ แนบสลิปเรียบร้อยค่ะ'}else{el.className='sok';el.textContent=''}}
+/* ต่อสมาชิกรายเดือน */
+function rnSync(){const sl=mode==='slip',rn=sl&&sKind==='renew';$('sKind').hidden=!sl;$('sKind').querySelectorAll('[data-sk]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sk===sKind));
+ $('rnBox').hidden=!rn||rnDone;$('sField').hidden=rnDone&&rn;$('s3Btns').hidden=rnDone&&rn;$('rnOut').hidden=!(rn&&rnDone);const nx=$('s3Btns').querySelector('[data-next]');if(nx)nx.textContent=rn?'ต่อสมาชิกเลย →':'ถัดไป →';$('sKind').hidden=!sl||(rn&&rnDone);
+ if(rn&&!rnDone){const apps=items.map(view).filter(p=>kindOf(p)==='share');if(!rnApp&&apps.length===1)rnApp=apps[0].id;
+  $('rnApps').innerHTML=apps.length?apps.map(p=>`<button type="button" data-rnapp="${esc(p.id)}" aria-pressed="${p.id===rnApp}"><img src="${esc(p.a)}" alt=""><span><b>${esc(p.name)}</b><small>${baht(p.price)}฿/เดือน</small></span></button>`).join(''):'<p class="soldempty">ยังไม่มีแอปที่เปิดหารนะคะ</p>';
+  const p=find(rnApp);$('rnAmt').textContent=p?baht(p.price)+'฿':'-';
+  const mine=store.get('cc_orders',[]).filter(o=>o.s);$('rnMine').innerHTML=mine.map(o=>`<button type="button" data-rnc="${esc(o.c)}">🎬 ${esc(o.c)}</button>`).join('');
+  if(!$('rnCode').value&&mine[0])$('rnCode').value=mine[0].c}}
+document.querySelectorAll('.scbno').forEach(b=>b.textContent=SCB_NO.replace(/(\d{3})(\d)(\d{5})(\d)/,'$1-$2-$3-$4'));
+$('rnAcct').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(SCB_NO);$('rnAcct').querySelector('em').textContent='คัดลอกแล้ว ✓';fanfare()}catch(err){}});
+$('sKind').addEventListener('click',e=>{const b=e.target.closest('[data-sk]');if(!b)return;sKind=b.dataset.sk;rnDone=false;step=3;slipCheck=null;$('pErr').textContent='';pShow();if($('sImg').files[0]){slipCheck=slipVerify($('sImg').files[0]);slipShow()}blip()});
+$('rnBox').addEventListener('click',e=>{const a=e.target.closest('[data-rnapp]');if(a){rnApp=a.dataset.rnapp;rnSync();$('pErr').textContent='';if($('sImg').files[0]){slipCheck=slipVerify($('sImg').files[0]);slipShow()}blip();return}
+ const c=e.target.closest('[data-rnc]');if(c){$('rnCode').value=c.dataset.rnc;blip()}});
+async function rnSubmit(nb){const err=$('pErr'),c=$('rnCode').value.trim().toUpperCase(),p=find(rnApp);
+ if(!p){err.textContent='เลือกแอปที่จะต่อสมาชิกก่อนนะคะ';return}if(!c){err.textContent='ใส่รหัสสมาชิก (รหัสคำสั่งซื้อเดิม) ก่อนนะคะ';$('rnCode').focus();return}
+ if(!$('sImg').files[0]){err.textContent='แนบสลิปก่อนนะคะ';return}
+ if(!sb){err.textContent='ระบบยังไม่เปิดนะคะ ทักร้านทาง LINE ได้เลย';return}
+ const t0=nb.textContent;nb.disabled=true;nb.textContent='กำลังตรวจสลิป...';
+ try{if(!slipCheck||slipCheck.exp!==expAmt())slipCheck=slipVerify($('sImg').files[0]);const r=await slipCheck;
+  if(!r.ok){if(r.why==='amt'){err.textContent=`ยอดในสลิป (${baht(r.found)}฿) ไม่ตรงกับยอดต่อสมาชิก ${baht(p.price)}฿ นะคะ 🥺`;slipReset()}else slipBad();return}
+  nb.textContent='กำลังส่ง...';const slip=await upOrder($('sImg').files[0],'slips');
+  const {data,error}=await sb.rpc('renew_share',{c,app:p.id,slip});
+  if(error){const m=String(error.message||'');err.textContent=/notfound|noapp/.test(m)?'ไม่เจอรหัสสมาชิกนี้ของแอปที่เลือกนะคะ ลองเช็กรหัสอีกครั้งค่ะ':/allpaid/.test(m)?'สมาชิกนี้จ่ายครบทุกเดือนแล้วค่ะ 💗':/cancelled/.test(m)?'สมาชิกนี้ถูกยกเลิกไปแล้ว ทักร้านทาง LINE ได้เลยนะคะ':'ส่งไม่สำเร็จ ลองอีกครั้งนะคะ';return}
+  const ms=store.get('cc_orders',[]).filter(o=>o.c!==c);ms.unshift({c,t:'0000',s:true});store.set('cc_orders',ms.slice(0,6));mineDraw();
+  let o=null;try{const tr=await sb.rpc('track_order',{c,t:'0000'});o=Array.isArray(tr.data)?tr.data[0]:tr.data}catch(e){}
+  const msg=['ต่อสมาชิก cherryclub 🍒',`🖇️ ${p.name} (ต่อเดือน ${mLabel(data&&data.month||ymNow())})`,`🎀 ขออนุญาตแจ้งยอดโอนนะคับ ${baht(p.price)}฿ 🎀`,`รหัสสมาชิก: ${c}`,'(แนบสลิปยืนยันอีกครั้งนึงได้เลยค่ะ 🙇🏻‍♀️✨)'].join('\n');
+  $('rnOut').innerHTML=`<div class="done big"><span class="em">💖</span><b>ได้รับการต่อสมาชิกแล้วค่ะ</b><p>รหัสสมาชิกของคุณ</p><button class="code" type="button" data-copycode="${esc(c)}">${esc(c)}</button><small>รอร้านตรวจสลิปแป๊บนึงนะคะ</small></div>
+   <a class="btn mint oline" data-ch="line" href="${esc(lnLink(msg))}" style="width:100%;margin-bottom:12px"><span class="ol1">ยืนยันการต่อสมาชิกและส่งสลิปทางไลน์</span><span class="ol2">(จิ้มเลย)</span></a>
+   ${o&&o.share&&o.share.subs?shareHTML(o,o.share,true):''}`;
+  rnDone=true;slipReset(true);pShow();confetti();fanfare();$('ph').closest('section').scrollIntoView({behavior:'smooth',block:'start'})}
+ catch(e){err.textContent='ส่งไม่สำเร็จ ลองอีกครั้งนะคะ'}finally{nb.disabled=false;nb.textContent=t0}}
+$('rnOut').addEventListener('click',async e=>{const b=e.target.closest('[data-copycode]');if(b){try{await navigator.clipboard.writeText(b.dataset.copycode);toast('คัดลอกรหัสแล้วค่ะ ✓')}catch(er){}}});
+const slipReset=keep=>{$('sImg').value='';$('sPrev').classList.remove('on');$('sPick').style.display='';slipCheck=null;$('sOk')&&($('sOk').textContent='')};
 /* เช็กว่าเป็นสลิปจริง (สลิปโอนเงินทุกธนาคารมี QR สำหรับตรวจสอบ) */
 let slipCheck=null,ocrP=null,slipFlag='';
 const TJ='https://cdn.jsdelivr.net/npm/';
@@ -797,8 +847,10 @@ function ocrWorker(){if(!ocrP)ocrP=(async()=>{if(!window.Tesseract)await loadJs(
 async function slipAmounts(file){const w=await ocrWorker();const url=URL.createObjectURL(file);try{const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
  const sc=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*sc);c.height=Math.round(im.naturalHeight*sc);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
  const {data}=await w.recognize(c);const out=[];String(data.text||'').replace(/(\d{1,3}(?:,\d{3})+|\d+)\s?[.,]\s?(\d{2})(?!\d)/g,(m0,a,b)=>{const v=Number(a.replace(/,/g,'')+'.'+b);if(v>0)out.push(v);return m0});return out}finally{URL.revokeObjectURL(url)}}
-async function slipVerify(file){if(!(await checkSlip(file)))return {ok:false,why:'qr'};slipFlag='';
- if(mode!=='pay'||!(total>0))return {ok:true};
+const expAmt=()=>mode==='pay'?total:(sKind==='renew'&&find(rnApp)?Number(find(rnApp).price):0);
+function slipVerify(file){const exp=expAmt(),pr=slipVerify0(file,exp);pr.exp=exp;return pr}
+async function slipVerify0(file,total){if(!(await checkSlip(file)))return {ok:false,why:'qr'};slipFlag='';
+ if(!(total>0))return {ok:true};
  let am;try{am=await slipAmounts(file)}catch(e){slipFlag='⚠️ ระบบอ่านยอดในสลิปไม่ได้ (โหลดตัวตรวจไม่ได้)';return {ok:true}}
  if(am.some(v=>Math.abs(v-total)<0.01))return {ok:true,amt:total};
  if(!am.length){slipFlag='⚠️ ระบบอ่านยอดในสลิปไม่ได้ ตรวจยอดเองอีกครั้งนะคะ';return {ok:true}}
@@ -819,7 +871,8 @@ $('pay').addEventListener('click',async e=>{
   const q=$('pQr');q.innerHTML='';q.hidden=!(PROMPTPAY&&window.QRCode);if(!q.hidden)new QRCode(q,{text:ppPayload(PROMPTPAY,total),width:360,height:360,correctLevel:QRCode.CorrectLevel.M});
   $('pNo').textContent=SCB_NO.replace(/(\d{3})(\d)(\d{5})(\d)/,'$1-$2-$3-$4');step=2}
  else if(step===2)step=3;
- else if(step===3){if(!$('sImg').files[0]){$('pErr').textContent='แนบสลิปก่อนนะคะ';return}const nb=e.target.closest('[data-next]');nb.disabled=true;const t0=nb.textContent;nb.textContent='กำลังตรวจสลิป...';if(!slipCheck)slipCheck=slipVerify($('sImg').files[0]);const r=await slipCheck;nb.disabled=false;nb.textContent=t0;if(!r.ok){if(r.why==='amt'){$('pErr').textContent=`ยอดในสลิป (${baht(r.found)}฿) ไม่ตรงกับยอดที่ต้องโอน ${baht(total)}฿ นะคะ 🥺 แนบสลิปที่ถูกต้องอีกครั้งได้เลยค่ะ`;$('sImg').value='';$('sPrev').classList.remove('on');$('sPick').style.display='';slipCheck=null;$('sOk')&&($('sOk').textContent='')}else slipBad();return}step=4}
+ else if(step===3&&mode==='slip'&&sKind==='renew'){rnSubmit(e.target.closest('[data-next]'));return}
+ else if(step===3){if(!$('sImg').files[0]){$('pErr').textContent='แนบสลิปก่อนนะคะ';return}const nb=e.target.closest('[data-next]');nb.disabled=true;const t0=nb.textContent;nb.textContent='กำลังตรวจสลิป...';if(!slipCheck||slipCheck.exp!==expAmt())slipCheck=slipVerify($('sImg').files[0]);const r=await slipCheck;nb.disabled=false;nb.textContent=t0;if(!r.ok){if(r.why==='amt'){$('pErr').textContent=`ยอดในสลิป (${baht(r.found)}฿) ไม่ตรงกับยอดที่ต้องโอน ${baht(total)}฿ นะคะ 🥺 แนบสลิปที่ถูกต้องอีกครั้งได้เลยค่ะ`;$('sImg').value='';$('sPrev').classList.remove('on');$('sPick').style.display='';slipCheck=null;$('sOk')&&($('sOk').textContent='')}else slipBad();return}step=4}
  pShow();blip()});
 $('pAcct').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(SCB_NO);$('pCopy').textContent='คัดลอกแล้ว ✓';fanfare();setTimeout(()=>$('pCopy').textContent='แตะคัดลอก',2000)}catch(err){$('pCopy').textContent='กดค้างเพื่อคัดลอก'}});
 $('pSend').addEventListener('click',e=>{if(!telOk()&&$('aTel').value.trim()){e.preventDefault();$('pErr').textContent='เบอร์โทรต้องมี 10 หลักนะคะ';return}if(!$('aName').value.trim()||!$('aTel').value.trim()||!$('aAddr').value.trim()){e.preventDefault();$('pErr').textContent='กรอกชื่อ เบอร์โทร และที่อยู่ให้ครบนะคะ';return}copySend(payMsg(),$('pSend'));fanfare()});
@@ -922,7 +975,7 @@ $('pSubmit').addEventListener('click',async()=>{const err=$('pErr');
   const amt=Number($('pAmt').value.replace(/,/g,''))||0;
   const {data:r0,error}=await sb.rpc('place_order',{p:{prefix:((xAcc().match(/[A-Za-z]/g)||[]).join('')||(($('aName').value.match(/[A-Za-z]/g)||[]).join(''))||'CH').slice(0,2).toUpperCase(),x:xAcc(),anon:false,items:itemsText(),amount:amt,total:total||0,share:shareData(slip),name:SO?xAcc():$('aName').value.trim(),tel:SO?'0000':telDigits(),address:SO?'หารแอป (ไม่ต้องจัดส่ง)':$('aAddr').value.trim(),note:[SO?'':$('aNote').value.trim(),slipFlag].filter(Boolean).join('\n'),slip,pics}});
   if(error||!r0)throw error||0;data=r0}lastCode=data;
-  const tel4=SO?'0000':$('aTel').value.replace(/\D/g,'').slice(-4);if(data){const mine=store.get('cc_orders',[]).filter(o=>o.c!==data);mine.unshift({c:data,t:tel4,s:SO});store.set('cc_orders',mine.slice(0,5))}cart=[];saveCart();cartDraw();
+  const tel4=SO?'0000':$('aTel').value.replace(/\D/g,'').slice(-4);if(data){const mine=store.get('cc_orders',[]).filter(o=>o.c!==data);mine.unshift({c:data,t:tel4,s:SO});store.set('cc_orders',mine.slice(0,5))}cart=[];saveCart();cartDraw();slipReset();
   $('oCode').textContent=data;$('oCode').closest('.done').querySelectorAll('p,.code,small').forEach(x=>x.hidden=!data);if(data){$('tCode').value=data;$('tTel').value=tel4;lockTel()}
   const note0=$('aNote').value.trim();const msg=['ชำระเงิน cherryclub 🍒',lines0,tot0?`🎀 ขออนุญาตแจ้งยอดโอนนะคับ ${baht(tot0)}฿ 🎀`:'',...(SO?[`ชื่อ Line / X: ${xAcc()}`]:[`ชื่อผู้รับ: ${$('aName').value.trim()}`,`เบอร์โทร: ${tel0}`,`ที่อยู่: ${$('aAddr').value.trim()}`,note0&&`หมายเหตุ: ${note0}`]),'(แนบสลิปยืนยันอีกครั้งนึงได้เลยค่ะ 🙇🏻‍♀️✨)'].filter(Boolean).join('\n');
   $('oLine').href=lnLink(msg);$('oLine').dataset.msgText=msg;
@@ -959,21 +1012,23 @@ function subDates(u,o){const st=subStart(u,o),paid=(u.paid||[]).length,ms=u.mont
  if(u.pay==='monthly'&&paid<ms.length)return {st,due:new Date(addM(st,paid).getTime()-864e5),end:new Date(addM(st,ms.length).getTime()-864e5)};
  return {st,end:new Date(addM(st,Math.max(1,ms.length)).getTime()-864e5)}}
 function subsHTML(o,sh){return sh.subs.map(u=>{const p=items.find(x=>x.id===u.id)||{},paid=(u.paid||[]).slice().sort((a,b)=>a.m.localeCompare(b.m)),last=paid[paid.length-1],ms=u.months||[],D=subDates(u,o);
-  const period=u.plan==='ongoing'?(last?`ณ เดือน <b>${mLabel(last.m)}</b>`:''):ms.length>1?`เดือน <b>${mLabel(ms[0])}</b> ถึง เดือน <b>${mLabel(ms[ms.length-1])}</b>`:ms.length?`เดือน <b>${mLabel(ms[0])}</b>`:'';
-  const chips=u.plan==='ongoing'?paid.map(x=>`<span class="mc on">${mLabel(x.m)} ✓</span>`).join(''):ms.map(m=>{const ok=paid.some(x=>x.m===m);return `<span class="mc${ok?' on':''}">${mLabel(m)}${ok?' ✓':''}</span>`}).join('');
-  const dates=`<div class="sdates"><div><small>สมัครเมื่อ</small><b>${thD(D.st)}</b></div>${D.due&&o.status!=='cancelled'?`<div class="due"><small>ต่อสมาชิกรอบถัดไป ภายใน</small><b>${thD(D.due)}</b></div>`:D.end?`<div><small>ใช้ได้ถึง</small><b>${thD(D.end)}</b></div>`:''}</div>${D.due&&o.status!=='cancelled'?'<p class="snote">โอนก่อนวันตัดรอบบิล 1 วันนะคะ ห้ามโอนหลังวันตัดรอบค่ะ 🙏</p>':''}`;
+  const lc=paid.filter(x=>!x.p).pop()||last;const period=u.plan==='ongoing'?(lc?`ณ เดือน <b>${mLabel(lc.m)}</b>`:''):ms.length>1?`เดือน <b>${mLabel(ms[0])}</b> ถึง เดือน <b>${mLabel(ms[ms.length-1])}</b>`:ms.length?`เดือน <b>${mLabel(ms[0])}</b>`:'';
+  const chip=(m,x)=>x?`<span class="mc ${x.p?'pd':'on'}"><b>${mLabel(m)}</b>${x.p?'รอตรวจสลิป':`จ่ายแล้ว ${baht(x.amt)}฿ ✓`}</span>`:`<span class="mc"><b>${mLabel(m)}</b>ยังไม่จ่าย</span>`;
+  const chips=u.plan==='ongoing'?paid.map(x=>chip(x.m,x)).join(''):ms.map(m=>chip(m,paid.find(x=>x.m===m))).join('');
+  const dates=`<div class="sdates"><div><small>สมัครเมื่อ</small><b>${thD(D.st)}</b></div>${D.due&&o.status!=='cancelled'?`<div class="due"><small>ต่อสมาชิกรอบถัดไป ภายใน</small><b>${thD(D.due)}</b></div>`:D.end?`<div><small>ใช้ได้ถึง</small><b>${thD(D.end)}</b></div>`:''}</div>${D.due&&o.status!=='cancelled'?'<p class="snote">รบกวนไม่โอนหลังวันตัดรอบบิลค่ะ 🙇🏻‍♀️</p>':''}`;
   return `<div class="tbox tsub"><div class="subhd">${p.a?`<img src="${esc(p.a)}" alt="">`:''}<div><small>สมาชิกหาร</small><b>${esc(u.name||p.name||'')}</b></div></div>
   <p class="subwho">คุณ <b>${esc(o.x_account||'')}</b> กำลังหารสมาชิก <b>${esc(u.name||p.name||'')}</b> อยู่ค่ะ 💗</p>
   ${period?`<p class="subper">${u.plan==='ongoing'?'หารต่อเนื่อง ':''}${period}</p>`:''}
   ${chips?`<div class="mcs">${chips}</div>`:''}${dates}
-  ${last?`<div class="ttot">ยอดที่หารล่าสุด <b>${baht(last.amt)}฿</b></div>`:''}</div>`}).join('')}
-function tShare(o,sh){const D=subDates(sh.subs[0],o);
+  </div>`}).join('')}
+function tShare(o,sh){$('tOut').innerHTML=shareHTML(o,sh)}
+function shareHTML(o,sh,noAsk){const D=subDates(sh.subs[0],o);
  const head=o.status==='new'?'<div class="tinfo tw">🧾 <b>รอร้านตรวจสลิปนะคะ</b><br>ตรวจเสร็จแล้วสถานะจะอัปเดตเองค่ะ</div>'
   :o.status==='renew'?`<div class="tinfo tw">⏰ <b>ถึงรอบต่อสมาชิกแล้วค่ะ</b><br>${D.due?`โอนภายใน ${thD(D.due)} `:''}แล้วส่งสลิปทาง LINE ได้เลยนะคะ</div>`
   :o.status==='cancelled'?'<div class="tinfo tw">🥺 <b>ยกเลิกสมาชิกแล้วค่ะ</b><br>อยากกลับมาหารอีก ทักร้านได้เลยนะคะ</div>'
   :'<div class="tinfo tok">💗 <b>เป็นสมาชิกเรียบร้อยแล้วค่ะ</b></div>';
- $('tOut').innerHTML=`${head}${subsHTML(o,sh)}<div class="done subthx"><b>ขอบคุณที่มาหารกับ cherryclub นะคะ 🍒</b><p>ดูหนังดูซีรีส์ให้สนุกเลยน้า</p></div>
- <a class="btn mint" data-ch="line" href="${LINE_URL}" target="_blank" rel="noopener" style="width:100%">${LI} สอบถามเพิ่มเติม</a>`}
+ return `${head}${subsHTML(o,sh)}<div class="done subthx"><b>ขอบคุณที่มาหารกับ cherryclub นะคะ 🍒</b></div>
+ ${noAsk?'':`<a class="btn mint" data-ch="line" href="${LINE_URL}" target="_blank" rel="noopener" style="width:100%">${LI} สอบถามเพิ่มเติม</a>`}`}
 async function track(){const c=$('tCode').value.trim().toUpperCase(),t=$('tTel').value.replace(/\D/g,'');$('tErr').textContent='';
  if(!sb){$('tErr').textContent='ระบบเช็กสถานะยังไม่เปิดนะคะ ทักร้านทาง LINE ได้เลย';return}
  if(!c||t.length<4){$('tErr').textContent='ใส่รหัสคำสั่งซื้อกับเบอร์ 4 ตัวท้ายนะคะ';return}
