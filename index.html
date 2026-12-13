@@ -152,17 +152,19 @@ textarea.inp{min-height:80px;resize:vertical}
 .cats button[aria-pressed=true]{background:linear-gradient(180deg,#ffb7cc,#ff98b7);color:#fff;box-shadow:0 3px 0 #f07ba0}
 .cats button:active{transform:scale(.94)}
 .row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-behavior:smooth;padding:8px 16px 16px;margin:0 -16px;scrollbar-width:none;scroll-padding-inline:16px;-webkit-overflow-scrolling:touch}
-.row .card{transition:transform .35s cubic-bezier(.3,1.4,.5,1),box-shadow .3s;will-change:transform}
-.row .card.in{animation:cin .5s cubic-bezier(.3,1.5,.5,1) backwards}
-@keyframes cin{from{transform:translateX(40px) scale(.9);opacity:0}}
+.row .card{transition:transform .25s ease-out,box-shadow .3s;will-change:transform}
+#grid{min-height:290px}
+.row.in{animation:rin .45s cubic-bezier(.25,1,.4,1)}
+@keyframes rin{from{opacity:0;translate:28px 0}}
+#grid .empty{min-height:250px;display:grid;place-items:center;margin:0}
 .card{flex:0 0 160px;scroll-snap-align:start;position:relative;background:#fff;border-radius:24px;padding:8px;display:flex;flex-direction:column;box-shadow:0 6px 0 var(--blush);cursor:pointer;transition:transform .2s}
 .card:active{transform:scale(.97) rotate(-1deg)}
 .pic{position:relative;aspect-ratio:1;border:0;padding:0;background:var(--bg);width:100%;display:block;border-radius:18px;overflow:hidden}
 .pic img{width:100%;height:100%;object-fit:cover;display:block}
 .hint{position:absolute;right:6px;bottom:6px;background:rgba(255,255,255,.92);color:var(--ink);font:12px Mitr,sans-serif;border-radius:99px;padding:2px 9px}
 .meta{padding:8px 4px 2px;display:flex;flex-direction:column;flex:1}
-.meta h3{font:500 14px/1.3 Mitr,sans-serif}
-.meta p{margin:2px 0 8px;color:var(--soft);font-size:13px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta h3{font:500 14px/1.3 Mitr,sans-serif;height:2.6em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta p{margin:2px 0 8px;color:var(--soft);font-size:13px;line-height:1.35;height:1.35em;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .buy{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:6px}
 .price{font:600 19px Mitr,sans-serif;color:var(--hot)}
 .mini{min-height:38px;padding:4px 14px;border-radius:14px;font-size:14px}
@@ -489,9 +491,13 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:26px 16px 40px
 /* ปุ่มเด้งดึ๋ง */
 .btn,.who [data-a],.anon button,#cats button,.seg button,.code,.mine button,.qz,.acct{transition:transform .15s cubic-bezier(.3,1.8,.5,1)}
 .boing{animation:boing .45s cubic-bezier(.3,1.6,.5,1)!important}
-@keyframes boing{0%{transform:scale(1)}25%{transform:scale(.88,.92)}55%{transform:scale(1.08,1.04)}75%{transform:scale(.97,1.01)}100%{transform:scale(1)}}
+@keyframes boing{0%{transform:scale(1)}15%{transform:scale(.9,.92) rotate(-4deg)}30%{transform:scale(1.06,1.04) rotate(4deg)}45%{transform:rotate(-3deg)}60%{transform:rotate(2.5deg)}75%{transform:rotate(-1.5deg)}100%{transform:none}}
+.tapfx{position:fixed;z-index:300;pointer-events:none;font-size:16px;transform:translate(-50%,-50%);animation:tapfx .65s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes tapfx{0%{opacity:1;transform:translate(-50%,-50%) scale(.4)}60%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.1) rotate(25deg)}}
+.tapring{position:fixed;z-index:299;pointer-events:none;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:3px solid #ffb7cc;animation:tapring .45s ease-out forwards}
+@keyframes tapring{to{transform:scale(4.5);opacity:0;border-width:1px}}
 .card.boing{animation:cboing .45s cubic-bezier(.3,1.6,.5,1)!important}
-@keyframes cboing{30%{scale:.95}65%{scale:1.03}100%{scale:1}}
+@keyframes cboing{20%{scale:.95;rotate:-2.5deg}45%{scale:1.03;rotate:2.5deg}70%{rotate:-1deg}100%{scale:1;rotate:0deg}}
 .btn.wig{animation:wig 3.2s ease-in-out infinite}
 @keyframes wig{0%,82%,100%{transform:none}86%{transform:rotate(-3deg) scale(1.04)}90%{transform:rotate(3deg) scale(1.04)}94%{transform:rotate(-2deg)}97%{transform:rotate(1deg)}}
 @media (prefers-reduced-motion:reduce){.boing,.card.boing,.btn.wig{animation:none!important}}
@@ -557,7 +563,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:26px 16px 40px
 <script src="config.js"></script>
 <script>
 {
-const CATS=['Lips','Blush','Cushion','Skincare','Body & Hair','Camera'],ALL='All';
+let CATS=['Lips','Blush','Cushion','Skincare','Body & Hair','Camera'];const ALL='All';
 const XURL='https://x.com/ppjkm327',LINE_URL='https://lin.ee/w3Z7IV6';
 const PROMPTPAY='';
 const SCB_NO='4403061104';
@@ -596,12 +602,20 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,butto
 document.addEventListener('animationend',e=>{if(e.animationName==='boing'||e.animationName==='cboing')e.target.classList.remove('boing')});
 ['spin','tGo','wSend','pSubmit'].forEach(id=>$(id)?.classList.add('wig'));
 /* ปุ๊ก! เสียงเบาๆ ทุกครั้งที่แตะปุ่ม */
-const pop=()=>{tone(660,0,.05,'sine',.08);tone(990,.03,.07,'sine',.06)};
-document.addEventListener('pointerdown',e=>{if(e.target.closest('button,.btn,a,[role="button"],.card,label.pick'))pop()},{passive:true});
+function bub(f0,f1,t,d,v){if(mute)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain(),s=actx.currentTime+t;o.type='sine';o.frequency.setValueAtTime(f0,s);o.frequency.exponentialRampToValueAtTime(f1,s+d);g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(v,s+.012);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g).connect(actx.destination);o.start(s);o.stop(s+d+.02)}catch(e){}}
+const pop=()=>{bub(520,1180,0,.09,.13);bub(1400,1900,.06,.07,.05)};
+/* สั่นเบาๆ (Android: vibrate / iPhone iOS 18+: haptic switch) */
+const hapEl=(()=>{const l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.cssText='position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0';const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;l.appendChild(i);document.body.appendChild(l);return l})();
+const haptic=()=>{try{if(navigator.vibrate)navigator.vibrate(12);else hapEl.click()}catch(e){}};
+/* ประกายตอนแตะ */
+const FX=['💗','✨','🍒','🎀','⭐'];
+function burst(x,y){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<6;i++){const sp=document.createElement('span');sp.className='tapfx';sp.textContent=FX[(Math.random()*FX.length)|0];const a=Math.PI*2*i/6+Math.random()*.6,r=34+Math.random()*26;sp.style.left=x+'px';sp.style.top=y+'px';sp.style.setProperty('--dx',Math.cos(a)*r+'px');sp.style.setProperty('--dy',Math.sin(a)*r-14+'px');document.body.appendChild(sp);setTimeout(()=>sp.remove(),700)}
+ const ring=document.createElement('span');ring.className='tapring';ring.style.left=x+'px';ring.style.top=y+'px';document.body.appendChild(ring);setTimeout(()=>ring.remove(),500)}
+document.addEventListener('pointerdown',e=>{if(e.target.closest('button,.btn,a,[role="button"],.card,label.pick')){pop();haptic();burst(e.clientX,e.clientY)}},{passive:true});
 $('snd').addEventListener('click',()=>{mute=!mute;$('snd').textContent=mute?'🔇':'🔊';$('snd').setAttribute('aria-label',mute?'เปิดเสียง':'ปิดเสียง');if(!mute)blip()});
 
 /* products */
-function drawCats(){const list=items.map(view),used=[ALL,...CATS.filter(c=>list.some(p=>p.cat===c))];
+function drawCats(){const list=items.map(view),extra=[...new Set(list.map(p=>p.cat).filter(c=>c&&!CATS.includes(c)))],used=[ALL,...[...CATS,...extra].filter(c=>list.some(p=>p.cat===c))];
  $('cats').innerHTML=used.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('')}
 const card=p=>`<article class="card${p.sold?' sold':''}" data-id="${esc(p.id)}" tabindex="0" role="button" aria-label="${esc(p.name)}">
  <div class="pic"><img src="${esc(p.a)}" alt="" loading="lazy">${p.sold?`<span class="sold-badge">${CHERRY_SOLD}</span>`:''}</div>
@@ -609,9 +623,9 @@ const card=p=>`<article class="card${p.sold?' sold':''}" data-id="${esc(p.id)}" 
  <div class="buy">${p.sold?'<span class="gone">SOLD OUT</span>':`<span class="price">${baht(p.price)}฿</span><span class="btn mini">ซื้อ</span>`}</div></div></article>`;
 function draw(){drawCats();const list=items.map(view).sort((x,y)=>x.sold-y.sold),ps=cat===ALL?list:list.filter(p=>p.cat===cat);
  $('grid').innerHTML=ps.length?`<div class="row">${ps.map(card).join('')}</div>`:'<p class="empty">หมวดนี้ยังไม่มีสินค้า</p>';if(openId)fill(openId);
- const row=$('grid').querySelector('.row');if(!row)return;row.querySelectorAll('.card').forEach((c,i)=>{c.classList.add('in');c.style.animationDelay=Math.min(i,6)*60+'ms'});
+ const row=$('grid').querySelector('.row');if(!row)return;row.classList.add('in');
  const fx=()=>{const r=row.getBoundingClientRect(),mid=r.left+r.width/2;row.querySelectorAll('.card').forEach(c=>{const b=c.getBoundingClientRect(),d=Math.max(-1,Math.min(1,(b.left+b.width/2-mid)/r.width));c.style.transform=`translateY(${Math.abs(d)*8}px) rotate(${d*4}deg) scale(${1-Math.abs(d)*.06})`})};
- let raf=0;row.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(fx)},{passive:true});setTimeout(fx,520);try{cartDraw()}catch(e){}try{soldDraw()}catch(e){}}
+ let raf=0;row.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(fx)},{passive:true});fx();try{cartDraw()}catch(e){}try{soldDraw()}catch(e){}}
 $('cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;draw();blip()});
 $('grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openSheet(c.dataset.id)});
 $('grid').addEventListener('keydown',e=>{const c=e.target.closest('.card');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openSheet(c.dataset.id)}});
@@ -769,7 +783,7 @@ const CFG=window.CC_CONFIG||{};let sb=null;
 try{if(CFG.url&&CFG.key&&window.supabase)sb=window.supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:false}})}catch(e){sb=null}
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const imgUrl=v=>!v?'':/^https?:|^\//.test(v)?v:v;
-async function loadItems(){if(!sb)return;try{const {data,error}=await sb.from('products').select('*').order('sort',{ascending:true}).order('created_at',{ascending:false});if(error)throw error;if(Array.isArray(data)){items=data.map(p=>({...p,price:Number(p.price),b:p.b||''}));draw()}}catch(e){}}
+async function loadItems(){if(!sb)return;try{const st=await sb.from('settings').select('value').eq('key','cats').maybeSingle?.();if(st&&st.data&&Array.isArray(st.data.value)&&st.data.value.length)CATS=st.data.value.map(String)}catch(e){}try{const {data,error}=await sb.from('products').select('*').order('sort',{ascending:true}).order('created_at',{ascending:false});if(error)throw error;if(Array.isArray(data)){items=data.map(p=>({...p,price:Number(p.price),b:p.b||''}));draw()}}catch(e){}}
 
 /* who block in finder + payment */
 document.querySelectorAll('[data-whoslot]').forEach(el=>el.innerHTML=WHO());
