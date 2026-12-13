@@ -222,6 +222,9 @@ body{background:linear-gradient(180deg,#fde4ec 0%,#efe8ff 45%,#e3f7ee 100%) fixe
 .acts.mv button{width:42px;height:42px;padding:0;font-size:17px;border-radius:13px;background:#efe8ff;color:#5b45a0}.acts.mv button:disabled{opacity:.3}
 #pList.sorting .card{box-shadow:0 4px 0 #bfeed6}
 .card.moved{animation:pop .35s}
+
+.fhint{display:block;font-size:12px;color:var(--soft);margin-top:4px;line-height:1.4}
+.heldtag{display:inline-block;font-style:normal;font:500 12px Mitr,sans-serif;background:#fff3c4;color:#8a5a00;border-radius:99px;padding:2px 9px;margin-top:3px}
 </style>
 </head>
 <body>
@@ -254,7 +257,7 @@ body{background:linear-gradient(180deg,#fde4ec 0%,#efe8ff 45%,#e3f7ee 100%) fixe
 <script src="config.js"></script>
 <script>
 /* auto-refresh when a newer version is uploaded */
-const APP_V='23';
+const APP_V='24';
 (function(){if(!/github\.io$/.test(location.hostname))return;const go=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APP_V='(\d+)'/);if(m&&m[1]!==APP_V){const u=new URL(location.href);if(u.searchParams.get('v')===m[1])return;u.searchParams.set('v',m[1]);location.replace(u.toString())}}).catch(()=>{});go();document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()})})();
 {
 const $=id=>document.getElementById(id);
@@ -308,7 +311,7 @@ $('bOut').addEventListener('click',async()=>{await sb.auth.signOut();location.re
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;$('tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('tabO').hidden=tab!=='o';$('tabP').hidden=tab!=='p';$('tabW').hidden=tab!=='w';$('tabM').hidden=tab!=='m'});
 
 /* orders */
-async function loadO(){const {data,error}=await sb.from('orders').select('*').order('created_at',{ascending:false}).limit(500);if(error){toast('โหลดคำสั่งซื้อไม่ได้ ลองล็อกอินใหม่นะคะ');return}orders=data||[];drawO();dbWarn()}
+async function loadO(){const {data,error}=await sb.from('orders').select('*').order('created_at',{ascending:false}).limit(500);if(error){toast('โหลดคำสั่งซื้อไม่ได้ ลองล็อกอินใหม่นะคะ');return}orders=data||[];drawP();drawO();dbWarn()}
 function drawO(){drawM();const OO=orders.filter(o=>!inMem(o)),cnt=s=>OO.filter(o=>o.status===s).length;$('cO').textContent=cnt('new');
  $('oF').innerHTML=[['all','ทั้งหมด'],...STS].map(([k,n])=>`<button type="button" data-of="${k}" aria-pressed="${k===oFilter}">${n} ${k==='all'?OO.length:cnt(k)}</button>`).join('');
  const list=oFilter==='all'?OO:OO.filter(o=>o.status===oFilter);
@@ -325,7 +328,7 @@ function drawM(){const L=orders.filter(inMem).flatMap(o=>o.share.subs.map((u,i)=
   <small class="${soon&&o.status!=='cancelled'?'hot':''}">${D.due?`ต่อภายใน ${thD(D.due)}`:D.end?`ใช้ได้ถึง ${thD(D.end)}`:''}</small></div><span class="pill s-${o.status}">${stName(o.status,true)}</span>
   <div class="mst">${[['paid','เป็นสมาชิก'],['renew','ถึงรอบต่อ'],['cancelled','ยกเลิก']].map(([k,n])=>`<button type="button" data-mst="${k}" data-oid="${o.id}" aria-pressed="${o.status===k}">${n}</button>`).join('')}</div></div>`}).join(''):'<p class="empty">ยังไม่มีสมาชิกในหมวดนี้ค่ะ</p>'}
 $('mF').addEventListener('click',e=>{const b=e.target.closest('[data-mf]');if(!b)return;mFilter=b.dataset.mf;drawM()});
-$('mList').addEventListener('click',async e=>{const q=e.target.closest('[data-mst]');if(q){const id=q.dataset.oid,st=q.dataset.mst,o0=orders.find(x=>x.id===id),cp=st==='paid'?clearPend(o0&&o0.share):null;const up={status:st,updated_at:new Date().toISOString()};if(cp)up.share=cp;const {error}=await sb.from('orders').update(up).eq('id',id);if(error){toast(/check|status/i.test(error.message||'')?'ต้องรันไฟล์ update-5 ใน Supabase ก่อนนะคะ':'บันทึกไม่สำเร็จ ลองอีกครั้งนะคะ');return}const o=orders.find(x=>x.id===id);if(o){o.status=st;if(cp)o.share=cp}yay();toast('อัปเดตสถานะแล้วค่ะ ✓');drawO();return}
+$('mList').addEventListener('click',async e=>{const q=e.target.closest('[data-mst]');if(q){const id=q.dataset.oid,st=q.dataset.mst,o0=orders.find(x=>x.id===id),ss=o0?await stockSync(o0,o0.status,st):null;let cp=st==='paid'?clearPend(ss||(o0&&o0.share)):null;if(ss&&!cp)cp=ss;const up={status:st,updated_at:new Date().toISOString()};if(cp)up.share=cp;const {error}=await sb.from('orders').update(up).eq('id',id);if(error){toast(/check|status/i.test(error.message||'')?'ต้องรันไฟล์ update-5 ใน Supabase ก่อนนะคะ':'บันทึกไม่สำเร็จ ลองอีกครั้งนะคะ');return}const o=orders.find(x=>x.id===id);if(o){o.status=st;if(cp)o.share=cp}yay();toast('อัปเดตสถานะแล้วค่ะ ✓');drawO();return}
  const c=e.target.closest('[data-mo]');if(c)openO(c.dataset.mo)});
 const thD=d=>d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'});
 const addM=(d,n)=>{const y=d.getFullYear(),m=d.getMonth()+n,day=d.getDate(),last=new Date(y,m+1,0).getDate();return new Date(y,m,Math.min(day,last))};
@@ -385,7 +388,19 @@ document.addEventListener('click',async e=>{const t=e.target;
  const rm=t.closest('[data-subrm]');if(rm&&cur){if(!confirm(`ลบการจ่ายเดือน ${mLabel(rm.dataset.m)} ใช่มั้ยคะ`))return;const sh=JSON.parse(JSON.stringify(cur.share)),u=sh.subs[+rm.dataset.subrm];u.paid=(u.paid||[]).filter(x=>x.m!==rm.dataset.m);await saveShare(sh,'ลบแล้วค่ะ');return}
 });
 document.addEventListener('change',e=>{const ss=e.target.dataset&&e.target.dataset.substart;if(ss!==undefined&&cur&&e.target.value){const sh=JSON.parse(JSON.stringify(cur.share));sh.subs[+ss].start=e.target.value;saveShare(sh,'บันทึกวันที่สมัครแล้วค่ะ ✓');return}const id=e.target.id||'';if(id.startsWith('subSlip')){const l=$('subSlipL'+id.slice(7));if(l&&e.target.files[0])l.innerHTML='✅ แนบสลิปแล้ว<br><small>แตะเพื่อเปลี่ยน</small>'}});
-async function saveO(){const trk=$('oTrk').value.trim(),trkv=trk?(cur.carr?cur.carr+':'+trk:trk):'';if(trk&&!cur.carr){toast('เลือกขนส่งก่อนนะคะ');return}const cp=cur.status==='paid'?clearPend(cur.share):null;const up={status:cur.status,tracking:trkv,updated_at:new Date().toISOString()};if(cp)up.share=cp;const {error}=await sb.from('orders').update(up).eq('id',cur.id);
+const ACTIVE=['paid','packing','shipped','received','renew'];
+const keyIds=o=>{const m=String(o.items||'').match(/#ids:([^\n]*)/);return m?m[1].split(',').map(k=>k.split('~')[0]).filter(Boolean):[]};
+const hasPend=o=>!!(o.share&&o.share.subs&&o.share.subs.some(u=>(u.paid||[]).some(x=>x.p)));
+const holdsOf=id=>orders.filter(o=>o.status==='new'&&!hasPend(o)&&keyIds(o).includes(id)).length;
+/* ตัดสต็อกตอนยืนยันออเดอร์ / คืนสต็อกตอนยกเลิก */
+async function stockSync(o,prev,st){const used=!!(o.share&&o.share.used);let dir=0;
+ if(!used&&prev==='new'&&ACTIVE.includes(st)&&!hasPend(o))dir=-1;else if(used&&st==='cancelled')dir=1;if(!dir)return null;
+ const ch=[];for(const id of keyIds(o)){const p=prods.find(x=>x.id===id);if(!p)continue;const m={...(p.meta||{})};let left;
+  if(p.kind==='share'){const v=String(m.slots||'').replace(/\D/g,'');if(v==='')continue;left=Math.max(0,+v+dir);m.slots=String(left)}else{const v=String(m.qty??'1').replace(/\D/g,'');left=Math.max(0,(v===''?1:+v)+dir);m.qty=left}
+  const sold=left<=0;const row={meta:m,sold,sold_at:sold?(p.sold_at||new Date().toISOString()):null};let {error}=await sb.from('products').update(row).eq('id',id);if(error&&/sold_at/.test(error.message||'')){delete row.sold_at;({error}=await sb.from('products').update(row).eq('id',id))}
+  if(!error){Object.assign(p,row);ch.push(p.name+(sold?(p.kind==='share'?' เต็มแล้ว':' SOLD OUT'):` เหลือ ${left}`))}}
+ drawP();if(ch.length)setTimeout(()=>toast((dir<0?'ตัดสต็อก: ':'คืนสต็อก: ')+ch.join(', ')),900);return {...(o.share||{}),used:dir<0}}
+async function saveO(){const trk=$('oTrk').value.trim(),trkv=trk?(cur.carr?cur.carr+':'+trk:trk):'';if(trk&&!cur.carr){toast('เลือกขนส่งก่อนนะคะ');return}const o0=orders.find(x=>x.id===cur.id)||cur;const ss=await stockSync(o0,o0.status,cur.status);let cp=cur.status==='paid'?clearPend(ss||cur.share):null;if(ss&&!cp)cp=ss;const up={status:cur.status,tracking:trkv,updated_at:new Date().toISOString()};if(cp)up.share=cp;const {error}=await sb.from('orders').update(up).eq('id',cur.id);
  if(error){toast(/check|status/i.test(error.message||'')?'ต้องรันไฟล์ update-5 ใน Supabase ก่อนนะคะ':'บันทึกไม่สำเร็จ ลองอีกครั้งนะคะ');return}yay();toast('บันทึกแล้วค่ะ ✓');const i=orders.findIndex(x=>x.id===cur.id);orders[i]={...orders[i],status:cur.status,tracking:trkv,...(cp?{share:cp}:{})};drawO();if(cp||isSO(orders[i]))openO(cur.id,true)}
 
 /* products */
@@ -395,7 +410,7 @@ function dbWarn(){const need=[];if(prods.length&&!('kind' in prods[0]))need.push
 async function loadP(){await loadCats();const {data}=await sb.from('products').select('*').order('sort').order('created_at',{ascending:false});prods=data||[];drawP();drawM();dbWarn()}
 let conf=null;
 let sorting=false;
-function drawP(){$('pSort').textContent=sorting?'✓ เสร็จแล้ว':'↕ เรียงลำดับ';$('pSortHint').hidden=!sorting;$('pList').classList.toggle('sorting',sorting);$('pList').innerHTML=prods.length?prods.map((p,i)=>`<div class="card"><img src="${esc(imgSrc(p.a))}" alt=""><span><b>${esc(p.name)}</b><small>${esc(p.cat)} · ${baht(p.price)}฿${p.kind==='share'?'/เดือน':''}${p.sold?(p.kind==='share'?' · เต็มแล้ว':' · SOLD OUT'):''}</small></span>${sorting?`<span class="acts mv"><button type="button" data-pm="top" data-i="${i}" ${i?'':'disabled'} aria-label="บนสุด">⤒</button><button type="button" data-pm="-1" data-i="${i}" ${i?'':'disabled'} aria-label="ขึ้น">▲</button><button type="button" data-pm="1" data-i="${i}" ${i<prods.length-1?'':'disabled'} aria-label="ลง">▼</button></span>`:`<span class="acts"><button type="button" data-pe="${esc(p.id)}">แก้ไข</button><button class="del" type="button" data-pd="${esc(p.id)}">ลบ</button></span>`}${conf===p.id?`<div class="conf" style="grid-column:1/-1">ลบชิ้นนี้ใช่มั้ยคะ? <button class="out" type="button" data-pn>ไม่ลบ</button><button class="out yes" type="button" data-py="${esc(p.id)}">ลบเลย</button></div>`:''}</div>`).join(''):'<p class="empty">ยังไม่มีสินค้าค่ะ</p>'}
+function drawP(){$('pSort').textContent=sorting?'✓ เสร็จแล้ว':'↕ เรียงลำดับ';$('pSortHint').hidden=!sorting;$('pList').classList.toggle('sorting',sorting);$('pList').innerHTML=prods.length?prods.map((p,i)=>`<div class="card"><img src="${esc(imgSrc(p.a))}" alt=""><span><b>${esc(p.name)}</b><small>${esc(p.cat)} · ${baht(p.price)}฿${p.kind==='share'?'/เดือน':''}${p.sold?(p.kind==='share'?' · เต็มแล้ว':' · SOLD OUT'):''}${!p.sold&&p.kind!=='share'&&Number((p.meta||{}).qty??1)>1?` · เหลือ ${(p.meta||{}).qty}`:''}${!p.sold&&p.kind==='share'&&(p.meta||{}).slots?` · ว่าง ${(p.meta||{}).slots} ที่`:''}</small>${!p.sold&&holdsOf(p.id)?`<em class="heldtag">⏳ ติดจอง ${holdsOf(p.id)}</em>`:''}</span>${sorting?`<span class="acts mv"><button type="button" data-pm="top" data-i="${i}" ${i?'':'disabled'} aria-label="บนสุด">⤒</button><button type="button" data-pm="-1" data-i="${i}" ${i?'':'disabled'} aria-label="ขึ้น">▲</button><button type="button" data-pm="1" data-i="${i}" ${i<prods.length-1?'':'disabled'} aria-label="ลง">▼</button></span>`:`<span class="acts"><button type="button" data-pe="${esc(p.id)}">แก้ไข</button><button class="del" type="button" data-pd="${esc(p.id)}">ลบ</button></span>`}${conf===p.id?`<div class="conf" style="grid-column:1/-1">ลบชิ้นนี้ใช่มั้ยคะ? <button class="out" type="button" data-pn>ไม่ลบ</button><button class="out yes" type="button" data-py="${esc(p.id)}">ลบเลย</button></div>`:''}</div>`).join(''):'<p class="empty">ยังไม่มีสินค้าค่ะ</p>'}
 let sortT=null;
 async function saveSort(){const ch=prods.map((p,i)=>({p,i})).filter(({p,i})=>p.sort!==i);ch.forEach(({p,i})=>p.sort=i);if(!ch.length)return;
  try{const rs=await Promise.all(ch.map(({p,i})=>sb.from('products').update({sort:i}).eq('id',p.id)));if(rs.some(r=>r.error))throw 0;toast('บันทึกลำดับแล้วค่ะ ✓')}catch(e){toast('บันทึกลำดับไม่สำเร็จ ลองอีกครั้งนะคะ')}}
@@ -440,6 +455,7 @@ function formP(p,keepScroll){if(p!==undefined){ed={...(p||{name:'',shade:'',note
  <div class="field"><span>หมวด</span><div class="cc">${CATS.map(c=>`<button type="button" data-cat="${esc(c)}" aria-pressed="${c===e.cat}">${esc(c)}</button>`).join('')}</div>
  <div style="display:flex;gap:8px;margin-top:8px"><input class="inp" id="newCat" placeholder="หรือพิมพ์หมวดใหม่ เช่น Streaming" style="flex:1"><button class="btn mint" type="button" id="addCat" style="flex:none;padding:0 14px">เพิ่ม</button></div></div>
  <label class="field"><span id="lNote">${esc(L.note)}</span><textarea class="inp" data-f="note">${esc(e.note||'')}</textarea></label>
+ ${k!=='share'?`<label class="field"><span>มีกี่ชิ้น (ขายได้กี่คน)</span><input class="inp" data-m="qty" inputmode="numeric" value="${esc(M.qty??1)}" placeholder="1"><small class="fhint">ถ้ามีคนจองครบจำนวน หน้าร้านจะขึ้น "ติดจอง" ให้เองจนกว่าเราจะตรวจสลิป</small></label>`:''}
  ${k!=='share'?`<div class="field"><span>ให้ลูกค้าขอลดราคาได้มั้ย</span><div class="cc"><button type="button" data-nego="1" aria-pressed="${M.nego!==false}">ได้ 🥺</button><button type="button" data-nego="0" aria-pressed="${M.nego===false}">ราคาตายตัว</button></div></div>`:'<p style="font-size:13px;color:var(--soft);margin:-4px 0 12px">การหารราคาเท่ากันทุกคน เลยไม่มีปุ่มขอลดราคานะคะ</p>'}
  <div class="field"><span>สถานะ</span><div class="cc"><button type="button" data-sold="0" aria-pressed="${!e.sold}">${k==='share'?'เปิดรับหาร 🍒':'พร้อมขาย 🍒'}</button><button type="button" data-sold="1" aria-pressed="${!!e.sold}">${k==='share'?'เต็มแล้ว':'SOLD OUT'}</button></div></div>
  <p class="err" id="fErr"></p><button class="btn" type="button" id="fSave" style="width:100%">บันทึก 🍒</button>`;
@@ -531,7 +547,7 @@ $('panel').addEventListener('click',async e=>{const t=e.target;
   if(!String(ed.name).trim()){err.textContent='ใส่ชื่อสินค้าก่อนนะคะ';return}if(String(ed.price).trim()===''||!(price>=0)){err.textContent='ใส่ราคาเป็นตัวเลขนะคะ';return}if(!ed.a&&!ed.fa){err.textContent='ใส่รูปแพ็กเกจอย่างน้อย 1 รูปนะคะ';return}
   const b=$('fSave');b.disabled=true;b.textContent='กำลังอัปโหลด...';
   try{const a=ed.fa?await upShop(ed.fa):ed.a,bb=ed.fb?await upShop(ed.fb):ed.b;
-   const meta={...ed.meta};if(ed.kind==='share'){const win=monthsAhead();meta.months=(meta.months||[]).filter(x=>win.includes(x));meta.nego=false;meta.slots=String(meta.slots||'').replace(/\D/g,'')}const row={name:String(ed.name).trim(),shade:String(ed.shade||'').trim(),note:String(ed.note||'').trim(),cat:ed.cat,price,a,b:bb,sold:!!ed.sold,kind:ed.kind||'cosmetic',meta};
+   const meta={...ed.meta};if(ed.kind!=='share'){const q=String(meta.qty??'1').replace(/\D/g,'');meta.qty=q===''?1:+q;}if(ed.kind==='share'){const win=monthsAhead();meta.months=(meta.months||[]).filter(x=>win.includes(x));meta.nego=false;meta.slots=String(meta.slots||'').replace(/\D/g,'')}const row={name:String(ed.name).trim(),shade:String(ed.shade||'').trim(),note:String(ed.note||'').trim(),cat:ed.cat,price,a,b:bb,sold:!!ed.sold,kind:ed.kind||'cosmetic',meta};
    if(ed.kind==='share'&&meta.plans.includes('once')&&!meta.months.length){err.textContent='เลือกเดือนที่เปิดให้หารอย่างน้อย 1 เดือนนะคะ';b.disabled=false;b.textContent='บันทึก 🍒';return}
    const orig=ed.isNew?null:prods.find(x=>x.id===ed.id);row.sold_at=row.sold?(orig&&orig.sold&&orig.sold_at?orig.sold_at:new Date().toISOString()):null;
    const doSave=r=>ed.isNew?sb.from('products').insert({...r,sort:Math.min(0,...prods.map(p=>p.sort||0))-1}):sb.from('products').update(r).eq('id',ed.id);
