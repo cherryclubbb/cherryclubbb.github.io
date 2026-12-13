@@ -335,7 +335,10 @@ function formP2(){const keep=ed;const pfx={...keep};formP(null);Object.assign(ed
 
 /* เสียง + สั่น + ประกาย */
 let actx=null,mute=(()=>{try{return localStorage.getItem('cc_admin_mute')==='1'}catch(e){return false}})();
-function bub(f0,f1,t,d,v){if(mute)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain(),s=actx.currentTime+t;o.type='sine';o.frequency.setValueAtTime(f0,s);o.frequency.exponentialRampToValueAtTime(f1,s+d);g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(v,s+.012);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g).connect(actx.destination);o.start(s);o.stop(s+d+.02)}catch(e){}}
+function getAC(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state!=='running')actx.resume().catch(()=>{});return actx}catch(e){return null}}
+/* ปลดล็อกเสียงบน iPhone: เล่นเสียงเงียบ 1 ครั้งตอนแตะครั้งแรก */
+['touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,function un(){const a=getAC();if(!a)return;try{const b=a.createBuffer(1,1,22050),src=a.createBufferSource();src.buffer=b;src.connect(a.destination);src.start(0)}catch(e){}if(a.state==='running')['touchend','click','keydown'].forEach(x=>document.removeEventListener(x,un,true))},true));
+function bub(f0,f1,t,d,v){if(mute)return;try{actx=getAC();if(!actx)return;const o=actx.createOscillator(),g=actx.createGain(),s=actx.currentTime+t;o.type='sine';o.frequency.setValueAtTime(f0,s);o.frequency.exponentialRampToValueAtTime(f1,s+d);g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(v,s+.012);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g).connect(actx.destination);o.start(s);o.stop(s+d+.02)}catch(e){}}
 const pop=()=>{bub(520,1180,0,.09,.13);bub(1400,1900,.06,.07,.05)};
 const yay=()=>{[523,659,784,1047].forEach((f,i)=>bub(f,f*1.01,i*.08,.18,.1))};
 const hapEl=(()=>{const l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.cssText='position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0';const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;l.appendChild(i);document.body.appendChild(l);return l})();

@@ -592,7 +592,10 @@ const setLinks=(els,t)=>els.forEach(el=>{el.href=isLine(el)?lnLink(t):xLink(t)})
 const copySend=(t,el)=>{navigator.clipboard?.writeText(t).catch(()=>{});if(el&&!isLine(el)&&!X_ID)setTimeout(()=>toast('คัดลอกข้อความให้แล้ว วางในแชทได้เลยนะคะ 💌'),150)};
 
 /* sound */
-function tone(f,t,d,type='sine',v=.15){if(mute)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain(),s=actx.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,s);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(actx.destination);o.start(s);o.stop(s+d)}catch(e){}}
+function getAC(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state!=='running')actx.resume().catch(()=>{});return actx}catch(e){return null}}
+/* ปลดล็อกเสียงบน iPhone: เล่นเสียงเงียบ 1 ครั้งตอนแตะครั้งแรก */
+['touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,function un(){const a=getAC();if(!a)return;try{const b=a.createBuffer(1,1,22050),src=a.createBufferSource();src.buffer=b;src.connect(a.destination);src.start(0)}catch(e){}if(a.state==='running')['touchend','click','keydown'].forEach(x=>document.removeEventListener(x,un,true))},true));
+function tone(f,t,d,type='sine',v=.15){if(mute)return;try{actx=getAC();if(!actx)return;const o=actx.createOscillator(),g=actx.createGain(),s=actx.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,s);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(actx.destination);o.start(s);o.stop(s+d)}catch(e){}}
 const ratchet=()=>{for(let i=0;i<14;i++)tone(900+Math.random()*300,i*.1+i*i*.002,.04,'square',.05)};
 const thunk=()=>{tone(180,0,.15,'triangle',.22);tone(120,.05,.2,'sine',.18)};
 const fanfare=()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.35,'triangle',.12));
@@ -602,7 +605,7 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,butto
 document.addEventListener('animationend',e=>{if(e.animationName==='boing'||e.animationName==='cboing')e.target.classList.remove('boing')});
 ['spin','tGo','wSend','pSubmit'].forEach(id=>$(id)?.classList.add('wig'));
 /* ปุ๊ก! เสียงเบาๆ ทุกครั้งที่แตะปุ่ม */
-function bub(f0,f1,t,d,v){if(mute)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain(),s=actx.currentTime+t;o.type='sine';o.frequency.setValueAtTime(f0,s);o.frequency.exponentialRampToValueAtTime(f1,s+d);g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(v,s+.012);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g).connect(actx.destination);o.start(s);o.stop(s+d+.02)}catch(e){}}
+function bub(f0,f1,t,d,v){if(mute)return;try{actx=getAC();if(!actx)return;const o=actx.createOscillator(),g=actx.createGain(),s=actx.currentTime+t;o.type='sine';o.frequency.setValueAtTime(f0,s);o.frequency.exponentialRampToValueAtTime(f1,s+d);g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(v,s+.012);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g).connect(actx.destination);o.start(s);o.stop(s+d+.02)}catch(e){}}
 const pop=()=>{bub(520,1180,0,.09,.13);bub(1400,1900,.06,.07,.05)};
 /* สั่นเบาๆ (Android: vibrate / iPhone iOS 18+: haptic switch) */
 const hapEl=(()=>{const l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.cssText='position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0';const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;l.appendChild(i);document.body.appendChild(l);return l})();
