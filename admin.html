@@ -154,8 +154,9 @@ body{background:linear-gradient(180deg,#fde4ec 0%,#efe8ff 45%,#e3f7ee 100%) fixe
     <img class="logo" src="logo.webp" alt="cherryclub">
     <h1 style="margin-bottom:14px">หลังบ้าน cherryclub 🍒</h1>
     <form class="frame" id="fLogin" style="text-align:center" autocomplete="on">
-      <input id="lEmail" name="username" type="email" autocomplete="username" value="praewkhwann@gmail.com" readonly tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
-      <div id="pwWrap" hidden><input class="inp" id="lPass" name="password" type="password" autocomplete="current-password" aria-label="รหัสผ่าน" style="text-align:center;margin-bottom:12px"></div>
+      <label class="field" style="text-align:left"><span>ชื่อผู้ใช้ 🍒</span><input class="inp" id="lUser" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="cherryclub"></label>
+      <label class="field" style="text-align:left"><span>รหัสผ่าน 🔑</span><input class="inp" id="lPass" name="password" type="password" autocomplete="current-password"></label>
+      <div id="pwWrap"></div>
       <button class="btn" type="submit" id="bLogin" style="width:100%">Login 🍒</button>
       <p class="err" id="lErr"></p>
     </form>
@@ -181,7 +182,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const baht=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2});
 const toast=t=>{const el=$('toast');el.textContent=t;el.classList.remove('on');void el.offsetWidth;el.classList.add('on')};
 const when=d=>new Date(d).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-const OWNER_EMAIL='praewkhwann@gmail.com';
+const OWNER_EMAIL='praewkhwann@gmail.com',OWNER_USER='cherryclub';
 const CATS=['Lips','Blush','Cushion','Skincare','Body & Hair','Camera'];
 const STS=[['new','🧾 รอตรวจสลิป'],['paid','💸 ชำระแล้ว'],['packing','🎀 แพ็กของ'],['shipped','🚚 ส่งแล้ว'],['received','💗 ได้รับแล้ว'],['cancelled','✕ ยกเลิก']];
 const stName=s=>(STS.find(x=>x[0]===s)||[,s])[1];
@@ -212,12 +213,12 @@ async function signed(paths){paths=paths.filter(Boolean);if(!paths.length)return
 async function boot(){const {data:{session}}=await sb.auth.getSession();if(!session){$('vLogin').hidden=false;$('vApp').hidden=true;return}
  $('vLogin').hidden=true;$('vApp').hidden=false;$('me').textContent=session.user.email;await Promise.all([loadO(),loadP(),loadW()])}
 let busyL=false;
-async function doLogin(){if(busyL)return;const pw=$('lPass').value;if(!pw){$('pwWrap').hidden=false;$('lPass').focus();return}
+async function doLogin(){if(busyL)return;const u=$('lUser').value.trim().toLowerCase(),pw=$('lPass').value;if(!u){$('lErr').textContent='ใส่ชื่อผู้ใช้ก่อนนะคะ';$('lUser').focus();return}if(!pw){$('lErr').textContent='ใส่รหัสผ่านก่อนนะคะ';$('lPass').focus();return}if(u!==OWNER_USER&&u!==OWNER_EMAIL){$('lErr').textContent='ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกนะคะ';return}
  busyL=true;$('bLogin').textContent='กำลังเข้า...';$('lErr').textContent='';
  const {error}=await sb.auth.signInWithPassword({email:OWNER_EMAIL,password:pw});busyL=false;$('bLogin').textContent='Login 🍒';
- if(error){$('lErr').textContent='รหัสผ่านไม่ถูกนะคะ ลองใหม่อีกครั้งน้า';$('lPass').select();return}boot()}
+ if(error){$('lErr').textContent='ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกนะคะ ลองใหม่อีกครั้งน้า';$('lPass').select();return}boot()}
 $('fLogin').addEventListener('submit',e=>{e.preventDefault();doLogin()});
-let lastLen=0;$('lPass').addEventListener('input',()=>{const n=$('lPass').value.length;if(n-lastLen>=4)setTimeout(doLogin,150);lastLen=n});
+let lastLen=0;$('lPass').addEventListener('input',()=>{const n=$('lPass').value.length;if(n-lastLen>=4&&$('lUser').value.trim())setTimeout(doLogin,150);lastLen=n});
 $('bOut').addEventListener('click',async()=>{await sb.auth.signOut();location.reload()});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;$('tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('tabO').hidden=tab!=='o';$('tabP').hidden=tab!=='p';$('tabW').hidden=tab!=='w'});
 

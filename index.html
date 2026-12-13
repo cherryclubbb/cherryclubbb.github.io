@@ -185,12 +185,6 @@ textarea.inp{min-height:80px;resize:vertical}
   <div id="grid"></div>
 </section>
 
-<section class="sec" aria-labelledby="byh" id="by" hidden>
-  <h2 class="sub" id="byh"><i aria-hidden="true">🍒</i>ของที่ขายออกล่าสุด</h2>
-  <p class="lead">ไปอยู่บ้านใหม่แล้ว ขอบคุณทุกคนที่มาอุดหนุนนะคะ 💗</p>
-  <div class="soldrow" id="byList"></div>
-</section>
-
 <section class="sec" aria-labelledby="hw">
   <h2 class="sub" id="hw"><i aria-hidden="true">🛍</i>วิธีการสั่งซื้อ</h2>
   <div class="steps2">
@@ -245,7 +239,7 @@ textarea.inp{min-height:80px;resize:vertical}
     </div>
     <div data-p="5" hidden>
       <div class="done big"><span class="em">💖</span><b>ได้รับคำสั่งซื้อแล้วค่ะ</b><p>รหัสคำสั่งซื้อของคุณ</p><button class="code" type="button" id="oCode"></button><small>แตะรหัสเพื่อคัดลอก · เก็บไว้เช็กสถานะนะคะ</small></div>
-      <a class="btn mint" id="oLine" data-ch="line" href="https://lin.ee/w3Z7IV6" style="width:100%">LINE_I ยืนยันคำสั่งซื้อและส่งสลิปทาง LINE ด้วยนะคะ (จิ้มเลย)</a>
+      <a class="btn mint oline" id="oLine" data-ch="line" href="https://lin.ee/w3Z7IV6" style="width:100%"><span class="ol1">LINE_I ยืนยันคำสั่งซื้อและส่งสลิปทาง LINE</span><span class="ol2">ด้วยนะคะ (จิ้มเลย 👉)</span></a>
       <a class="btn lav" id="oTrack" href="#tk" style="width:100%;margin-top:12px">📦 ดูสถานะคำสั่งซื้อ</a>
     </div>
     <p class="err" id="pErr"></p>
@@ -300,6 +294,12 @@ textarea.inp{min-height:80px;resize:vertical}
       <p class="err" id="wErr"></p>
     </div>
   </div>
+</section>
+
+<section class="sec" aria-labelledby="byh" id="by">
+  <h2 class="sub" id="byh"><i aria-hidden="true">🍒</i>ของที่ขายออกล่าสุด</h2>
+  <p class="lead">ไปอยู่บ้านใหม่แล้ว ขอบคุณทุกคนที่มาอุดหนุนนะคะ 💗</p>
+  <div class="soldrow" id="byList"></div>
 </section>
 
 <style>
@@ -540,6 +540,12 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:26px 16px 40px
 .panel .phead{position:sticky;top:0;z-index:5;background:var(--card);padding:10px 0 8px;margin:0 -2px}
 .panel .top{margin-bottom:0}
 .x{position:relative;z-index:6;touch-action:manipulation}
+
+.oline{flex-direction:column;gap:0;padding:10px 12px;line-height:1.3}
+.oline .ol1{display:flex;align-items:center;justify-content:center;gap:6px;font:500 clamp(13px,3.9vw,16px) Mitr,sans-serif;white-space:nowrap}
+.oline .ol2{font:400 13px Mitr,sans-serif;opacity:.85}
+.soldempty{margin:0;color:var(--soft);font-size:14px;background:#fff;border-radius:18px;padding:14px;text-align:center;width:100%}
+.panel .who{margin:6px 0 4px}
 </style>
 <div class="lb" id="lb" hidden><figure><img src="line-qr.png" alt="QR code เพิ่มเพื่อน LINE cherryclub"><figcaption>LINE @521uhxyx</figcaption></figure></div>
 <script type="application/json" id="cc-data">[{"id": "getbeaute-always-you", "name": "GetBeaute Blush Stick", "shade": "สี Always You · ชมพูโรสโกลว์", "note": "สีละมุนมาก เผื่อใครอยากลอง", "cat": "Blush", "price": 150, "a": "p1.jpg", "b": "p2.jpg", "sold": false}, {"id": "bwb-05-dare", "name": "BWB Blush Stick", "shade": "สี 05 DARE", "note": "ทิ้งไว้สักพักสีละมุนมาก ลดได้", "cat": "Blush", "price": 200, "a": "bwb-a.jpg", "sold": false, "b": "bwb-b.jpg"}, {"id": "colorkey-lip-m01", "name": "Color Key ลิป", "shade": "สี M01", "note": "เนื้อฟุ้งๆ ละมุน สวยมาก", "cat": "Lips", "price": 150, "a": "ckm01-a.jpg", "b": "ckm01-b.jpg", "sold": false}, {"id": "sasi-pudding", "name": "Sasi Cuddle Joy Blur Pudding", "shade": "ลิปเนื้อนุ่ม โทนอมส้ม", "note": "สายลิปอมส้มจัดห้ามพลาด", "cat": "Lips", "price": 30, "a": "sasi-a.jpg", "b": "sasi-b.jpg", "sold": false}, {"id": "kate-04", "name": "KATE ลิปสติก", "shade": "สี 04 Pumpkin Wine", "note": "เนื้อดี ค่อนข้างทน", "cat": "Lips", "price": 100, "a": "kate-a.jpg", "b": "kate-b.jpg", "sold": false}, {"id": "timephoria-003", "name": "Time Phoria ลิปกด", "shade": "เบอร์ 003 Pinkish Dawn", "note": "มี 2 แท่ง ราคาต่อแท่ง", "cat": "Lips", "price": 70, "a": "timephoria-a.jpg", "sold": false, "b": "tp003-b.jpg"}, {"id": "timephoria-009", "name": "Time Phoria ลิปกด", "shade": "เบอร์ 009 Ruby Dew", "note": "มี 1 แท่ง", "cat": "Lips", "price": 70, "a": "timephoria-a.jpg", "sold": false, "b": "tp009-b.jpg"}, {"id": "loreal-220", "name": "L'Oréal Infallible Laque Resistance", "shade": "สี 220 Paris Sunset", "note": "ลองทาไปแค่ 2 รอบ", "cat": "Lips", "price": 100, "a": "loreal-a.jpg", "sold": false, "b": "loreal-b.jpg"}, {"id": "babyglam", "name": "Baby Glam ลิป", "shade": "สี Orange 02", "note": "ซื้อมาผิดสี", "cat": "Lips", "price": 170, "a": "babyglam-a.jpg", "sold": false, "b": "babyglam-b.jpg"}, {"id": "colorkey-cushion", "name": "Color Key คุชชั่น", "shade": "สี P0-01", "note": "ใช้ไปประมาณ 3 รอบ แถมพัฟใหม่", "cat": "Cushion", "price": 150, "a": "cushion-a.jpg", "sold": false, "b": "cushion-b.jpg"}, {"id": "originote", "name": "The Originote Brightening Moisturizer", "shade": "มอยส์เจอไรเซอร์ผิวกระจ่างใส", "note": "ใช้ไม่เยอะ แค่ลองใช้", "cat": "Skincare", "price": 60, "a": "origi-a.jpg", "b": "origi-b.jpg", "sold": false}, {"id": "boots-vitc", "name": "Boots Vitamin C Brightening Cream", "shade": "มอยส์เจอไรซิ่งครีม 50 ml", "note": "กลิ่นหอม เนื้อครีมนุ่ม", "cat": "Skincare", "price": 50, "a": "vitc-a.jpg", "b": "vitc-b.jpg", "sold": false}, {"id": "boots-body-serum", "name": "Boots Body Serum สูตรสีม่วง", "shade": "Niacinamide Pro-Retinol 200 ml", "note": "ใช้ไปไม่เกิน 10 ครั้ง ซึมไว กลิ่นหอม", "cat": "Body & Hair", "price": 70, "a": "bodyserum-a.jpg", "b": "bodyserum-b.jpg", "sold": false}, {"id": "grace-glow", "name": "Grace and Glow Hair Mist", "shade": "ขวดชมพู + ขวดม่วง (2 ขวด)", "note": "ฉีดให้ผมหอม ลดได้", "cat": "Body & Hair", "price": 50, "a": "gg-a.jpg", "b": "gg-b.jpg", "sold": false}, {"id": "instax-mini-evo", "name": "Fujifilm Instax mini Evo", "shade": "กล้องโพลารอยด์ มีกล่อง", "note": "ราคารวมส่งแล้ว", "cat": "Camera", "price": 5100, "a": "cam-a.jpg", "b": "cam-b.jpg", "sold": false}]</script>
@@ -614,7 +620,7 @@ $('grid').addEventListener('keydown',e=>{const c=e.target.closest('.card');if(c&
 let who={x:'',anon:'tag'};try{Object.assign(who,JSON.parse(localStorage.getItem('cc_who')||'{}'))}catch(e){}
 const xAcc=()=>String(who.x||'').trim();const anon='tag';
 const whoLine=()=>xAcc()?`\nชื่อ: ${xAcc()}`:'';
-const WHO=()=>`<div class="who"><label class="field"><span>ชื่อของคุณ 🎀</span><span class="money"><b>🍒</b><input data-who="x" value="${esc(xAcc())}" autocomplete="nickname" spellcheck="false"></span></label></div>`;
+const WHO=()=>`<div class="who"><label class="field"><span>ชื่อ Line หรือ X 🎀</span><span class="money"><b>🍒</b><input data-who="x" value="${esc(xAcc())}" autocomplete="nickname" spellcheck="false"></span></label></div>`;
 const buyMsg=p=>`สวัสดีค่ะ สนใจ ${p.name} ${shade(p)} ราคา ${baht(p.price)}฿ ค่ะ 🍒${whoLine()}`;
 const offerMsg=(p,v)=>`สวัสดีค่ะ สนใจ ${p.name} ${shade(p)} ขอลดเหลือ ${v}฿ ได้มั้ยคะ 🥺${whoLine()}`;
 function fill(id){const p=find(id),imgs=[[p.a,'แพ็กเกจ'],...(p.b?[[p.b,'สวอช']]:[])];
@@ -624,8 +630,8 @@ function fill(id){const p=find(id),imgs=[[p.a,'แพ็กเกจ'],...(p.b?[
  <h2 id="dName">${esc(p.name)}</h2><p class="sh">${esc(p.shade)}</p>
  ${p.note?`<p class="note"><i>โน้ต</i><span>“${esc(p.note)}”</span></p>`:''}
  ${p.sold?`<div class="soldbox">${CHERRY_SOLD}<p>ชิ้นนี้มีเจ้าของแล้วนะคะ ขอบคุณที่แวะมาดู 💗</p></div>`:`<div class="pr"><span>ราคา</span><b>${baht(p.price)}฿</b></div>
- <div class="duo"><button class="btn shine" type="button" data-open="buy">ซื้อสินค้านี้จิ้มเลย!</button><button class="btn cream" type="button" data-open="deal">ขอลดหน่อยได้มั้ย 🥺</button></div>
- <div class="drawer" id="dDeal">${WHO()}<label class="field"><span>กระซิบราคาในใจ 🤫</span><span class="money"><b>฿</b><input id="dPrice" inputmode="numeric" autocomplete="off"></span></label><div class="two"><a class="btn mint" data-ch="line" href="${LINE_URL}" data-msg="deal">${LI} ส่งทาง LINE</a><a class="btn lav" data-ch="x" href="${XURL}" data-msg="deal">${XI} ส่งทาง X</a></div><p class="err" id="dErr"></p></div>`}
+ ${WHO()}<p class="err" id="wErr2"></p><div class="duo"><button class="btn shine" type="button" data-open="buy">ซื้อสินค้านี้จิ้มเลย!</button><button class="btn cream" type="button" data-open="deal">ขอลดหน่อยได้มั้ย 🥺</button></div>
+ <div class="drawer" id="dDeal"><label class="field"><span>กระซิบราคาในใจ 🤫</span><span class="money"><b>฿</b><input id="dPrice" inputmode="numeric" autocomplete="off"></span></label><div class="two"><a class="btn mint" data-ch="line" href="${LINE_URL}" data-msg="deal">${LI} ส่งทาง LINE</a><a class="btn lav" data-ch="x" href="${XURL}" data-msg="deal">${XI} ส่งทาง X</a></div><p class="err" id="dErr"></p></div>`}
  ${owner?`<div class="own"><b>เฉพาะเจ้าของร้าน</b><label class="field" style="margin:0"><span>ราคา</span><span class="money"><b>฿</b><input id="oPrice" inputmode="numeric" value="${esc(p.price)}"></span></label><button class="tog" type="button" id="oSold" aria-pressed="${p.sold}">${p.sold?'🍒 ติดป้าย SOLD OUT อยู่ · แตะเพื่อขายต่อ':'แตะเพื่อติดป้าย SOLD OUT'}</button></div>`:''}`;
  const g=$('gal');g?.addEventListener('scroll',()=>{const i=Math.round(g.scrollLeft/g.clientWidth);document.querySelectorAll('[data-dot]').forEach((d,k)=>d.setAttribute('aria-current',k===i))},{passive:true})}
 let lockY=0,locks=0;
@@ -636,14 +642,14 @@ function closeSheet(){openId=null;$('sheet').hidden=true;unlockScroll();lastFocu
 $('sheet').addEventListener('click',e=>{
  if(e.target===$('sheet')||e.target.closest('[data-x]')){closeSheet();return}
  const d=e.target.closest('[data-dot]');if(d){const g=$('gal');g.scrollTo({left:g.clientWidth*d.dataset.dot,behavior:'smooth'});return}
- const o=e.target.closest('[data-open]');if(o&&o.dataset.open==='buy'){goPay(openId);return}if(o){$('dDeal').classList.toggle('on');blip();if(o.dataset.open==='deal')setTimeout(()=>$('dPrice')?.focus(),60);return}
+ const o=e.target.closest('[data-open]');if(o&&!xAcc()){$('wErr2').textContent='กรอกชื่อ Line หรือ X ก่อนนะคะ 🎀';$('panel').querySelector('[data-who="x"]')?.focus();return}if(o&&o.dataset.open==='buy'){goPay(openId);return}if(o){$('dDeal').classList.toggle('on');blip();if(o.dataset.open==='deal')setTimeout(()=>$('dPrice')?.focus(),60);return}
  const m=e.target.closest('[data-msg]');if(m){const p=find(openId);if(m.dataset.msg==='deal'){const v=$('dPrice').value.trim();if(!/^\d+$/.test(v)){e.preventDefault();$('dErr').textContent='กระซิบราคาเป็นตัวเลขก่อนนะคะ';return}copySend(offerMsg(p,v),m)}else copySend(buyMsg(p),m);fanfare();return}
  if(e.target.closest('#oSold')){const p=find(openId);save(openId,{sold:!p.sold});if(!p.sold)confetti()}
 });
 const sheetSync=()=>{const p=find(openId);if(!p)return;setLinks(document.querySelectorAll('[data-msg="buy"]'),buyMsg(p));const v=($('dPrice')?.value||'').trim();if(/^\d+$/.test(v))setLinks(document.querySelectorAll('[data-msg="deal"]'),offerMsg(p,v))};
 const saveWho=()=>{try{localStorage.setItem('cc_who',JSON.stringify(who))}catch(e){}};
 $('sheet').addEventListener('click',e=>{const a=e.target.closest('.who [data-a]');if(!a)return;who.anon=a.dataset.a;document.querySelectorAll('.who [data-a]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.a===who.anon));saveWho();sheetSync();blip()});
-$('sheet').addEventListener('input',e=>{if(e.target.dataset.who==='x'){const v=e.target.value;who.x=v;document.querySelectorAll('[data-who="x"]').forEach(i=>{if(i!==e.target)i.value=v});saveWho();sheetSync();return}
+$('sheet').addEventListener('input',e=>{if(e.target.dataset.who==='x'){$('wErr2')&&($('wErr2').textContent='');const v=e.target.value;who.x=v;document.querySelectorAll('[data-who="x"]').forEach(i=>{if(i!==e.target)i.value=v});saveWho();sheetSync();return}
  if(e.target.id!=='dPrice')return;$('dErr').textContent='';const v=e.target.value.trim(),p=find(openId);if(p&&/^\d+$/.test(v))setLinks(document.querySelectorAll('[data-msg="deal"]'),offerMsg(p,v))});
 $('sheet').addEventListener('change',e=>{if(e.target.id!=='oPrice')return;const v=Math.round(Number(e.target.value));if(e.target.value===''||!(v>=0)){toast('ใส่ราคาเป็นตัวเลขนะคะ');return}save(openId,{price:v})});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('lb').hidden){$('lb').hidden=true;unlockScroll()}else if(!$('sheet').hidden)closeSheet()}});
@@ -808,7 +814,7 @@ $('pSubmit').addEventListener('click',async()=>{const err=$('pErr');
   $('oCode').textContent=data;$('oCode').closest('.done').querySelectorAll('p,.code,small').forEach(x=>x.hidden=!data);if(data){$('tCode').value=data;$('tTel').value=tel4}
   const note0=$('aNote').value.trim();const msg=['ชำระเงิน cherryclub 🍒',lines0,tot0?`🎀 ขออนุญาตแจ้งยอดโอนนะคับ ${baht(tot0)}฿ 🎀`:'',`ชื่อผู้รับ: ${$('aName').value.trim()}`,`เบอร์โทร: ${tel0}`,`ที่อยู่: ${$('aAddr').value.trim()}`,note0&&`หมายเหตุ: ${note0}`,'(แนบสลิปยืนยันอีกครั้งนึงได้เลยค่ะ 🙇🏻‍♀️✨)'].filter(Boolean).join('\n');
   $('oLine').href=lnLink(msg);$('oLine').dataset.msgText=msg;
-  step=5;pShow();$('pBar').querySelectorAll('span').forEach(x=>x.className='on');confetti();fanfare();mineDraw()}
+  step=5;pShow();$('pBar').querySelectorAll('span').forEach(x=>x.className='on');confetti();fanfare();mineDraw();requestAnimationFrame(()=>$('ph').closest('section').scrollIntoView({behavior:'smooth',block:'start'}))}
  catch(e){err.textContent='ส่งไม่สำเร็จ ลองอีกครั้งนะคะ';btn.disabled=false;btn.textContent='ส่งคำสั่งซื้อ 🍒'}});
 $('oCode').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(lastCode);toast('คัดลอกรหัสแล้วค่ะ ✓')}catch(e){}});
 $('oLine').addEventListener('click',()=>{navigator.clipboard?.writeText($('oLine').dataset.msgText||'').catch(()=>{})});
@@ -849,7 +855,7 @@ mineDraw();
 
 /* ของที่ขายออกล่าสุด */
 function soldDraw(){const list=items.map(view).filter(p=>p.sold).sort((x,y)=>String(y.created_at||'').localeCompare(String(x.created_at||''))).slice(0,12);
- $('by').hidden=!list.length;$('byList').innerHTML=list.map((p,i)=>`<button type="button" class="sc" data-sid="${esc(p.id)}" style="animation-delay:${i*60}ms"><span class="si"><img src="${esc(p.a)}" alt="" loading="lazy"><em>SOLD</em></span><b>${esc(p.name)}</b></button>`).join('')}
+ $('byList').innerHTML=list.length?list.map((p,i)=>`<button type="button" class="sc" data-sid="${esc(p.id)}" style="animation-delay:${i*60}ms"><span class="si"><img src="${esc(p.a)}" alt="" loading="lazy"><em>SOLD</em></span><b>${esc(p.name)}</b></button>`).join(''):'<p class="soldempty">ยังไม่มีเลยค่ะ รอติดตามน้า 🍒</p>'}
 $('byList').addEventListener('click',e=>{const b=e.target.closest('[data-sid]');if(b)openSheet(b.dataset.sid)});
 loadItems();soldDraw();cartDraw();
 
