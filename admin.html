@@ -186,6 +186,7 @@ body{background:linear-gradient(180deg,#fde4ec 0%,#efe8ff 45%,#e3f7ee 100%) fixe
 .mrow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.mrow button{border:0;border-radius:99px;padding:7px 13px;font:500 14px Mitr,sans-serif;background:#f6f2ff;color:var(--soft)}.mrow button[aria-pressed=true]{background:#b9a5f5;color:#fff}
 .pickS{position:relative;display:grid;place-items:center;text-align:center;border-radius:16px;background:var(--butter);font:500 14px Mitr,sans-serif;min-height:64px;margin-bottom:10px}.pickS input{position:absolute;inset:0;opacity:0}.pickS small{font-size:11px;color:var(--soft)}
 .subdone{text-align:center;color:#2f7a55;margin:10px 0 0}
+.dbw{background:#fff3c4;border-radius:18px;padding:12px 16px;margin:10px 16px;font:500 15px Mitr,sans-serif;text-align:center;box-shadow:0 3px 0 #f3d27a}.dbw small{font-weight:400;color:var(--soft)}
 </style>
 </head>
 <body>
@@ -216,6 +217,9 @@ body{background:linear-gradient(180deg,#fde4ec 0%,#efe8ff 45%,#e3f7ee 100%) fixe
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script>
+/* auto-refresh when a newer version is uploaded */
+const APP_V='17';
+(function(){if(!/github\.io$/.test(location.hostname))return;const go=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APP_V='(\d+)'/);if(m&&m[1]!==APP_V){const u=new URL(location.href);if(u.searchParams.get('v')===m[1])return;u.searchParams.set('v',m[1]);location.replace(u.toString())}}).catch(()=>{});go();document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()})})();
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -263,7 +267,7 @@ $('bOut').addEventListener('click',async()=>{await sb.auth.signOut();location.re
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;$('tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('tabO').hidden=tab!=='o';$('tabP').hidden=tab!=='p';$('tabW').hidden=tab!=='w'});
 
 /* orders */
-async function loadO(){const {data,error}=await sb.from('orders').select('*').order('created_at',{ascending:false}).limit(500);if(error){toast('โหลดคำสั่งซื้อไม่ได้ ลองล็อกอินใหม่นะคะ');return}orders=data||[];drawO()}
+async function loadO(){const {data,error}=await sb.from('orders').select('*').order('created_at',{ascending:false}).limit(500);if(error){toast('โหลดคำสั่งซื้อไม่ได้ ลองล็อกอินใหม่นะคะ');return}orders=data||[];drawO();dbWarn()}
 function drawO(){const cnt=s=>orders.filter(o=>o.status===s).length;$('cO').textContent=cnt('new');
  $('oF').innerHTML=[['all','ทั้งหมด'],...STS].map(([k,n])=>`<button type="button" data-of="${k}" aria-pressed="${k===oFilter}">${n} ${k==='all'?orders.length:cnt(k)}</button>`).join('');
  const list=oFilter==='all'?orders:orders.filter(o=>o.status===oFilter);
@@ -323,7 +327,9 @@ async function saveO(){const trk=$('oTrk').value.trim(),trkv=trk?(cur.carr?cur.c
 
 /* products */
 async function loadCats(){try{const {data}=await sb.from('settings').select('value').eq('key','cats').maybeSingle();if(data&&Array.isArray(data.value)&&data.value.length)CATS=data.value.map(String)}catch(e){}}
-async function loadP(){await loadCats();const {data}=await sb.from('products').select('*').order('sort').order('created_at',{ascending:false});prods=data||[];drawP()}
+function dbWarn(){const need=[];if(prods.length&&!('kind' in prods[0]))need.push('update-3');if(orders.length&&!('share' in orders[0]))need.push('update-4');let w=$('dbw');if(!need.length){if(w)w.remove();return}
+ if(!w){w=document.createElement('div');w.id='dbw';w.className='dbw';document.querySelector('main').prepend(w)}w.innerHTML=`⚠️ ยังไม่ได้รันไฟล์ <b>${need.join(' และ ')}</b> ใน Supabase<br><small>ระบบประเภทสินค้า / หารแอปจะยังใช้ไม่ได้นะคะ</small>`}
+async function loadP(){await loadCats();const {data}=await sb.from('products').select('*').order('sort').order('created_at',{ascending:false});prods=data||[];drawP();dbWarn()}
 let conf=null;
 function drawP(){$('pList').innerHTML=prods.length?prods.map(p=>`<div class="card"><img src="${esc(imgSrc(p.a))}" alt=""><span><b>${esc(p.name)}</b><small>${esc(p.cat)} · ${baht(p.price)}฿${p.kind==='share'?'/เดือน':''}${p.sold?(p.kind==='share'?' · เต็มแล้ว':' · SOLD OUT'):''}</small></span><span class="acts"><button type="button" data-pe="${esc(p.id)}">แก้ไข</button><button class="del" type="button" data-pd="${esc(p.id)}">ลบ</button></span>${conf===p.id?`<div class="conf" style="grid-column:1/-1">ลบชิ้นนี้ใช่มั้ยคะ? <button class="out" type="button" data-pn>ไม่ลบ</button><button class="out yes" type="button" data-py="${esc(p.id)}">ลบเลย</button></div>`:''}</div>`).join(''):'<p class="empty">ยังไม่มีสินค้าค่ะ</p>'}
 $('pList').addEventListener('click',async e=>{const t=e.target;
