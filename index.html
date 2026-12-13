@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
+<link rel="apple-touch-icon" href="icon-shop.png">
+<link rel="icon" type="image/png" href="icon-shop.png">
+<meta name="apple-mobile-web-app-title" content="cherryclub">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>cherryclub</title>
@@ -206,12 +209,12 @@ textarea.inp{min-height:80px;resize:vertical}
     <div class="bar" id="pBar"></div>
     <div data-p="1">
       <div class="field"><span>สินค้าที่สั่ง</span><div class="cart" id="cart1"></div></div>
-      <div class="sum">
+      <div class="sum" id="pSum">
         <label class="cell"><span>ยอดสินค้า</span><span class="money"><b>฿</b><input id="pAmt" inputmode="decimal" autocomplete="off"></span></label>
         <div class="cell" id="shipCell"><span>ค่าส่ง</span><strong>50฿</strong></div>
         <div class="cell tot"><span>ยอดรวมทั้งหมด</span><strong id="pTot">50฿</strong></div>
       </div>
-      <button class="btn" type="button" data-next style="width:100%">ไปต่อกันเลย →</button>
+      <button class="btn" type="button" data-next id="p1Next" style="width:100%">ไปต่อกันเลย →</button>
     </div>
     <div data-p="2" hidden>
       <div class="bill"><p>🎀 ขออนุญาตแจ้งยอดโอนนะคับ 🎀</p><p class="amt" id="pShow"></p></div>
@@ -599,11 +602,17 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:26px 16px 40px
 .tinfo.tok{background:linear-gradient(135deg,#d9f5e6,#efe8ff)}
 
 .pay .seg.sk{margin-top:-4px}.pay .seg.sk small{display:block;font-size:11.5px;opacity:.8}
-.rnapps{display:grid;gap:8px}.rnapps button{display:flex;align-items:center;gap:10px;border:0;border-radius:18px;padding:8px 10px;background:#fff;box-shadow:inset 0 0 0 2px #e7ddff;text-align:left;font:inherit;color:var(--ink)}
-.rnapps img{width:46px;height:46px;border-radius:12px;object-fit:cover}.rnapps b{display:block;font:500 15px Mitr,sans-serif}.rnapps small{color:var(--soft);font-size:12.5px}
-.rnapps button[aria-pressed=true]{background:linear-gradient(180deg,#efe8ff,#dccfff);box-shadow:0 3px 0 #b9a5f5}
 #rnMine{margin:-4px 0 10px}
 .mc b{font-weight:600;margin-right:6px}.mc.pd{background:#efe8ff;color:#5b45a0;box-shadow:none}
+
+.rnsel{display:flex;align-items:center;gap:10px;width:100%;border:0;border-radius:18px;padding:8px 14px 8px 10px;background:#fff;box-shadow:inset 0 0 0 2px #dccfff,0 3px 0 #e7ddff;text-align:left;font:inherit;color:var(--ink)}
+.rnsel img{width:46px;height:46px;border-radius:12px;object-fit:cover}.rnsel b{display:block;font:500 15px Mitr,sans-serif}.rnsel small{color:var(--soft);font-size:12.5px}
+.rnsel em,.rnlist em{margin-left:auto;font-style:normal;color:#8f78d8;font-size:18px}.rnsel.open em{transform:rotate(180deg)}
+.rnsel .ph{color:var(--soft);padding:12px 4px}
+.rnlist{margin-top:8px;display:grid;gap:6px;background:#f6f2ff;border-radius:18px;padding:6px;animation:pop .25s}
+.rnlist button{display:flex;align-items:center;gap:10px;border:0;border-radius:14px;padding:6px 12px 6px 6px;background:#fff;text-align:left;font:inherit;color:var(--ink)}
+.rnlist img{width:40px;height:40px;border-radius:10px;object-fit:cover}.rnlist b{display:block;font:500 14.5px Mitr,sans-serif}.rnlist small{color:var(--soft);font-size:12px}
+.rnlist button[aria-pressed=true]{background:#efe8ff}
 </style>
 <div class="lb" id="lb" hidden><figure><img src="line-qr.png" alt="QR code เพิ่มเพื่อน LINE cherryclub"><figcaption>LINE @521uhxyx</figcaption></figure></div>
 <script type="application/json" id="cc-data">[{"id": "getbeaute-always-you", "name": "GetBeaute Blush Stick", "shade": "สี Always You · ชมพูโรสโกลว์", "note": "สีละมุนมาก เผื่อใครอยากลอง", "cat": "Blush", "price": 150, "a": "p1.jpg", "b": "p2.jpg", "sold": false}, {"id": "bwb-05-dare", "name": "BWB Blush Stick", "shade": "สี 05 DARE", "note": "ทิ้งไว้สักพักสีละมุนมาก ลดได้", "cat": "Blush", "price": 200, "a": "bwb-a.jpg", "sold": false, "b": "bwb-b.jpg"}, {"id": "colorkey-lip-m01", "name": "Color Key ลิป", "shade": "สี M01", "note": "เนื้อฟุ้งๆ ละมุน สวยมาก", "cat": "Lips", "price": 150, "a": "ckm01-a.jpg", "b": "ckm01-b.jpg", "sold": false}, {"id": "sasi-pudding", "name": "Sasi Cuddle Joy Blur Pudding", "shade": "ลิปเนื้อนุ่ม โทนอมส้ม", "note": "สายลิปอมส้มจัดห้ามพลาด", "cat": "Lips", "price": 30, "a": "sasi-a.jpg", "b": "sasi-b.jpg", "sold": false}, {"id": "kate-04", "name": "KATE ลิปสติก", "shade": "สี 04 Pumpkin Wine", "note": "เนื้อดี ค่อนข้างทน", "cat": "Lips", "price": 100, "a": "kate-a.jpg", "b": "kate-b.jpg", "sold": false}, {"id": "timephoria-003", "name": "Time Phoria ลิปกด", "shade": "เบอร์ 003 Pinkish Dawn", "note": "มี 2 แท่ง ราคาต่อแท่ง", "cat": "Lips", "price": 70, "a": "timephoria-a.jpg", "sold": false, "b": "tp003-b.jpg"}, {"id": "timephoria-009", "name": "Time Phoria ลิปกด", "shade": "เบอร์ 009 Ruby Dew", "note": "มี 1 แท่ง", "cat": "Lips", "price": 70, "a": "timephoria-a.jpg", "sold": false, "b": "tp009-b.jpg"}, {"id": "loreal-220", "name": "L'Oréal Infallible Laque Resistance", "shade": "สี 220 Paris Sunset", "note": "ลองทาไปแค่ 2 รอบ", "cat": "Lips", "price": 100, "a": "loreal-a.jpg", "sold": false, "b": "loreal-b.jpg"}, {"id": "babyglam", "name": "Baby Glam ลิป", "shade": "สี Orange 02", "note": "ซื้อมาผิดสี", "cat": "Lips", "price": 170, "a": "babyglam-a.jpg", "sold": false, "b": "babyglam-b.jpg"}, {"id": "colorkey-cushion", "name": "Color Key คุชชั่น", "shade": "สี P0-01", "note": "ใช้ไปประมาณ 3 รอบ แถมพัฟใหม่", "cat": "Cushion", "price": 150, "a": "cushion-a.jpg", "sold": false, "b": "cushion-b.jpg"}, {"id": "originote", "name": "The Originote Brightening Moisturizer", "shade": "มอยส์เจอไรเซอร์ผิวกระจ่างใส", "note": "ใช้ไม่เยอะ แค่ลองใช้", "cat": "Skincare", "price": 60, "a": "origi-a.jpg", "b": "origi-b.jpg", "sold": false}, {"id": "boots-vitc", "name": "Boots Vitamin C Brightening Cream", "shade": "มอยส์เจอไรซิ่งครีม 50 ml", "note": "กลิ่นหอม เนื้อครีมนุ่ม", "cat": "Skincare", "price": 50, "a": "vitc-a.jpg", "b": "vitc-b.jpg", "sold": false}, {"id": "boots-body-serum", "name": "Boots Body Serum สูตรสีม่วง", "shade": "Niacinamide Pro-Retinol 200 ml", "note": "ใช้ไปไม่เกิน 10 ครั้ง ซึมไว กลิ่นหอม", "cat": "Body & Hair", "price": 70, "a": "bodyserum-a.jpg", "b": "bodyserum-b.jpg", "sold": false}, {"id": "grace-glow", "name": "Grace and Glow Hair Mist", "shade": "ขวดชมพู + ขวดม่วง (2 ขวด)", "note": "ฉีดให้ผมหอม ลดได้", "cat": "Body & Hair", "price": 50, "a": "gg-a.jpg", "b": "gg-b.jpg", "sold": false}, {"id": "instax-mini-evo", "name": "Fujifilm Instax mini Evo", "shade": "กล้องโพลารอยด์ มีกล่อง", "note": "ราคารวมส่งแล้ว", "cat": "Camera", "price": 5100, "a": "cam-a.jpg", "b": "cam-b.jpg", "sold": false}]</script>
@@ -615,7 +624,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:26px 16px 40px
 <script src="config.js"></script>
 <script>
 /* auto-refresh when a newer version is uploaded */
-const APP_V='20';
+const APP_V='22';
 (function(){if(!/github\.io$/.test(location.hostname))return;const go=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APP_V='(\d+)'/);if(m&&m[1]!==APP_V){const u=new URL(location.href);if(u.searchParams.get('v')===m[1])return;u.searchParams.set('v',m[1]);location.replace(u.toString())}}).catch(()=>{});go();document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()})})();
 {
 let CATS=['Lips','Blush','Cushion','Skincare','Body & Hair','Camera'];const ALL='All';
@@ -795,7 +804,7 @@ const f2=(id,v)=>id+String(v.length).padStart(2,'0')+v;
 function crc16(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=c&0x8000?(c<<1)^0x1021:c<<1;c&=0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
 function ppPayload(id,amt){const t=id.replace(/\D/g,'');const acc=t.length>=13?f2('02',t):f2('01',('0000000000000'+'66'+t.replace(/^0/,'')).slice(-13));const p=f2('00','01')+f2('01','12')+f2('29',f2('00','A000000677010111')+acc)+f2('53','764')+f2('54',amt.toFixed(2))+f2('58','TH')+'6304';return p+crc16(p)}
 let mode='pay',step=1,total=0;
-let sKind='buy',rnApp='',rnDone=false;
+let sKind='buy',rnApp='',rnDone=false,rnOpen=false;
 const flow=()=>mode==='pay'?[1,2,3,4]:sKind==='renew'?[3]:[3,4];
 function pShow(){document.querySelectorAll('[data-p]').forEach(d=>d.hidden=+d.dataset.p!==step);rnSync();const f=flow(),i=f.indexOf(step);
  $('pBar').innerHTML=f.map((_,k)=>`<span class="${k<=i?'on':''}"></span>`).join('');$('pErr').textContent='';
@@ -809,14 +818,15 @@ async function slipShow(){const p=slipCheck,el=$('sOk');if(!el)return;el.classNa
 function rnSync(){const sl=mode==='slip',rn=sl&&sKind==='renew';$('sKind').hidden=!sl;$('sKind').querySelectorAll('[data-sk]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sk===sKind));
  $('rnBox').hidden=!rn||rnDone;$('sField').hidden=rnDone&&rn;$('s3Btns').hidden=rnDone&&rn;$('rnOut').hidden=!(rn&&rnDone);const nx=$('s3Btns').querySelector('[data-next]');if(nx)nx.textContent=rn?'ต่อสมาชิกเลย →':'ถัดไป →';$('sKind').hidden=!sl||(rn&&rnDone);
  if(rn&&!rnDone){const apps=items.map(view).filter(p=>kindOf(p)==='share');if(!rnApp&&apps.length===1)rnApp=apps[0].id;
-  $('rnApps').innerHTML=apps.length?apps.map(p=>`<button type="button" data-rnapp="${esc(p.id)}" aria-pressed="${p.id===rnApp}"><img src="${esc(p.a)}" alt=""><span><b>${esc(p.name)}</b><small>${baht(p.price)}฿/เดือน</small></span></button>`).join(''):'<p class="soldempty">ยังไม่มีแอปที่เปิดหารนะคะ</p>';
+  const cur=apps.find(p=>p.id===rnApp),row=p=>`<img src="${esc(p.a)}" alt=""><span><b>${esc(p.name)}</b><small>${baht(p.price)}฿/เดือน</small></span>`;
+  $('rnApps').innerHTML=apps.length?`<button type="button" class="rnsel${rnOpen?' open':''}" data-rntoggle>${cur?row(cur):'<span class="ph">แตะเพื่อเลือกแอป</span>'}<em>▾</em></button>${rnOpen?`<div class="rnlist">${apps.map(p=>`<button type="button" data-rnapp="${esc(p.id)}" aria-pressed="${p.id===rnApp}">${row(p)}${p.id===rnApp?'<em>✓</em>':''}</button>`).join('')}</div>`:''}`:'<p class="soldempty">ยังไม่มีแอปที่เปิดหารนะคะ</p>';
   const p=find(rnApp);$('rnAmt').textContent=p?baht(p.price)+'฿':'-';
   const mine=store.get('cc_orders',[]).filter(o=>o.s);$('rnMine').innerHTML=mine.map(o=>`<button type="button" data-rnc="${esc(o.c)}">🎬 ${esc(o.c)}</button>`).join('');
   if(!$('rnCode').value&&mine[0])$('rnCode').value=mine[0].c}}
 document.querySelectorAll('.scbno').forEach(b=>b.textContent=SCB_NO.replace(/(\d{3})(\d)(\d{5})(\d)/,'$1-$2-$3-$4'));
 $('rnAcct').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(SCB_NO);$('rnAcct').querySelector('em').textContent='คัดลอกแล้ว ✓';fanfare()}catch(err){}});
 $('sKind').addEventListener('click',e=>{const b=e.target.closest('[data-sk]');if(!b)return;sKind=b.dataset.sk;rnDone=false;step=3;slipCheck=null;$('pErr').textContent='';pShow();if($('sImg').files[0]){slipCheck=slipVerify($('sImg').files[0]);slipShow()}blip()});
-$('rnBox').addEventListener('click',e=>{const a=e.target.closest('[data-rnapp]');if(a){rnApp=a.dataset.rnapp;rnSync();$('pErr').textContent='';if($('sImg').files[0]){slipCheck=slipVerify($('sImg').files[0]);slipShow()}blip();return}
+$('rnBox').addEventListener('click',e=>{if(e.target.closest('[data-rntoggle]')){rnOpen=!rnOpen;rnSync();return}const a=e.target.closest('[data-rnapp]');if(a){rnApp=a.dataset.rnapp;rnOpen=false;rnSync();$('pErr').textContent='';if($('sImg').files[0]){slipCheck=slipVerify($('sImg').files[0]);slipShow()}blip();return}
  const c=e.target.closest('[data-rnc]');if(c){$('rnCode').value=c.dataset.rnc;blip()}});
 async function rnSubmit(nb){const err=$('pErr'),c=$('rnCode').value.trim().toUpperCase(),p=find(rnApp);
  if(!p){err.textContent='เลือกแอปที่จะต่อสมาชิกก่อนนะคะ';return}if(!c){err.textContent='ใส่รหัสสมาชิก (รหัสคำสั่งซื้อเดิม) ก่อนนะคะ';$('rnCode').focus();return}
@@ -898,7 +908,7 @@ function cartHTML(edit){const c=cartItems();
  const avail=items.map(view).filter(p=>!p.sold&&(kindOf(p)==='share'||!cart.includes(p.id)));
  const chooser=edit&&picking?`<div class="chooser">${avail.length?avail.map(p=>`<button type="button" class="ch" data-addc="${esc(p.id)}"><img src="${esc(p.a)}" alt=""><span>${esc(p.name)}</span><em>${baht(p.price)}฿</em></button>`).join(''):'<p class="empty">เลือกครบทุกชิ้นแล้วค่ะ</p>'}</div>`:'';
  return (c.length?rows:`<p class="cempty">ยังไม่ได้เลือกสินค้า แตะปุ่มด้านล่างเพื่อเลือกได้เลยค่ะ 🛍</p>`)+(edit?`<button type="button" class="addc" data-pickc>${picking?'เสร็จแล้ว ✓':'＋ เลือกสินค้า'}</button>`:'')+chooser}
-function cartDraw(){const one=$('cart1'),four=$('cart4');if(one)one.innerHTML=cartHTML(true);if(four){four.innerHTML=cartHTML(mode==='slip');four.closest('.field').hidden=mode!=='slip'&&!cart.length}
+function cartDraw(){const one=$('cart1'),four=$('cart4');if($('pSum')){$('pSum').hidden=!cart.length;$('p1Next').hidden=!cart.length}if(one)one.innerHTML=cartHTML(true);if(four){four.innerHTML=cartHTML(mode==='slip');four.closest('.field').hidden=mode!=='slip'&&!cart.length}
  shareUI();if($('pAmt')&&!$('pAmt').dataset.touched){const v=cartSum();$('pAmt').value=v?String(v):'';$('pTot').textContent=baht(v+shipFee())+'฿'}}
 document.addEventListener('click',e=>{
  const pk=e.target.closest('[data-pickc]');if(pk){picking=!picking;cartDraw();blip();return}
@@ -979,6 +989,7 @@ $('pSubmit').addEventListener('click',async()=>{const err=$('pErr');
   $('oCode').textContent=data;$('oCode').closest('.done').querySelectorAll('p,.code,small').forEach(x=>x.hidden=!data);if(data){$('tCode').value=data;$('tTel').value=tel4;lockTel()}
   const note0=$('aNote').value.trim();const msg=['ชำระเงิน cherryclub 🍒',lines0,tot0?`🎀 ขออนุญาตแจ้งยอดโอนนะคับ ${baht(tot0)}฿ 🎀`:'',...(SO?[`ชื่อ Line / X: ${xAcc()}`]:[`ชื่อผู้รับ: ${$('aName').value.trim()}`,`เบอร์โทร: ${tel0}`,`ที่อยู่: ${$('aAddr').value.trim()}`,note0&&`หมายเหตุ: ${note0}`]),'(แนบสลิปยืนยันอีกครั้งนึงได้เลยค่ะ 🙇🏻‍♀️✨)'].filter(Boolean).join('\n');
   $('oLine').href=lnLink(msg);$('oLine').dataset.msgText=msg;
+  btn.disabled=false;btn.textContent='ส่งคำสั่งซื้อ 🍒';$('pAmt').value='';delete $('pAmt').dataset.touched;
   step=5;pShow();$('pBar').querySelectorAll('span').forEach(x=>x.className='on');confetti();fanfare();mineDraw();requestAnimationFrame(()=>$('ph').closest('section').scrollIntoView({behavior:'smooth',block:'start'}))}
  catch(e){err.textContent='ส่งไม่สำเร็จ ลองอีกครั้งนะคะ';btn.disabled=false;btn.textContent='ส่งคำสั่งซื้อ 🍒'}});
 $('oCode').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(lastCode);toast('คัดลอกรหัสแล้วค่ะ ✓')}catch(e){}});
