@@ -615,7 +615,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:26px 16px 40px
 <script src="config.js"></script>
 <script>
 /* auto-refresh when a newer version is uploaded */
-const APP_V='19';
+const APP_V='20';
 (function(){if(!/github\.io$/.test(location.hostname))return;const go=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APP_V='(\d+)'/);if(m&&m[1]!==APP_V){const u=new URL(location.href);if(u.searchParams.get('v')===m[1])return;u.searchParams.set('v',m[1]);location.replace(u.toString())}}).catch(()=>{});go();document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()})})();
 {
 let CATS=['Lips','Blush','Cushion','Skincare','Body & Hair','Camera'];const ALL='All';
@@ -829,14 +829,14 @@ async function rnSubmit(nb){const err=$('pErr'),c=$('rnCode').value.trim().toUpp
   const {data,error}=await sb.rpc('renew_share',{c,app:p.id,slip});
   if(error){const m=String(error.message||'');err.textContent=/notfound|noapp/.test(m)?'ไม่เจอรหัสสมาชิกนี้ของแอปที่เลือกนะคะ ลองเช็กรหัสอีกครั้งค่ะ':/allpaid/.test(m)?'สมาชิกนี้จ่ายครบทุกเดือนแล้วค่ะ 💗':/cancelled/.test(m)?'สมาชิกนี้ถูกยกเลิกไปแล้ว ทักร้านทาง LINE ได้เลยนะคะ':'ส่งไม่สำเร็จ ลองอีกครั้งนะคะ';return}
   const ms=store.get('cc_orders',[]).filter(o=>o.c!==c);ms.unshift({c,t:'0000',s:true});store.set('cc_orders',ms.slice(0,6));mineDraw();
-  let o=null;try{const tr=await sb.rpc('track_order',{c,t:'0000'});o=Array.isArray(tr.data)?tr.data[0]:tr.data}catch(e){}
-  const msg=['ต่อสมาชิก cherryclub 🍒',`🖇️ ${p.name} (ต่อเดือน ${mLabel(data&&data.month||ymNow())})`,`🎀 ขออนุญาตแจ้งยอดโอนนะคับ ${baht(p.price)}฿ 🎀`,`รหัสสมาชิก: ${c}`,'(แนบสลิปยืนยันอีกครั้งนึงได้เลยค่ะ 🙇🏻‍♀️✨)'].join('\n');
+    const msg=['ต่อสมาชิก cherryclub 🍒',`🖇️ ${p.name} (ต่อเดือน ${mLabel(data&&data.month||ymNow())})`,`🎀 ขออนุญาตแจ้งยอดโอนนะคับ ${baht(p.price)}฿ 🎀`,`รหัสสมาชิก: ${c}`,'(แนบสลิปยืนยันอีกครั้งนึงได้เลยค่ะ 🙇🏻‍♀️✨)'].join('\n');
   $('rnOut').innerHTML=`<div class="done big"><span class="em">💖</span><b>ได้รับการต่อสมาชิกแล้วค่ะ</b><p>รหัสสมาชิกของคุณ</p><button class="code" type="button" data-copycode="${esc(c)}">${esc(c)}</button><small>รอร้านตรวจสลิปแป๊บนึงนะคะ</small></div>
    <a class="btn mint oline" data-ch="line" href="${esc(lnLink(msg))}" style="width:100%;margin-bottom:12px"><span class="ol1">ยืนยันการต่อสมาชิกและส่งสลิปทางไลน์</span><span class="ol2">(จิ้มเลย)</span></a>
-   ${o&&o.share&&o.share.subs?shareHTML(o,o.share,true):''}`;
+   <button class="btn lav" type="button" data-rntrack="${esc(c)}" style="width:100%">📦 ดูสถานะสมาชิก</button>`;
+  $('tCode').value=c;$('tTel').value='0000';lockTel();track();
   rnDone=true;slipReset(true);pShow();confetti();fanfare();$('ph').closest('section').scrollIntoView({behavior:'smooth',block:'start'})}
  catch(e){err.textContent='ส่งไม่สำเร็จ ลองอีกครั้งนะคะ'}finally{nb.disabled=false;nb.textContent=t0}}
-$('rnOut').addEventListener('click',async e=>{const b=e.target.closest('[data-copycode]');if(b){try{await navigator.clipboard.writeText(b.dataset.copycode);toast('คัดลอกรหัสแล้วค่ะ ✓')}catch(er){}}});
+$('rnOut').addEventListener('click',async e=>{const tb=e.target.closest('[data-rntrack]');if(tb){$('tCode').value=tb.dataset.rntrack;$('tTel').value='0000';lockTel();$('tk').scrollIntoView({behavior:'smooth'});track();return}const b=e.target.closest('[data-copycode]');if(b){try{await navigator.clipboard.writeText(b.dataset.copycode);toast('คัดลอกรหัสแล้วค่ะ ✓')}catch(er){}}});
 const slipReset=keep=>{$('sImg').value='';$('sPrev').classList.remove('on');$('sPick').style.display='';slipCheck=null;$('sOk')&&($('sOk').textContent='')};
 /* เช็กว่าเป็นสลิปจริง (สลิปโอนเงินทุกธนาคารมี QR สำหรับตรวจสอบ) */
 let slipCheck=null,ocrP=null,slipFlag='';
