@@ -44,10 +44,10 @@ main{padding-top:18px;padding-bottom:60px}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .hd h1{font-size:22px}.hd small{color:var(--soft)}
 .out{border:0;border-radius:14px;padding:8px 12px;background:#fff;color:var(--soft);font:500 13px Mitr,sans-serif;box-shadow:0 3px 0 var(--blush)}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#fff6f9;border-radius:20px;padding:5px;margin-bottom:14px;position:sticky;top:8px;z-index:5;box-shadow:0 6px 16px rgba(160,40,90,.08)}
-.tabs button{border:0;background:none;min-height:44px;border-radius:15px;font:500 14px Mitr,sans-serif;color:var(--soft)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#fff6f9;border-radius:20px;padding:5px;margin-bottom:14px;position:sticky;top:8px;z-index:5;box-shadow:0 6px 16px rgba(160,40,90,.08)}
+.tabs button{border:0;background:none;min-height:44px;border-radius:15px;font:500 clamp(12px,3.4vw,14px) Mitr,sans-serif;white-space:nowrap;padding:0 2px;color:var(--soft)}
 .tabs button[aria-pressed=true]{background:linear-gradient(180deg,#ffa8c3,var(--hot));color:#fff;box-shadow:0 3px 0 #e0608a}
-.tabs em{font-style:normal;display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:#fff;color:var(--hot);font-size:12px;margin-left:4px;padding:0 5px}
+.tabs em{font-style:normal;display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:9px;background:#fff;color:var(--hot);font-size:11px;margin-left:3px;padding:0 4px}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px;scrollbar-width:none}
 .chips button{flex:none;border:0;border-radius:999px;padding:8px 13px;font:500 13.5px Mitr,sans-serif;background:#fff;color:var(--soft);box-shadow:0 3px 0 var(--blush)}
 .chips button[aria-pressed=true]{background:var(--hot);color:#fff;box-shadow:0 3px 0 #e0608a}
@@ -94,6 +94,7 @@ main{padding-top:18px;padding-bottom:60px}
 body{background:linear-gradient(180deg,#fde4ec 0%,#efe8ff 45%,#e3f7ee 100%) fixed}
 .tabs button[data-t="o"][aria-pressed=true]{background:linear-gradient(180deg,#ffb7cc,#ff8fb1);box-shadow:0 3px 0 #e0608a}
 .tabs button[data-t="p"][aria-pressed=true]{background:linear-gradient(180deg,#d9ccff,#b9a5f5);box-shadow:0 3px 0 #9a85e0}
+.tabs button[data-t="m"][aria-pressed=true]{background:linear-gradient(180deg,#ffe0c7,#ffc59e);box-shadow:0 3px 0 #e8a272;color:#7a3c12}
 .tabs button[data-t="w"][aria-pressed=true]{background:linear-gradient(180deg,#bfeed6,#8fd9b5);box-shadow:0 3px 0 #6cbf96;color:#1f5e40}
 .card{box-shadow:0 3px 0 var(--lav)}
 #oList .card:nth-child(3n+2){box-shadow:0 3px 0 var(--mint)}#oList .card:nth-child(3n){box-shadow:0 3px 0 var(--peach)}
@@ -128,7 +129,8 @@ body{background:linear-gradient(180deg,#fde4ec 0%,#efe8ff 45%,#e3f7ee 100%) fixe
 .x{touch-action:manipulation}
 .zoom{position:fixed;inset:0;z-index:90;background:rgba(107,33,71,.55);display:grid;place-items:center;padding:16px;touch-action:none}
 .zoom figure{margin:0;background:#fff;border-radius:24px;padding:10px;box-shadow:0 0 0 6px #ffd2e0,0 0 0 12px #e7ddff,0 20px 40px rgba(0,0,0,.25);max-width:100%;animation:pop .3s cubic-bezier(.3,1.6,.5,1)}
-.zoom img{display:block;max-width:86vw;max-height:78vh;border-radius:16px}
+.zoom figure{max-height:calc(100dvh - 40px);display:flex;flex-direction:column}
+.zoom img{display:block;max-width:calc(100vw - 64px);max-height:calc(100dvh - 120px);width:auto;height:auto;object-fit:contain;border-radius:16px;margin:0 auto}
 .zoom figcaption{text-align:center;font:500 13px Mitr,sans-serif;color:var(--soft);margin-top:8px}
 
 /* กรอบสีชัดๆ */
@@ -187,6 +189,28 @@ body{background:linear-gradient(180deg,#fde4ec 0%,#efe8ff 45%,#e3f7ee 100%) fixe
 .pickS{position:relative;display:grid;place-items:center;text-align:center;border-radius:16px;background:var(--butter);font:500 14px Mitr,sans-serif;min-height:64px;margin-bottom:10px}.pickS input{position:absolute;inset:0;opacity:0}.pickS small{font-size:11px;color:var(--soft)}
 .subdone{text-align:center;color:#2f7a55;margin:10px 0 0}
 .dbw{background:#fff3c4;border-radius:18px;padding:12px 16px;margin:10px 16px;font:500 15px Mitr,sans-serif;text-align:center;box-shadow:0 3px 0 #f3d27a}.dbw small{font-weight:400;color:var(--soft)}
+
+.stg.s4{grid-template-columns:1fr 1fr}
+.stg button[data-st="renew"][aria-pressed=true]{background:#ffb98a;box-shadow:0 3px 0 #e8925a}
+.pill.s-renew{background:#ffe0c7;color:#7a3c12}
+.whobig{font:600 20px Mitr,sans-serif;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mtag{display:inline-block;white-space:nowrap;font:500 11.5px Mitr,sans-serif;font-style:normal;background:#efe8ff;color:#5b45a0;border-radius:99px;padding:2px 9px;margin-left:6px;vertical-align:2px}.mtag.pm{background:#fff0c2;color:#7a5a00}
+.sdates{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 12px}.sdates>*{background:#fff;border-radius:14px;padding:8px 10px;box-shadow:inset 0 0 0 2px #eee;display:block}
+.sdates small{display:block;font-size:11.5px;color:var(--soft)}.sdates b{font:500 14px Mitr,sans-serif}.sdates .due{box-shadow:inset 0 0 0 2px #ffd2e0}.sdates .due b{color:var(--hot)}
+.sdates input{border:0;background:transparent;font:500 14px Mitr,sans-serif;color:var(--ink);padding:0;width:100%}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mcell{position:relative;background:#fff;border-radius:18px;padding:8px;text-align:center;box-shadow:inset 0 0 0 2px #eee}.mcell.ok{box-shadow:inset 0 0 0 2px #bfeed6}
+.mcell>b{display:block;font:500 14px Mitr,sans-serif;margin-bottom:6px}.mcell small{display:block;font-size:11.5px;color:#2f7a55;margin-top:6px}
+.sth{display:grid;place-items:center;width:100%;aspect-ratio:1;border:0;padding:4px;border-radius:14px;background:linear-gradient(135deg,#ffe3ec,#efe8ff 55%,#dff6ea);box-shadow:0 3px 0 #e7ddff;font-size:24px;color:var(--soft)}
+.sth img{width:100%;height:100%;object-fit:cover;border-radius:10px;background:#fff}
+.sth.none{font:400 12px Mitr,sans-serif;background:#faf7fb;box-shadow:none;aspect-ratio:1}
+.mcell .srm{position:absolute;top:-6px;right:-6px;width:26px;height:26px;border:0;border-radius:50%;background:var(--peach);font-size:12px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.mcard{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;background:#fff;border-radius:22px;padding:10px 12px;margin-bottom:10px;box-shadow:0 4px 0 #ffd9bf;animation:pop .35s backwards;cursor:pointer}
+.mcard>img,.mcard>i{width:56px;height:56px;border-radius:16px;object-fit:cover;background:#f6f2ff}
+.mcard .mi b{display:block;font:600 16px Mitr,sans-serif}.mcard .mi small{display:block;font-size:12.5px;color:var(--soft)}.mcard .mi small.hot{color:var(--hot);font-weight:500}
+.mcard .mst{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mcard .mst button{border:0;border-radius:12px;padding:7px 4px;font:500 13px Mitr,sans-serif;background:#faf6f8;color:var(--soft)}
+.mcard .mst button[data-mst="paid"][aria-pressed=true]{background:#7fd3a8;color:#fff}.mcard .mst button[data-mst="renew"][aria-pressed=true]{background:#ffb98a;color:#fff}.mcard .mst button[data-mst="cancelled"][aria-pressed=true]{background:#bdbdbd;color:#fff}
 </style>
 </head>
 <body>
@@ -205,9 +229,10 @@ body{background:linear-gradient(180deg,#fde4ec 0%,#efe8ff 45%,#e3f7ee 100%) fixe
   <section id="vNoCfg" class="login" hidden><h1>ยังไม่ได้ใส่ค่า Supabase ใน config.js นะคะ 🥺</h1></section>
   <section id="vApp" hidden>
     <div class="hd"><div><h1>หลังบ้าน 🍒</h1><small id="me"></small></div><div style="display:flex;gap:8px;align-items:center"><button class="sndb" type="button" id="bSnd" aria-label="ปิดเสียง">🔊</button><button class="out" type="button" id="bOut">ออกจากระบบ</button></div></div>
-    <div class="tabs" id="tabs"><button type="button" data-t="o" aria-pressed="true">คำสั่งซื้อ<em id="cO">0</em></button><button type="button" data-t="p" aria-pressed="false">สินค้า</button><button type="button" data-t="w" aria-pressed="false">ตามหาของ<em id="cW">0</em></button></div>
+    <div class="tabs" id="tabs"><button type="button" data-t="o" aria-pressed="true">คำสั่งซื้อ<em id="cO">0</em></button><button type="button" data-t="p" aria-pressed="false">สินค้า</button><button type="button" data-t="m" aria-pressed="false">สมาชิก<em id="cM">0</em></button><button type="button" data-t="w" aria-pressed="false">ตามหาของ<em id="cW">0</em></button></div>
     <div id="tabO"><div class="chips" id="oF"></div><div id="oList"></div></div>
     <div id="tabP" hidden><div class="two2" style="margin:0 0 14px"><button class="btn" type="button" id="pNew">＋ เพิ่มสินค้าใหม่</button><button class="btn lav" type="button" id="pCats">🗂 จัดการหมวด</button></div><div id="pList"></div></div>
+    <div id="tabM" hidden><div class="chips" id="mF"></div><div id="mList"></div></div>
     <div id="tabW" hidden><div class="chips" id="wF"><button type="button" data-wf="open" aria-pressed="true">ยังไม่เจอ</button><button type="button" data-wf="done" aria-pressed="false">เจอแล้ว</button></div><div id="wList"></div></div>
   </section>
 </main>
@@ -218,7 +243,7 @@ body{background:linear-gradient(180deg,#fde4ec 0%,#efe8ff 45%,#e3f7ee 100%) fixe
 <script src="config.js"></script>
 <script>
 /* auto-refresh when a newer version is uploaded */
-const APP_V='17';
+const APP_V='18';
 (function(){if(!/github\.io$/.test(location.hostname))return;const go=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APP_V='(\d+)'/);if(m&&m[1]!==APP_V){const u=new URL(location.href);if(u.searchParams.get('v')===m[1])return;u.searchParams.set('v',m[1]);location.replace(u.toString())}}).catch(()=>{});go();document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()})})();
 {
 const $=id=>document.getElementById(id);
@@ -229,7 +254,9 @@ const when=d=>new Date(d).toLocaleString('th-TH',{day:'numeric',month:'short',ho
 const OWNER_EMAIL='praewkhwann@gmail.com',OWNER_USER='cherryclub';
 let CATS=['Lips','Blush','Cushion','Skincare','Body & Hair','Camera'];
 const STS=[['new','🧾 รอตรวจสลิป'],['paid','💸 ชำระแล้ว'],['packing','🎀 แพ็กของ'],['shipped','🚚 ส่งแล้ว'],['received','💗 ได้รับแล้ว'],['cancelled','✕ ยกเลิก']];
-const stName=s=>(STS.find(x=>x[0]===s)||[,s])[1];
+const SSTS=[['new','🧾 รอตรวจสลิป'],['paid','💗 เป็นสมาชิกแล้ว'],['renew','⏰ ถึงรอบต่อสมาชิก'],['cancelled','✕ ยกเลิกสมาชิก']];
+const stName=(s,so)=>((so?SSTS:STS).find(x=>x[0]===s)||STS.find(x=>x[0]===s)||[,s])[1];
+const isSO=o=>!!(o&&o.share&&o.share.only&&o.share.subs&&o.share.subs.length);
 const CFG=window.CC_CONFIG||{};
 if(!CFG.url||!CFG.key||!window.supabase){$('vNoCfg').hidden=false;throw new Error('no config')}
 const sb=window.supabase.createClient(CFG.url,CFG.key);
@@ -264,72 +291,94 @@ async function doLogin(){if(busyL)return;const u=$('lUser').value.trim().toLower
 $('fLogin').addEventListener('submit',e=>{e.preventDefault();doLogin()});
 let lastLen=0;$('lPass').addEventListener('input',()=>{const n=$('lPass').value.length;if(n-lastLen>=4&&$('lUser').value.trim())setTimeout(doLogin,150);lastLen=n});
 $('bOut').addEventListener('click',async()=>{await sb.auth.signOut();location.reload()});
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;$('tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('tabO').hidden=tab!=='o';$('tabP').hidden=tab!=='p';$('tabW').hidden=tab!=='w'});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;$('tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('tabO').hidden=tab!=='o';$('tabP').hidden=tab!=='p';$('tabW').hidden=tab!=='w';$('tabM').hidden=tab!=='m'});
 
 /* orders */
 async function loadO(){const {data,error}=await sb.from('orders').select('*').order('created_at',{ascending:false}).limit(500);if(error){toast('โหลดคำสั่งซื้อไม่ได้ ลองล็อกอินใหม่นะคะ');return}orders=data||[];drawO();dbWarn()}
-function drawO(){const cnt=s=>orders.filter(o=>o.status===s).length;$('cO').textContent=cnt('new');
- $('oF').innerHTML=[['all','ทั้งหมด'],...STS].map(([k,n])=>`<button type="button" data-of="${k}" aria-pressed="${k===oFilter}">${n} ${k==='all'?orders.length:cnt(k)}</button>`).join('');
- const list=oFilter==='all'?orders:orders.filter(o=>o.status===oFilter);
+function drawO(){drawM();const OO=orders.filter(o=>!isSO(o)),cnt=s=>OO.filter(o=>o.status===s).length;$('cO').textContent=cnt('new');
+ $('oF').innerHTML=[['all','ทั้งหมด'],...STS].map(([k,n])=>`<button type="button" data-of="${k}" aria-pressed="${k===oFilter}">${n} ${k==='all'?OO.length:cnt(k)}</button>`).join('');
+ const list=oFilter==='all'?OO:OO.filter(o=>o.status===oFilter);
  $('oList').innerHTML=list.length?list.map((o,i)=>`<button class="card" type="button" data-o="${o.id}" style="animation-delay:${Math.min(i,8)*40}ms"><span class="oi s-${o.status}">${({new:'🧾',paid:'💸',packing:'🎀',shipped:'🚚',received:'💗',cancelled:'🥺'})[o.status]||'📦'}</span><span><b>${esc(o.code)} · ${baht(o.total)}฿</b><small>${o.x_account?'🍒 '+esc(o.x_account)+' · ':''}${esc(o.name)}</small><small>${when(o.created_at)}</small></span><span class="pill s-${o.status}">${stName(o.status)}</span></button>`).join(''):'<p class="empty">ยังไม่มีคำสั่งซื้อในหมวดนี้ค่ะ</p>'}
 $('oF').addEventListener('click',e=>{const b=e.target.closest('[data-of]');if(!b)return;oFilter=b.dataset.of;drawO()});
 $('oList').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b)openO(b.dataset.o)});
+let mFilter='all';
+function drawM(){const L=orders.filter(isSO).flatMap(o=>o.share.subs.map((u,i)=>({o,u,i})));const cnt=s=>L.filter(x=>x.o.status===s).length;$('cM').textContent=cnt('new')+cnt('renew');
+ $('mF').innerHTML=[['all','ทั้งหมด'],...SSTS].map(([k,n])=>`<button type="button" data-mf="${k}" aria-pressed="${k===mFilter}">${n} ${k==='all'?L.length:cnt(k)}</button>`).join('');
+ const list=mFilter==='all'?L:L.filter(x=>x.o.status===mFilter);
+ $('mList').innerHTML=list.length?list.map(({o,u},i)=>{const p=prods.find(x=>x.id===u.id)||{},D=subDates(u,o),soon=D.due&&(D.due-new Date())<3*864e5;
+  const tag=u.plan==='ongoing'?'🔁 หารต่อเนื่อง':u.pay==='monthly'?'💳 จ่ายทีละเดือน':`🗓 ${(u.months||[]).length||1} เดือน`;
+  return `<div class="mcard" data-mo="${o.id}" style="animation-delay:${Math.min(i,8)*40}ms">${p.a?`<img src="${esc(imgSrc(p.a))}" alt="">`:'<i></i>'}<div class="mi"><b>${esc(o.x_account||'-')}<em class="mtag${u.pay==='monthly'?' pm':''}">${tag}</em></b><small>${esc(u.name||p.name||'')} · ${esc(o.code)}</small>
+  <small class="${soon&&o.status!=='cancelled'?'hot':''}">${D.due?`ต่อภายใน ${thD(D.due)}`:D.end?`ใช้ได้ถึง ${thD(D.end)}`:''}</small></div><span class="pill s-${o.status}">${stName(o.status,true)}</span>
+  <div class="mst">${[['paid','เป็นสมาชิก'],['renew','ถึงรอบต่อ'],['cancelled','ยกเลิก']].map(([k,n])=>`<button type="button" data-mst="${k}" data-oid="${o.id}" aria-pressed="${o.status===k}">${n}</button>`).join('')}</div></div>`}).join(''):'<p class="empty">ยังไม่มีสมาชิกในหมวดนี้ค่ะ</p>'}
+$('mF').addEventListener('click',e=>{const b=e.target.closest('[data-mf]');if(!b)return;mFilter=b.dataset.mf;drawM()});
+$('mList').addEventListener('click',async e=>{const q=e.target.closest('[data-mst]');if(q){const id=q.dataset.oid,st=q.dataset.mst;const {error}=await sb.from('orders').update({status:st,updated_at:new Date().toISOString()}).eq('id',id);if(error){toast(/check|status/i.test(error.message||'')?'ต้องรันไฟล์ update-5 ใน Supabase ก่อนนะคะ':'บันทึกไม่สำเร็จ ลองอีกครั้งนะคะ');return}const o=orders.find(x=>x.id===id);if(o)o.status=st;yay();toast('อัปเดตสถานะแล้วค่ะ ✓');drawO();return}
+ const c=e.target.closest('[data-mo]');if(c)openO(c.dataset.mo)});
+const thD=d=>d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'});
+const addM=(d,n)=>{const y=d.getFullYear(),m=d.getMonth()+n,day=d.getDate(),last=new Date(y,m+1,0).getDate();return new Date(y,m,Math.min(day,last))};
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const subStart=(u,o)=>u.start?new Date(u.start+'T00:00:00'):new Date(o.created_at);
+function subDates(u,o){const st=subStart(u,o),paid=(u.paid||[]).length,ms=u.months||[];
+ if(u.plan==='ongoing')return {st,due:new Date(addM(st,paid).getTime()-864e5)};
+ if(u.pay==='monthly'&&paid<ms.length)return {st,due:new Date(addM(st,paid).getTime()-864e5),end:new Date(addM(st,ms.length).getTime()-864e5)};
+ return {st,end:new Date(addM(st,Math.max(1,ms.length)).getTime()-864e5)}}
 let cur=null;
 async function openO(id,keep){const o=orders.find(x=>x.id===id);if(!o)return;const st0=keep?$('pin').scrollTop:0;cur={...o};const SH=o.share&&o.share.subs&&o.share.subs.length?o.share:null,SO=!!(SH&&SH.only);
  const tk=parseTrk(o.tracking);cur.carr=tk.c;const it=splitItems(o.items),ip=it.ids.map(k=>{const a=k.split('~'),id=a[0],n=Math.max(1,parseInt(a[2])||1);let opt='';try{opt=decodeURIComponent(a[1]||'')}catch(e){opt=a[1]||''}const p=prods.find(x=>x.id===id);return p?{...p,opt,price:Number(p.price)*n}:null}).filter(Boolean);
  $('pin').innerHTML=`<div class="ptop"><h2>${esc(o.code)}</h2><button class="x" type="button" data-close aria-label="ปิด">✕</button></div>
- <div class="box b-st"><h3>สถานะ</h3><div class="stg">${STS.map(([k,n])=>`<button type="button" data-st="${k}" aria-pressed="${k===o.status}">${n}</button>`).join('')}</div>
+ ${SO?`<div class="box b-who"><h3>🍒 ชื่อเรียก</h3><p class="whobig">${esc(o.x_account)||'-'}${SH.subs.some(u=>u.pay==='monthly')?'<em class="mtag pm">💳 จ่ายทีละเดือน</em>':''}</p></div>`:''}
+ <div class="box b-st"><h3>สถานะ</h3><div class="stg${SO?' s4':''}">${(SO?SSTS:STS).map(([k,n])=>`<button type="button" data-st="${k}" aria-pressed="${k===o.status}">${n}</button>`).join('')}</div>
  <button class="btn" type="button" id="oSave" style="width:100%;margin-top:10px">บันทึก</button></div>
- ${SH?SH.subs.map((u,i)=>subBox(u,i)).join(''):''}
+ ${SH?SH.subs.map((u,i)=>subBox(u,i,o)).join(''):''}
  <div class="box b-ship"${SO?' hidden':''}><h3>🚚 ขนส่ง & เลขพัสดุ</h3><div class="carr">${Object.entries(CARRIERS).map(([k,c])=>`<button type="button" data-carr="${k}" aria-pressed="${k===tk.c}">${c[1]}<br>${esc(c[3])}</button>`).join('')}</div>
  <label class="field" style="margin:0"><span>เลขพัสดุ</span><input class="inp" id="oTrk" value="${esc(tk.n)}" autocomplete="off" autocapitalize="characters"></label>
  <div id="shipOut"></div></div>
- <div class="box b-slip"><h3>🧾 สลิปโอน${SH?' (ตอนสั่งครั้งแรก)':''}</h3><div id="oSlip"><p>กำลังโหลดรูป...</p></div></div>
- <div class="box b-items"><h3>🛍 สินค้าที่สั่ง</h3>${ip.length?`<div class="oitems">${ip.map(p=>`<div class="oit"><img src="${esc(imgSrc(p.a))}" alt=""><span><b>${esc(p.name)}</b><small>${esc(p.opt||p.shade||'')} · ${baht(p.price)}฿</small></span></div>`).join('')}</div>`:`<p>${esc(it.text)||'-'}</p>`}<p style="margin-top:8px">ยอดสินค้า ${baht(o.amount)}฿ · ยอดรวม <b>${baht(o.total)}฿</b></p></div>
+ <div class="box b-slip"${SO?' hidden':''}><h3>🧾 สลิปโอน</h3><div id="oSlip"><p>กำลังโหลดรูป...</p></div></div>
+ <div class="box b-items"${SO?' hidden':''}><h3>🛍 สินค้าที่สั่ง</h3>${ip.length?`<div class="oitems">${ip.map(p=>`<div class="oit"><img src="${esc(imgSrc(p.a))}" alt=""><span><b>${esc(p.name)}</b><small>${esc(p.opt||p.shade||'')} · ${baht(p.price)}฿</small></span></div>`).join('')}</div>`:`<p>${esc(it.text)||'-'}</p>`}<p style="margin-top:8px">ยอดสินค้า ${baht(o.amount)}฿ · ยอดรวม <b>${baht(o.total)}฿</b></p></div>
  ${o.pics&&o.pics.length?`<div class="box b-note"><h3>📷 รูปที่ลูกค้าแนบมา</h3><div class="pics" id="oPics"></div></div>`:''}
- <div class="box b-who"><h3>🍒 ชื่อเรียก</h3><p>${esc(o.x_account)||'-'}</p></div>
+ ${SO?'':`<div class="box b-who"><h3>🍒 ชื่อเรียก</h3><p>${esc(o.x_account)||'-'}</p></div>`}
  <div class="box b-addr"${SO?' hidden':''}><h3>📦 ที่อยู่จัดส่ง</h3><p>${esc(o.name)}\n<a href="tel:${esc(o.tel)}">${esc(o.tel)}</a>\n${esc(o.address)}</p><button class="out" type="button" id="oCopy" style="margin-top:8px">คัดลอกที่อยู่</button></div>
  ${o.note?`<div class="box b-note"><h3>📝 หมายเหตุ</h3><p>${esc(o.note)}</p></div>`:''}
  <p style="text-align:center;color:var(--soft);font-size:13px">สั่งเมื่อ ${when(o.created_at)}${o.received_at?' · ได้รับเมื่อ '+when(o.received_at):''}</p>
  <div class="delz" id="oDelZ"><button class="btn cream" type="button" data-odel>🗑 ลบคำสั่งซื้อนี้</button></div>`;
  if($('panel').hidden)lockScroll();$('panel').hidden=false;if(keep)$('pin').scrollTop=st0;
  const subP=SH?SH.subs.flatMap(u=>(u.paid||[]).map(x=>x.s)).filter(Boolean):[];const m=await signed([o.slip,...(o.pics||[]),...subP]);
- document.querySelectorAll('[data-subslip]').forEach(b=>{const u=m[b.dataset.subslip];if(u){b.dataset.zoom=u;b.innerHTML=`<img src="${esc(u)}" alt="สลิป">`}});const pic=p=>m[p]?`<a href="#" data-zoom="${esc(m[p])}"><img src="${esc(m[p])}" alt=""></a>`:'';
+ document.querySelectorAll('[data-subslip]').forEach(b=>{const u=m[b.dataset.subslip];if(u){b.dataset.zoom=u;b.innerHTML=`<img src="${esc(u)}" alt="สลิป">`;b.classList.add('has')}});const pic=p=>m[p]?`<a href="#" data-zoom="${esc(m[p])}"><img src="${esc(m[p])}" alt=""></a>`:'';
  shipDraw();if($('oSlip'))$('oSlip').innerHTML=o.slip&&m[o.slip]?`<button class="slipf" type="button" data-zoom="${esc(m[o.slip])}"><img src="${esc(m[o.slip])}" alt="สลิป"><em>🔍 แตะเพื่อดูเต็ม</em></button>`:o.slip?'<p>เปิดรูปไม่ได้</p>':'<p>ไม่มีสลิป</p>';if($('oPics'))$('oPics').innerHTML=(o.pics||[]).map(pic).join('')}
 
 const ymOf=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
 const ymAdd=(k,n)=>{const [y,m]=k.split('-').map(Number);return ymOf(new Date(y,m-1+n,1))};
-function subBox(u,i){const p=prods.find(x=>x.id===u.id)||{},paid=(u.paid||[]).slice().sort((a,b)=>a.m.localeCompare(b.m)),ms=u.months||[];
- const rows=(u.plan==='ongoing'?paid.map(x=>x.m):ms).map(mm=>{const x=paid.find(y=>y.m===mm);return `<div class="subr${x?' ok':''}"><b>${mLabel(mm)}</b><span>${x?`จ่ายแล้ว ${baht(x.amt)}฿`:'ยังไม่จ่าย'}</span>${x&&x.s?`<button type="button" class="sslip" data-subslip="${esc(x.s)}">🧾</button>`:'<i></i>'}${x?`<button type="button" class="srm" data-subrm="${i}" data-m="${mm}" aria-label="ลบ">✕</button>`:'<i></i>'}</div>`}).join('');
- const last=paid.length?paid[paid.length-1].m:null;
- const opts=u.plan==='ongoing'?[last?ymAdd(last,1):ymOf(new Date()),last?ymAdd(last,2):ymAdd(ymOf(new Date()),1),last?ymAdd(last,3):ymAdd(ymOf(new Date()),2)]:ms.filter(mm=>!paid.some(y=>y.m===mm));
+function subBox(u,i,o){const p=prods.find(x=>x.id===u.id)||{},paid=(u.paid||[]).slice().sort((a,b)=>a.m.localeCompare(b.m)),ms=u.months||[],D=subDates(u,o);
+ const cells=(u.plan==='ongoing'?paid.map(x=>x.m):ms).map(mm=>{const x=paid.find(y=>y.m===mm);return `<div class="mcell${x?' ok':''}"><b>${mLabel(mm)}</b>${x?(x.s?`<button type="button" class="sth" data-subslip="${esc(x.s)}"><span>🧾</span></button>`:'<div class="sth none">ไม่มีสลิป</div>'):'<div class="sth none">ยังไม่จ่าย</div>'}<small>${x?`จ่ายแล้ว ${baht(x.amt)}฿`:'&nbsp;'}</small>${x?`<button type="button" class="srm" data-subrm="${i}" data-m="${mm}" aria-label="ลบ">✕</button>`:''}</div>`}).join('');
+ const last=paid.length?paid[paid.length-1].m:null,now=ymOf(new Date());
+ const opts=u.plan==='ongoing'?[last?ymAdd(last,1):now,last?ymAdd(last,2):ymAdd(now,1),last?ymAdd(last,3):ymAdd(now,2)]:ms.filter(mm=>!paid.some(y=>y.m===mm));
  const plan=u.plan==='ongoing'?'หารต่อเนื่อง':`หารเป็นเดือน · ${u.pay==='monthly'?'จ่ายทีละเดือน':'จ่ายครั้งเดียว'}`;
  return `<div class="box b-sub"><h3>🎬 สมาชิกหาร</h3><div class="subhd">${p.a?`<img src="${esc(imgSrc(p.a))}" alt="">`:''}<div><b>${esc(u.name||p.name||'')}</b><small>${plan} · ${baht(u.price)}฿/เดือน</small></div></div>
- <div class="subl">${rows||'<p>ยังไม่มีเดือนที่จ่าย</p>'}</div>
+ <div class="sdates"><label><small>วันที่สมัคร (แก้ได้)</small><input type="date" data-substart="${i}" value="${ymd(D.st)}"></label>${D.due?`<div class="due"><small>ต่อรอบถัดไป ภายใน</small><b>${thD(D.due)}</b></div>`:D.end?`<div><small>ใช้ได้ถึง</small><b>${thD(D.end)}</b></div>`:''}</div>
+ <div class="mgrid">${cells||'<p>ยังไม่มีเดือนที่จ่าย</p>'}</div>
  ${opts.length?`<div class="subadd"><h4>${u.plan==='ongoing'?'＋ ต่อเดือนถัดไป':'＋ บันทึกการโอนเดือนที่เหลือ'}</h4>
  <div class="mrow">${opts.map((mm,j)=>`<button type="button" data-subm="${i}" data-m="${mm}" aria-pressed="${j===0}">${mLabel(mm)}</button>`).join('')}</div>
  <div class="two2"><label class="field"><span>ยอดที่โอน</span><span class="money"><b>฿</b><input id="subAmt${i}" inputmode="numeric" value="${esc(u.price)}"></span></label>
  <label class="pickS"><input type="file" accept="image/*" id="subSlip${i}"><span id="subSlipL${i}">🧾 แนบสลิป<br><small>(ที่ลูกค้าส่งใน LINE)</small></span></label></div>
- <button class="btn mint" type="button" data-subsave="${i}" style="width:100%">ต่อแล้ว ✓ บันทึก</button></div>`:'<p class="subdone">จ่ายครบทุกเดือนแล้วค่ะ 💗</p>'}</div>`}
-async function saveShare(sh,msg){const {error}=await sb.from('orders').update({share:sh,updated_at:new Date().toISOString()}).eq('id',cur.id);if(error){toast(/share|column/i.test(error.message||'')?'ต้องรันไฟล์ update-4 ใน Supabase ก่อนนะคะ':'บันทึกไม่สำเร็จ ลองอีกครั้งนะคะ');return false}const i=orders.findIndex(x=>x.id===cur.id);orders[i]={...orders[i],share:sh};yay();toast(msg);openO(cur.id,true);return true}
+ <button class="btn mint" type="button" data-subsave="${i}" style="width:100%">ต่อแล้ว ✓</button></div>`:'<p class="subdone">จ่ายครบทุกเดือนแล้วค่ะ 💗</p>'}</div>`}
+async function saveShare(sh,msg,st){const up={share:sh,updated_at:new Date().toISOString()};if(st)up.status=st;const {error}=await sb.from('orders').update(up).eq('id',cur.id);if(error){toast(/share|column/i.test(error.message||'')?'ต้องรันไฟล์ update-4 ใน Supabase ก่อนนะคะ':'บันทึกไม่สำเร็จ ลองอีกครั้งนะคะ');return false}const i=orders.findIndex(x=>x.id===cur.id);orders[i]={...orders[i],share:sh,...(st?{status:st}:{})};yay();toast(msg);drawO();openO(cur.id,true);return true}
 document.addEventListener('click',async e=>{const t=e.target;
  const sm=t.closest('[data-subm]');if(sm){sm.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===sm));return}
  const sv=t.closest('[data-subsave]');if(sv&&cur){const i=+sv.dataset.subsave,sh=JSON.parse(JSON.stringify(cur.share)),u=sh.subs[i];const mb=$('pin').querySelector(`[data-subm="${i}"][aria-pressed="true"]`);if(!mb){toast('เลือกเดือนก่อนนะคะ');return}
   const amt=Number(($('subAmt'+i).value||'').replace(/[^\d.]/g,''))||0;sv.disabled=true;sv.textContent='กำลังบันทึก...';let path='';
-  try{const f=$('subSlip'+i).files[0];if(f){const b=await shrink(f);path=`slips/${Date.now().toString(36)}${Math.random().toString(36).slice(2,7)}.jpg`;const {error}=await sb.storage.from('orders').upload(path,b,{contentType:'image/jpeg'});if(error)throw error}}catch(er){sv.disabled=false;sv.textContent='ต่อแล้ว ✓ บันทึก';toast('อัปโหลดสลิปไม่สำเร็จ ลองอีกครั้งนะคะ');return}
+  try{const f=$('subSlip'+i).files[0];if(f){const b=await shrink(f);path=`slips/${Date.now().toString(36)}${Math.random().toString(36).slice(2,7)}.jpg`;const {error}=await sb.storage.from('orders').upload(path,b,{contentType:'image/jpeg'});if(error)throw error}}catch(er){sv.disabled=false;sv.textContent='ต่อแล้ว ✓';toast('อัปโหลดสลิปไม่สำเร็จ ลองอีกครั้งนะคะ');return}
   u.paid=(u.paid||[]).filter(x=>x.m!==mb.dataset.m).concat([{m:mb.dataset.m,amt,s:path,at:new Date().toISOString()}]);
-  if(!await saveShare(sh,`บันทึกเดือน ${mLabel(mb.dataset.m)} แล้วค่ะ ✓`)){sv.disabled=false;sv.textContent='ต่อแล้ว ✓ บันทึก'}return}
+  if(!await saveShare(sh,`ต่อเดือน ${mLabel(mb.dataset.m)} แล้วค่ะ ✓`,cur.status==='cancelled'?null:'paid')){sv.disabled=false;sv.textContent='ต่อแล้ว ✓'}return}
  const rm=t.closest('[data-subrm]');if(rm&&cur){if(!confirm(`ลบการจ่ายเดือน ${mLabel(rm.dataset.m)} ใช่มั้ยคะ`))return;const sh=JSON.parse(JSON.stringify(cur.share)),u=sh.subs[+rm.dataset.subrm];u.paid=(u.paid||[]).filter(x=>x.m!==rm.dataset.m);await saveShare(sh,'ลบแล้วค่ะ');return}
 });
-document.addEventListener('change',e=>{const id=e.target.id||'';if(id.startsWith('subSlip')){const l=$('subSlipL'+id.slice(7));if(l&&e.target.files[0])l.innerHTML='✅ แนบสลิปแล้ว<br><small>แตะเพื่อเปลี่ยน</small>'}});
+document.addEventListener('change',e=>{const ss=e.target.dataset&&e.target.dataset.substart;if(ss!==undefined&&cur&&e.target.value){const sh=JSON.parse(JSON.stringify(cur.share));sh.subs[+ss].start=e.target.value;saveShare(sh,'บันทึกวันที่สมัครแล้วค่ะ ✓');return}const id=e.target.id||'';if(id.startsWith('subSlip')){const l=$('subSlipL'+id.slice(7));if(l&&e.target.files[0])l.innerHTML='✅ แนบสลิปแล้ว<br><small>แตะเพื่อเปลี่ยน</small>'}});
 async function saveO(){const trk=$('oTrk').value.trim(),trkv=trk?(cur.carr?cur.carr+':'+trk:trk):'';if(trk&&!cur.carr){toast('เลือกขนส่งก่อนนะคะ');return}const {error}=await sb.from('orders').update({status:cur.status,tracking:trkv,updated_at:new Date().toISOString()}).eq('id',cur.id);
- if(error){toast('บันทึกไม่สำเร็จ ลองอีกครั้งนะคะ');return}yay();toast('บันทึกแล้วค่ะ ✓');const i=orders.findIndex(x=>x.id===cur.id);orders[i]={...orders[i],status:cur.status,tracking:trkv};drawO()}
+ if(error){toast(/check|status/i.test(error.message||'')?'ต้องรันไฟล์ update-5 ใน Supabase ก่อนนะคะ':'บันทึกไม่สำเร็จ ลองอีกครั้งนะคะ');return}yay();toast('บันทึกแล้วค่ะ ✓');const i=orders.findIndex(x=>x.id===cur.id);orders[i]={...orders[i],status:cur.status,tracking:trkv};drawO()}
 
 /* products */
 async function loadCats(){try{const {data}=await sb.from('settings').select('value').eq('key','cats').maybeSingle();if(data&&Array.isArray(data.value)&&data.value.length)CATS=data.value.map(String)}catch(e){}}
-function dbWarn(){const need=[];if(prods.length&&!('kind' in prods[0]))need.push('update-3');if(orders.length&&!('share' in orders[0]))need.push('update-4');let w=$('dbw');if(!need.length){if(w)w.remove();return}
+function dbWarn(){const need=[];if(prods.length&&!('kind' in prods[0]))need.push('update-3');if(orders.length&&!('share' in orders[0]))need.push('update-4');if(prods.length&&!('sold_at' in prods[0]))need.push('update-5');let w=$('dbw');if(!need.length){if(w)w.remove();return}
  if(!w){w=document.createElement('div');w.id='dbw';w.className='dbw';document.querySelector('main').prepend(w)}w.innerHTML=`⚠️ ยังไม่ได้รันไฟล์ <b>${need.join(' และ ')}</b> ใน Supabase<br><small>ระบบประเภทสินค้า / หารแอปจะยังใช้ไม่ได้นะคะ</small>`}
-async function loadP(){await loadCats();const {data}=await sb.from('products').select('*').order('sort').order('created_at',{ascending:false});prods=data||[];drawP();dbWarn()}
+async function loadP(){await loadCats();const {data}=await sb.from('products').select('*').order('sort').order('created_at',{ascending:false});prods=data||[];drawP();drawM();dbWarn()}
 let conf=null;
 function drawP(){$('pList').innerHTML=prods.length?prods.map(p=>`<div class="card"><img src="${esc(imgSrc(p.a))}" alt=""><span><b>${esc(p.name)}</b><small>${esc(p.cat)} · ${baht(p.price)}฿${p.kind==='share'?'/เดือน':''}${p.sold?(p.kind==='share'?' · เต็มแล้ว':' · SOLD OUT'):''}</small></span><span class="acts"><button type="button" data-pe="${esc(p.id)}">แก้ไข</button><button class="del" type="button" data-pd="${esc(p.id)}">ลบ</button></span>${conf===p.id?`<div class="conf" style="grid-column:1/-1">ลบชิ้นนี้ใช่มั้ยคะ? <button class="out" type="button" data-pn>ไม่ลบ</button><button class="out yes" type="button" data-py="${esc(p.id)}">ลบเลย</button></div>`:''}</div>`).join(''):'<p class="empty">ยังไม่มีสินค้าค่ะ</p>'}
 $('pList').addEventListener('click',async e=>{const t=e.target;
@@ -463,7 +512,9 @@ $('panel').addEventListener('click',async e=>{const t=e.target;
   try{const a=ed.fa?await upShop(ed.fa):ed.a,bb=ed.fb?await upShop(ed.fb):ed.b;
    const meta={...ed.meta};if(ed.kind==='share'){const win=monthsAhead();meta.months=(meta.months||[]).filter(x=>win.includes(x));meta.nego=false;meta.slots=String(meta.slots||'').replace(/\D/g,'')}const row={name:String(ed.name).trim(),shade:String(ed.shade||'').trim(),note:String(ed.note||'').trim(),cat:ed.cat,price,a,b:bb,sold:!!ed.sold,kind:ed.kind||'cosmetic',meta};
    if(ed.kind==='share'&&meta.plans.includes('once')&&!meta.months.length){err.textContent='เลือกเดือนที่เปิดให้หารอย่างน้อย 1 เดือนนะคะ';b.disabled=false;b.textContent='บันทึก 🍒';return}
-   const {error}=ed.isNew?await sb.from('products').insert({...row,sort:Math.min(0,...prods.map(p=>p.sort||0))-1}):await sb.from('products').update(row).eq('id',ed.id);if(error)throw error;
+   const orig=ed.isNew?null:prods.find(x=>x.id===ed.id);row.sold_at=row.sold?(orig&&orig.sold&&orig.sold_at?orig.sold_at:new Date().toISOString()):null;
+   const doSave=r=>ed.isNew?sb.from('products').insert({...r,sort:Math.min(0,...prods.map(p=>p.sort||0))-1}):sb.from('products').update(r).eq('id',ed.id);
+   let {error}=await doSave(row);if(error&&/sold_at/i.test(error.message||'')){delete row.sold_at;({error}=await doSave(row))}if(error)throw error;
    if(ed.newCat){try{await sb.from('settings').upsert({key:'cats',value:CATS,updated_at:new Date().toISOString()})}catch(e){}}
    if(ed.fromWish){await sb.from('wishes').update({done:true}).eq('id',ed.fromWish);const ww=wishes.find(x=>x.id===ed.fromWish);if(ww)ww.done=true;drawW()}
    yay();toast(ed.isNew?'เพิ่มสินค้าแล้วค่ะ ✨':'บันทึกแล้วค่ะ ✓');closeP();loadP()}
