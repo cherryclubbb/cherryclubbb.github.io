@@ -124,6 +124,48 @@ button.stat{cursor:pointer}
 .qrthumb{width:54px;height:54px;border-radius:10px;object-fit:cover;border:2px solid #fff;box-shadow:0 2px 6px rgba(80,60,45,.2);cursor:zoom-in}
 .tagauto{font-size:10.5px;font-weight:600;border-radius:999px;padding:1px 6px;background:#EEF0DF;color:#3E4A22;flex-shrink:0}
 .tagauto.man{background:#F6E3D8;color:#6B3A26}
+.card{position:relative;border-radius:26px!important;transform:rotate(var(--r));transition:transform .25s}
+.card:hover{transform:rotate(0) translateY(-2px)}
+.card .washi{position:absolute;top:-10px;left:50%;width:84px;height:22px;margin-left:-42px;background:var(--tape);opacity:.9;border-radius:3px;transform:rotate(-3deg);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.35) 0 6px,transparent 6px 12px)}
+.card.st-new{box-shadow:0 8px 18px rgba(201,139,122,.25)}.card.st-sent{opacity:.92}
+.code{font-size:22px!important}
+.meta{font-size:12.5px;color:var(--soft)}
+.who{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:8px 10px;flex-wrap:wrap}
+.av{width:36px;height:36px;border-radius:50%;background:var(--sage);color:#2F241C;font-weight:600;display:flex;align-items:center;justify-content:center;border:3px solid #F3E4C9;flex-shrink:0}
+.wn{flex:1;min-width:0;display:flex;flex-direction:column;font-size:15px}.wn b{font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.vip{font-size:11.5px;font-weight:600;color:#8A5A48}
+.money{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#A98B76;border-radius:18px;padding:10px 12px 10px 16px;color:#2F241C}
+.money small{display:block;font-size:12.5px;color:#3E2F25}.money b{font-size:26px;font-weight:600;line-height:1.15}
+.slipbtn{position:relative;width:62px;height:78px;border:3px solid #fff;border-radius:12px;padding:0;overflow:hidden;background:#fff;transform:rotate(4deg);box-shadow:0 4px 10px rgba(51,38,29,.25);flex-shrink:0}
+.slipbtn img{width:100%;height:100%;object-fit:cover;display:block}
+.slipbtn span{position:absolute;left:0;right:0;bottom:0;background:rgba(51,38,29,.7);color:#fff;font-size:11px;padding:2px 0}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:13px;font-weight:500;border-radius:999px;padding:5px 12px;animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}
+.pill.good{background:#EEF0DF;color:#3E4A22}.pill.over{background:#FDF0D5;color:#7A5416}.pill.bad{background:#F6E3D8;color:#6B3A26}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+.ckhead{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--soft)}.ckhead .prog{flex:1}.ckhead b{color:var(--ink)}
+.items{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.items li{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:8px 10px;transition:background .25s,transform .25s;font-size:14px}
+.items li.dn{background:#EEF0DF;transform:scale(.98)}
+.items .ck{width:34px;height:34px;border-radius:11px;border:3px solid #E2CFB3;background:#fff;color:transparent;display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0;transition:.2s}
+.items li.dn .ck{background:var(--sage);border-color:#fff;color:#2F241C;animation:pop .4s cubic-bezier(.3,1.8,.5,1)}
+.items .pth{width:40px;height:40px;border-radius:10px;border:2px solid #F3E4C9;padding:0;overflow:hidden;background:#fff;flex-shrink:0}
+.items .pth img{width:100%;height:100%;object-fit:cover;display:block}
+.items .it{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.items .it a{color:var(--ink);font-weight:500;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.items .pr{display:inline-flex;align-self:flex-start;align-items:center;gap:4px;padding:3px 10px;font-size:13.5px;font-weight:600;color:#5B4636}
+.items li.dn .it a{text-decoration:line-through;color:var(--soft)}
+.emptyc{animation:bob 2.6s ease-in-out infinite;display:inline-block;margin-bottom:8px}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
+.stat b{font-variant-numeric:tabular-nums}
+.stat{transition:transform .2s}.stat:hover{transform:translateY(-3px) rotate(-1deg)}
+.squish{animation:squish .35s ease}
+@keyframes squish{30%{transform:scale(.93)}65%{transform:scale(1.04)}}
+.pt{position:fixed;pointer-events:none;z-index:70;font-size:15px;font-weight:700;animation:ptf .75s ease-out forwards}
+@keyframes ptf{to{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
+.cf{position:fixed;top:-12px;width:9px;height:14px;border-radius:3px;z-index:70;pointer-events:none;animation:cf 1.8s ease-in forwards}
+@keyframes cf{to{transform:translate(var(--x),105vh) rotate(var(--rot))}}
+.tab.on{animation:pop .35s ease}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
 </head>
@@ -198,7 +240,7 @@ button.stat{cursor:pointer}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-const APP_V='5';
+const APP_V='6';
 (function(){if(!/github\.io$/.test(location.hostname))return;const go=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APP_V='(\d+)'/);if(m&&m[1]!==APP_V){const u=new URL(location.href);if(u.searchParams.get('v')===m[1])return;u.searchParams.set('v',m[1]);location.replace(u.toString())}}).catch(()=>{});go();document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()})})();
 const $=id=>document.getElementById(id);
 const OWNER_EMAIL='praewkhwann@gmail.com',OWNER_USER='bobow';
@@ -231,6 +273,14 @@ $('prSave').onclick=async()=>{const rows=[...$('prRows').children],up=[],dels=[]
   const {error:e2}=await sb.from('sl_settings').upsert({k:'promo',v:$('prPromo').value.trim()});if(e2)throw e2;
   await loadPrices();$('prBg').hidden=true;toast('บันทึกราคาแล้ว หน้าร้านอัปเดตแล้วค่ะ ♡')}
  catch(er){$('prErr').textContent='บันทึกไม่สำเร็จ: '+(er.message||er)}finally{b.disabled=false;b.textContent='บันทึกราคา'}};
+/*fx*/
+// ---------- ลูกเล่น: เสียง + ดาว/หัวใจ ----------
+let AC=null;function tone(f1,f2,dur,vol,delay){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t=AC.currentTime+(delay||0),o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.1,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+dur+.02)}catch(e){}}
+function sfx(k){({tap:()=>tone(720,980,.08,.07),tick:()=>{tone(660,990,.1,.1);tone(990,1320,.12,.08,.07)},ok:()=>{tone(523,784,.12,.1);tone(784,1046,.14,.09,.09)},yay:()=>[660,830,990,1320].forEach((f,i)=>tone(f,f*1.01,.16,.09,i*.08))}[k]||(()=>{}))()}
+function burst(x,y){const sy=['♥','✦','♥','•','✦','♥','•','✦'],cl=['#C98B7A','#BABF94','#A98B76','#E5BF89'];for(let k=0;k<8;k++){const q=document.createElement('span');q.className='pt';q.textContent=sy[k];q.style.color=cl[k%4];q.style.left=x+'px';q.style.top=y+'px';const a=Math.PI*2*k/8,rr=30+Math.random()*22;q.style.setProperty('--dx',Math.cos(a)*rr+'px');q.style.setProperty('--dy',Math.sin(a)*rr+'px');document.body.appendChild(q);setTimeout(()=>q.remove(),800)}}
+function confetti(){const cl=['#C98B7A','#BABF94','#A98B76','#E5BF89','#C9B6D9'];for(let k=0;k<40;k++){const q=document.createElement('span');q.className='cf';q.style.left=Math.random()*100+'vw';q.style.background=cl[k%5];q.style.animationDelay=Math.random()*.4+'s';q.style.setProperty('--x',(Math.random()*160-80)+'px');q.style.setProperty('--rot',(Math.random()*720)+'deg');document.body.appendChild(q);setTimeout(()=>q.remove(),2200)}}
+document.addEventListener('pointerdown',e=>{const el=e.target.closest('.btn,.tab,.stat,.copy,.slipbtn');if(!el)return;el.classList.remove('squish');void el.offsetWidth;el.classList.add('squish');sfx('tap')},{passive:true});
+
 function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),1800)}
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function kind(u){u=String(u).toLowerCase();if(/melody|ringback|ringtone/.test(u))return'เมโลดี้';if(/theme/.test(u))return'ธีม';if(/emoji/.test(u))return'อิโมจิ';if(/sticker/.test(u))return'สติกเกอร์';return'ลิงก์'}
@@ -243,56 +293,66 @@ async function load(){const {data,error}=await sb.from('sl_orders').select('*').
  draw()}
 // รายการในออเดอร์ (ลิงก์ + รูป) พร้อมราคา
 function itemsOf(o){const L=(Array.isArray(o.links)?o.links:[]).map((l,i)=>({t:'l',u:l.u,n:l.n||'',k:l.k,p:l.p,auto:l.auto,coin:l.coin}));const P=(o.pics||[]).map((p,i)=>({t:'p',path:p,n:'รูปที่ '+(i+1),k:(o.pic_keys||[])[i],p:(o.pic_prices||[])[i]}));return L.concat(P)}
+const CHERRY='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3c-1 4-4 7-7 10M13 3c2 4 4 6 6 8" stroke="#5B6434" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M13 3c2.5-2 5.5-2 7.5-.5C18 4 15.5 4 13 3z" fill="#BABF94" stroke="#5B6434" stroke-width="1"/><circle cx="6.5" cy="16" r="4.6" fill="#C47A68" stroke="#7A4A3C" stroke-width="1.2"/><circle cx="17" cy="14.5" r="4.6" fill="#C47A68" stroke="#7A4A3C" stroke-width="1.2"/><circle cx="5" cy="14.5" r="1.1" fill="#fff" opacity=".7"/><circle cx="15.5" cy="13" r="1.1" fill="#fff" opacity=".7"/></svg>';
+const TAPES=['#BABF94','#BFA28C','#E5BF89','#C9B6D9'];
+let lastStats='';
+function countUp(el,to,money){const from=+(el.dataset.v||0);el.dataset.v=to;if(from===to){el.textContent=money?baht(to)+' ฿':to;return}const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/600),v=from+(to-from)*(1-Math.pow(1-k,3));el.textContent=money?baht(Math.round(v))+' ฿':Math.round(v);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 function draw(){const c={};STS.forEach(([k])=>c[k]=orders.filter(o=>o.status===k).length);
  const now=new Date(),d0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),m0=new Date(now.getFullYear(),now.getMonth(),1);
  const ok=orders.filter(o=>o.status==='paid'||o.status==='sent');
- const sum=a=>a.reduce((x,o)=>x+Number(o.amount||0),0);
+ const sum=a=>a.reduce((x,o)=>x+Number(o.expected!=null?o.expected:o.amount||0),0);
  const today=ok.filter(o=>new Date(o.created_at)>=d0),month=ok.filter(o=>new Date(o.created_at)>=m0);
- $('stats').innerHTML=`<button class="stat s1" data-f="new"><small>รอตรวจสลิป</small><b>${c.new}</b><i>🧾</i></button>
-  <button class="stat s2" data-f="paid"><small>ยืนยันแล้ว รอส่ง</small><b>${c.paid}</b><i>🎁</i></button>
-  <div class="stat s3"><small>ยอดวันนี้ · ${today.length} ออเดอร์</small><b>${baht(sum(today))} ฿</b><i>🍒</i></div>
-  <div class="stat s4"><small>ยอดเดือนนี้ · ${new Set(month.map(o=>o.line_id.toLowerCase())).size} ลูกค้า</small><b>${baht(sum(month))} ฿</b><i>✦</i></div>`;
+ if(!$('stats').children.length)$('stats').innerHTML=`<button class="stat s1" data-f="new"><small>รอตรวจสลิป</small><b id="st1">0</b><i>🧾</i></button>
+  <button class="stat s2" data-f="paid"><small>ยืนยันแล้ว รอส่ง</small><b id="st2">0</b><i>🎁</i></button>
+  <div class="stat s3"><small id="st3s">ยอดวันนี้</small><b id="st3">0 ฿</b><i>🍒</i></div>
+  <div class="stat s4"><small id="st4s">ยอดเดือนนี้</small><b id="st4">0 ฿</b><i>✦</i></div>`;
+ countUp($('st1'),c.new);countUp($('st2'),c.paid);countUp($('st3'),sum(today),1);countUp($('st4'),sum(month),1);
+ $('st3s').textContent='ยอดวันนี้ · '+today.length+' ออเดอร์';$('st4s').textContent='ยอดเดือนนี้ · '+new Set(month.map(o=>o.line_id.toLowerCase())).size+' ลูกค้า';
  $('tabs').innerHTML=STS.map(([k,n])=>`<button class="tab${filter===k?' on':''}" data-f="${k}">${n}<b>${c[k]}</b></button>`).join('')+`<button class="tab${filter==='all'?' on':''}" data-f="all">ทั้งหมด<b>${orders.length}</b></button>`;
  const q=query.trim().toLowerCase();
- const L=orders.filter(o=>(filter==='all'||o.status===filter)&&(!q||[o.code,o.line_id,o.admin_note,...itemsOf(o).map(x=>x.n+' '+(x.u||''))].join(' ').toLowerCase().includes(q)));
- if(!L.length){$('list').innerHTML=`<div class="empty" style="grid-column:1/-1"><svg width="90" height="80" viewBox="0 0 120 110" aria-hidden="true"><path d="M62 14C56 34 44 48 34 62M62 14c6 18 16 30 30 42" stroke="#8E9468" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M62 14c10-10 26-12 36-4-10 9-24 10-36 4z" fill="#BABF94"/><circle cx="34" cy="76" r="24" fill="#C98B7A"/><circle cx="88" cy="72" r="24" fill="#B97A6A"/><circle cx="27" cy="74" r="2.6" fill="#33261D"/><circle cx="41" cy="74" r="2.6" fill="#33261D"/><circle cx="81" cy="70" r="2.6" fill="#33261D"/><circle cx="95" cy="70" r="2.6" fill="#33261D"/><path d="M30 83q4 4 8 0M84 79q4 4 8 0" stroke="#33261D" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><b>${q?'ไม่เจอออเดอร์ที่ค้นหาค่ะ':filter==='new'?'ไม่มีสลิปรอตรวจค่ะ':filter==='paid'?'ส่งของครบหมดแล้วค่ะ เก่งมาก ♡':'ยังไม่มีออเดอร์ในหมวดนี้ค่ะ'}</b>${!q&&!orders.length?'พอลูกค้าสั่งผ่านเว็บ ออเดอร์จะเด้งมาที่นี่เองค่ะ หรือกด “เพิ่มออเดอร์จากไลน์” เพื่อจดออเดอร์จากแชท':''}</div>`;return}
+ const L=orders.filter(o=>(filter==='all'||o.status===filter)&&(!q||[o.code,o.line_id,...itemsOf(o).map(x=>x.n+' '+(x.u||''))].join(' ').toLowerCase().includes(q)));
+ if(!L.length){$('list').innerHTML=`<div class="empty" style="grid-column:1/-1"><div class="emptyc">${CHERRY.replace(/22/g,'86')}</div><b>${q?'ไม่เจอออเดอร์ที่ค้นหาค่ะ':filter==='new'?'ไม่มีสลิปรอตรวจค่ะ':filter==='paid'?'ส่งของครบหมดแล้วค่ะ เก่งมาก ♡':'ยังไม่มีออเดอร์ในหมวดนี้ค่ะ'}</b>${!q&&!orders.length?'พอลูกค้าสั่งผ่านเว็บ ออเดอร์จะเด้งมาที่นี่เองค่ะ':''}</div>`;return}
  const cnt={};orders.forEach(o=>{if(o.status!=='cancelled'){const k=o.line_id.toLowerCase();cnt[k]=(cnt[k]||0)+1}});
- $('list').innerHTML=L.map(o=>{const its=itemsOf(o),done=o.done||[],nd=its.filter((x,i)=>done.includes(i)).length;
-  const src={web:['web','สั่งผ่านเว็บ'],slip:['slip','ส่งสลิปจากเว็บ'],line:['line','จดจากไลน์']}[o.source||'web']||['web','เว็บ'];
+ $('list').innerHTML=L.map((o,oi)=>{const its=itemsOf(o),done=o.done||[],nd=its.filter((x,i)=>done.includes(i)).length;
+  const src={web:'สั่งผ่านเว็บ',slip:'ส่งสลิปจากเว็บ',line:'จดจากไลน์'}[o.source||'web']||'เว็บ';
   const n=cnt[o.line_id.toLowerCase()]||1;
-  const media=[o.slip?`<button data-img="${esc(urls[o.slip]||'')}"><img src="${esc(urls[o.slip]||'')}" alt="สลิป"><span class="tag">สลิป</span></button>`:''].concat((o.pics||[]).map((p,i)=>`<button data-img="${esc(urls[p]||'')}"><img src="${esc(urls[p]||'')}" alt="รูปชุด ${i+1}"><span class="tag">รูป ${i+1}</span></button>`)).join('');
   const exp=o.expected!=null?Number(o.expected):null,rd=o.amt_read!=null?Number(o.amt_read):null;
-  let amtChk='';if(o.source!=='line'&&o.slip){if(rd==null)amtChk=`<div class="chk bad">! ระบบอ่านยอดในสลิปไม่ได้ เช็กยอดในแอปธนาคารนะคะ</div>`;else if(exp!=null)amtChk=Math.abs(rd-exp)<0.01?`<div class="chk ok">✓ ยอดในสลิป ${baht(rd)}฿ ตรงกับยอดที่ต้องโอน</div>`:rd>exp?`<div class="chk bad">! โอนเกินมา ${baht(rd-exp)}฿ (สลิป ${baht(rd)}฿ / ยอดจริง ${baht(exp)}฿)</div>`:`<div class="chk bad">! ยอดในสลิป ${baht(rd)}฿ น้อยกว่ายอดที่ต้องโอน ${baht(exp)}฿</div>`;else amtChk=`<div class="chk ok">✓ ระบบอ่านยอดในสลิปได้ ${baht(rd)}฿</div>`}
-  const nmChk=o.slip&&o.source!=='line'&&o.name_ok!==undefined?(o.name_ok===true?`<div class="chk ok">✓ ชื่อผู้รับในสลิปคือ แพรวขวัญ</div>`:o.name_ok===false?`<div class="chk bad">! ชื่อผู้รับในสลิปไม่ใช่ แพรวขวัญ</div>`:`<div class="chk bad">! ระบบเช็กชื่อผู้รับไม่ได้ ดูในสลิปอีกทีนะคะ</div>`):'';
-  const qrChk=o.slip&&o.source!=='line'?`<div class="chk ${o.slip_ok?'ok':'bad'}">${o.slip_ok?'✓ QR บนสลิปเป็นรูปแบบธนาคารจริง':'! QR บนสลิปไม่ใช่รูปแบบปกติ ตรวจในแอปธนาคารให้ดีนะคะ'}</div>`:'';
-  const acts={new:`<button class="btn sage" data-act="paid" data-id="${o.id}">ยืนยันสลิป</button><button class="btn" data-act="cancelled" data-id="${o.id}">ยกเลิก</button>`,
-   paid:`<button class="btn main" data-act="sent" data-id="${o.id}">ส่งของขวัญครบแล้ว</button><button class="btn" data-act="new" data-id="${o.id}">กลับไปรอตรวจ</button>`,
-   sent:`<button class="btn" data-act="paid" data-id="${o.id}">กลับไปรอส่ง</button>`,
+  const warn=[];
+  if(o.source!=='line'&&o.slip){
+   if(exp!=null&&rd!=null&&rd>exp+0.001)warn.push(['over','โอนเกิน '+baht(rd-exp)+'฿']);
+   else if(exp!=null&&rd!=null&&rd<exp-0.001)warn.push(['bad','โอนขาด '+baht(exp-rd)+'฿']);
+   else if(rd==null)warn.push(['bad','อ่านยอดในสลิปไม่ได้']);
+   if(o.slip_ok===false)warn.push(['bad','QR สลิปแปลก']);
+   if(o.name_ok===false)warn.push(['bad','ชื่อผู้รับไม่ใช่แพรวขวัญ']);else if(o.name_ok==null&&o.source!=='line')warn.push(['bad','ยังไม่ได้เช็กชื่อผู้รับ'])}
+  const chk=warn.length?warn.map(w=>`<span class="pill ${w[0]}">${w[0]==='over'?'💸':'⚠︎'} ${w[1]}</span>`).join(''):(o.slip&&o.source!=='line'?'<span class="pill good">✓ สลิปผ่าน ยอดตรง</span>':'');
+  const slipBtn=o.slip?`<button class="slipbtn" data-img="${esc(urls[o.slip]||'')}"><img src="${esc(urls[o.slip]||'')}" alt=""><span>ดูสลิป</span></button>`:'';
+  const acts={new:`<button class="btn sage" data-act="paid" data-id="${o.id}">ยืนยันสลิป ✓</button><button class="btn" data-act="cancelled" data-id="${o.id}">ยกเลิก</button>`,
+   paid:`<button class="btn main" data-act="sent" data-id="${o.id}">ส่งของขวัญครบแล้ว 🎁</button><button class="btn" data-msg="${o.id}">คัดลอกข้อความแจ้งลูกค้า</button>`,
+   sent:`<button class="btn" data-msg="${o.id}">คัดลอกข้อความแจ้งลูกค้า</button><button class="btn ghost" data-act="paid" data-id="${o.id}">กลับไปรอส่ง</button>`,
    cancelled:`<button class="btn" data-act="new" data-id="${o.id}">กู้คืน</button><button class="btn ghost" data-del="${o.id}">ลบถาวร</button>`}[o.status]||'';
-  return `<div class="card"><div class="row"><span class="code">${esc(o.code)}</span><span class="badge ${src[0]}">${src[1]}</span><span class="st ${o.status}">${stName(o.status)}</span></div>
-   <div class="time">${fmt(o.created_at)}</div>
-   <div class="kv"><span>ไลน์ลูกค้า</span><span>${/^https?:\/\/line\.me\//i.test(o.line_id)?`<a href="${esc(o.line_id)}" target="_blank" rel="noopener"><b>เปิดโปรไฟล์จาก QR</b></a>`:`<b>${esc(o.line_id)}</b>`}<button class="copy" data-copy="${esc(o.line_id)}">คัดลอก</button>${o.line_qr?`<br><img class="qrthumb" src="${esc(urls[o.line_qr]||'')}" data-img="${esc(urls[o.line_qr]||'')}" alt="QR ไลน์ลูกค้า">`:''} ${n>1?`<span class="badge vip">สั่งครั้งที่ ${n}</span>`:''}</span>
-   <span>ยอดโอน</span><span class="amt">${baht(o.amount)} ฿</span></div>
-   ${qrChk||amtChk||nmChk?`<div class="chks">${qrChk}${amtChk}${nmChk}</div>`:''}
-   ${its.length?`<div class="row" style="justify-content:space-between;font-size:13px;color:var(--soft)"><span>เช็กลิสต์ส่งของขวัญ</span><span>${nd}/${its.length}</span></div><div class="prog"><i style="width:${its.length?nd/its.length*100:0}%"></i></div>
-   <ol class="items">${its.map((x,i)=>`<li class="${done.includes(i)?'dn':''}"><button class="ck" data-done="${o.id}" data-i="${i}" aria-label="ส่งชุดที่ ${i+1} แล้ว" aria-pressed="${done.includes(i)}">${done.includes(i)?'✓':''}</button>${x.t==='l'?`<a class="it" href="${esc(x.u)}" target="_blank" rel="noopener"><b>${i+1}. ${esc(kind(x.u))}</b> ${esc(x.n||x.u)}</a>`:`<button class="it" style="border:0;background:none;text-align:left;padding:0;font:inherit" data-img="${esc(urls[x.path]||'')}"><b>${i+1}.</b> ${esc(x.n)} (ดูรูป)</button>`}${x.t==='l'&&o.source==='web'&&x.k&&x.k!=='mel'?`<span class="tagauto${x.auto?'':' man'}">${x.auto?'ราคาจาก LINE':'ลูกค้าเลือกเอง'}</span>`:''}${x.p?`<span class="pr">${esc(pLabel(x.k)||'')}${pLabel(x.k)?' · ':''}${baht(x.p)}฿</span>`:''}</li>`).join('')}</ol>`:`<div class="time">ลูกค้าส่งแค่สลิป รายการชุดอยู่ในแชทไลน์ค่ะ</div>`}
-   ${media?`<div class="media">${media}</div>`:''}
-   <textarea class="note" data-note="${o.id}" rows="1" placeholder="โน้ตถึงตัวเอง เช่น ส่งแล้วบางส่วน">${esc(o.admin_note||'')}</textarea>
-   <div class="acts">${acts}${o.status==='paid'||o.status==='sent'?`<button class="btn" data-msg="${o.id}">คัดลอกข้อความแจ้งลูกค้า</button>`:''}</div></div>`}).join('')}
-async function setStatus(id,st,btn){if(btn)btn.disabled=true;const {error}=await sb.from('sl_orders').update({status:st}).eq('id',id);if(error){if(btn)btn.disabled=false;toast('บันทึกไม่สำเร็จ');return false}const o=orders.find(x=>x.id===id);if(o)o.status=st;draw();toast('อัปเดตแล้วค่ะ ✓');return true}
+  return `<div class="card st-${o.status}" style="--r:${oi%2?'.5':'-.5'}deg;--tape:${TAPES[oi%4]}"><span class="washi"></span>
+   <div class="row"><span class="code">${esc(o.code)}</span><span class="st ${o.status}">${stName(o.status)}</span></div>
+   <div class="meta">${fmt(o.created_at)} · ${src}</div>
+   <div class="who"><div class="av">${esc((o.line_id.replace(/^https?:\/\/\S+/,'Q')[0]||'?').toUpperCase())}</div><div class="wn">${/^https?:\/\/line\.me\//i.test(o.line_id)?`<a href="${esc(o.line_id)}" target="_blank" rel="noopener">เปิดโปรไฟล์จาก QR</a>`:`<b>${esc(o.line_id)}</b>`}${n>1?`<span class="vip">♡ สั่งครั้งที่ ${n}</span>`:''}</div><button class="copy" data-copy="${esc(o.line_id)}">คัดลอก</button>${o.line_qr?`<img class="qrthumb" src="${esc(urls[o.line_qr]||'')}" data-img="${esc(urls[o.line_qr]||'')}" alt="QR ไลน์ลูกค้า">`:''}</div>
+   <div class="money"><div><small>ยอดโอน</small><b>${baht(o.amount)} ฿</b></div>${slipBtn}</div>
+   ${chk?`<div class="pills">${chk}</div>`:''}
+   ${its.length?`<div class="ckhead"><span>ส่งของขวัญ</span><span class="prog"><i style="width:${nd/its.length*100}%"></i></span><b>${nd}/${its.length}</b></div>
+   <ul class="items">${its.map((x,i)=>{const d=done.includes(i),lb=pLabel(x.k);return `<li class="${d?'dn':''}"><button class="ck" data-done="${o.id}" data-i="${i}" aria-label="ส่งชุดที่ ${i+1} แล้ว" aria-pressed="${d}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>${x.t==='p'?`<button class="pth" data-img="${esc(urls[x.path]||'')}" aria-label="ดูรูปชุด"><img src="${esc(urls[x.path]||'')}" alt=""></button>`:''}<span class="it">${x.t==='l'?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.n||kind(x.u))}</a>`:''}<span class="pr">${CHERRY.replace(/22/g,'15')}${esc(lb||'')}${x.p?' · '+baht(x.p)+'฿':''}</span></span></li>`}).join('')}</ul>`:`<div class="meta">ลูกค้าส่งแค่สลิป รายการชุดอยู่ในแชทไลน์ค่ะ</div>`}
+   <div class="acts">${acts}</div></div>`}).join('')}
+async function setStatus(id,st,btn){if(btn)btn.disabled=true;if(st==='sent'){confetti();sfx('yay')}else if(st==='paid'){sfx('ok')}const {error}=await sb.from('sl_orders').update({status:st}).eq('id',id);if(error){if(btn)btn.disabled=false;toast('บันทึกไม่สำเร็จ');return false}const o=orders.find(x=>x.id===id);if(o)o.status=st;draw();toast('อัปเดตแล้วค่ะ ✓');return true}
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-f],[data-act],[data-del],[data-img],[data-copy],[data-done],[data-msg]');if(!t)return;
  if(t.dataset.f){filter=t.dataset.f;draw();return}
  if(t.dataset.img!==undefined){e.preventDefault();if(t.dataset.img){$('lbImg').src=t.dataset.img;$('lb').hidden=false}return}
  if(t.dataset.copy){try{await navigator.clipboard.writeText(t.dataset.copy);toast('คัดลอกไอดีไลน์แล้วค่ะ')}catch(er){toast(t.dataset.copy)}return}
  if(t.dataset.done){const o=orders.find(x=>x.id===t.dataset.done);if(!o)return;const i=+t.dataset.i;let d=(o.done||[]).slice();d=d.includes(i)?d.filter(x=>x!==i):d.concat(i);
+  const r=t.getBoundingClientRect();if(!d.includes(i)){}else{burst(r.left+r.width/2,r.top+r.height/2);sfx('tick')}
   const {error}=await sb.from('sl_orders').update({done:d}).eq('id',o.id);if(error){toast('บันทึกไม่สำเร็จ');return}o.done=d;const all=itemsOf(o).length;
   if(d.length===all&&o.status==='paid'){await setStatus(o.id,'sent');toast('ส่งครบทุกชุดแล้ว ย้ายไป “ส่งของขวัญแล้ว” ค่ะ ♡')}else draw();return}
  if(t.dataset.msg){const o=orders.find(x=>x.id===t.dataset.msg);const its=itemsOf(o);
-  const msg=['ส่งของขวัญให้เรียบร้อยแล้วนะคะ 🎁',`รหัสออเดอร์ ${o.code}`,its.length?its.map((x,i)=>`${i+1}. ${x.n||kind(x.u)}`).join('\n'):'','เปิดดูได้ที่แชท LINE กล่องของขวัญเลยค่ะ','ขอบคุณที่อุดหนุน stickerlinecherryclub นะคะ 🍒'].filter(Boolean).join('\n');
+  const msg=['♡ 𓂃cherryclub ส่งของขวัญเรียบร้อยนะคะ 🎁','','หากยังไม่เจอของขวัญ','เข้าไปที่ ตั้งค่า › ธีม / สติกเกอร์ › ของขวัญ','','♡ 𓂃 สำหรับเมโลดี้เพลง','สามารถเข้าไปเลือกใช้งานได้ที่','ตั้งค่า › เมโลดี้ แล้วเลือกเพลงที่ต้องการได้เลย 📱','','︶︶︶︶୨ৎ︶︶︶︶','','🍒 อัปเดตข่าวสารและโปรโมชั่นของร้าน','Instagram : @stickerlinecherryclub'].join('\n');
   try{await navigator.clipboard.writeText(msg);toast('คัดลอกข้อความแล้ว ไปวางในไลน์ได้เลยค่ะ')}catch(er){prompt('คัดลอกข้อความนี้',msg)}return}
  if(t.dataset.act){await setStatus(t.dataset.id,t.dataset.act,t);return}
  if(t.dataset.del){if(!confirm('ลบออเดอร์นี้ถาวร? รูปสลิปจะถูกลบด้วย'))return;const o=orders.find(x=>x.id===t.dataset.del);const fs=[o&&o.slip,...((o&&o.pics)||[])].filter(Boolean);if(fs.length){try{await sb.storage.from('orders').remove(fs)}catch(er){}}const {error}=await sb.from('sl_orders').delete().eq('id',t.dataset.del);if(error){toast('ลบไม่สำเร็จ');return}orders=orders.filter(x=>x.id!==t.dataset.del);draw();toast('ลบแล้วค่ะ')}});
-document.addEventListener('change',async e=>{const t=e.target.closest('[data-note]');if(!t)return;const o=orders.find(x=>x.id===t.dataset.note);const v=t.value.trim()||null;const {error}=await sb.from('sl_orders').update({admin_note:v}).eq('id',t.dataset.note);if(error){toast('บันทึกโน้ตไม่สำเร็จ');return}if(o)o.admin_note=v;toast('บันทึกโน้ตแล้วค่ะ')});
 $('q').addEventListener('input',e=>{query=e.target.value;draw()});
 $('lb').onclick=()=>$('lb').hidden=true;
 // ---------- เพิ่มออเดอร์จากไลน์ ----------

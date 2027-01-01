@@ -584,7 +584,7 @@ html,body{background:#F3E4C9}
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="ดูรูป"><img id="lbImg" alt=""><p id="lbCap"></p><button id="lbX" type="button">ปิด</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-const APP_V='6';
+const APP_V='7';
 (function(){if(!/github\.io$/.test(location.hostname))return;const go=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APP_V='(\d+)'/);if(m&&m[1]!==APP_V){const u=new URL(location.href);if(u.searchParams.get('v')===m[1])return;u.searchParams.set('v',m[1]);location.replace(u.toString())}}).catch(()=>{});go();document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()})})();
 // แก้ข้อมูลบัญชีตรงนี้
 const PAY={no:'440-3-06110-4'};
@@ -636,13 +636,12 @@ let pics=[];
 fPics.onchange=()=>{[...fPics.files].forEach(f=>{if(pics.length<6){f.k='';f.st='load';pics.push(f);picCoin(f)}});fPics.value='';drawThumbs()};
 // อ่านจำนวนเหรียญจากรูปแคปหน้าร้าน LINE
 let engP=null;
-function engOCR(){if(engP)return engP;engP=(async()=>{await warmOCR();if(!window.Tesseract)return null;const C='https://cdn.jsdelivr.net/npm/';
- return Tesseract.createWorker('eng',1,{workerPath:C+'tesseract.js@5.1.1/dist/worker.min.js',corePath:C+'tesseract.js-core@5.1.1',langPath:C+'@tesseract.js-data/eng@1.0.0/4.0.0_best_int'})})().catch(e=>{engP=null;return null});return engP}
+function engOCR(){return thaiOCR()}
 function coinFromText(t){const coins=PRICES.filter(P=>!P.mel&&P.coin).map(P=>P.coin);t=String(t||'');let m;
- const re=/(\d{2,4})\s*[\(（]\s*(about|approx|ประมาณ|約)/ig;while((m=re.exec(t)))if(coins.includes(+m[1]))return +m[1];
+ const re=/(\d{2,4})\s*[\(（]/g;while((m=re.exec(t)))if(coins.includes(+m[1]))return +m[1];
  const re2=/(\d{2,4})\s*(coins?|เหรียญ)\b/ig;while((m=re2.exec(t)))if(coins.includes(+m[1]))return +m[1];
  const clean=t.replace(/(my\s*coins?|เหรียญของฉัน|THB|฿|บาท)\s*[:：]?\s*\d+/ig,' ');const f=[...new Set((clean.match(/\d+/g)||[]).map(Number).filter(n=>coins.includes(n)))];return f.length===1?f[0]:null}
-function upscale(im){const c=document.createElement('canvas');const k=Math.min(2.5,Math.max(1,1500/im.width));c.width=Math.round(im.width*k);c.height=Math.round(Math.min(im.height,im.width*1.2)*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,im.width,Math.min(im.height,im.width*1.2),0,0,c.width,c.height);return c}
+function upscale(im){const c=document.createElement('canvas');const k=Math.min(1.6,Math.max(.8,1100/im.width));c.width=Math.round(im.width*k);c.height=Math.round(Math.min(im.height,im.width*1.2)*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,im.width,Math.min(im.height,im.width*1.2),0,0,c.width,c.height);return c}
 async function picCoin(f){let coin=null;try{const w=await Promise.race([engOCR(),new Promise(r=>setTimeout(()=>r(null),25000))]);if(w){const im=await readImg(URL.createObjectURL(f));const {data}=await w.recognize(upscale(im));coin=coinFromText(data.text)}}catch(e){}
  if(coin&&!f.k){f.k=byCoin(coin).k;f.auto=true;f.st='auto'}else if(!f.k)f.st='fail';else f.st='';
  if(pics.includes(f))drawThumbs()}
@@ -678,9 +677,7 @@ function hideLB(){lb.hidden=true;if(![...document.querySelectorAll('.sheet-bg')]
 lbX.onclick=hideLB;lb.addEventListener('click',e=>{if(e.target===lb)hideLB()});
 // OCR: โหลดล่วงหน้า + ย่อรูป + อ่านเฉพาะตัวเลข
 let ocrW=null,ocrP=null;
-function warmOCR(){if(ocrP)return ocrP;ocrP=(async()=>{const C='https://cdn.jsdelivr.net/npm/';await load(C+'tesseract.js@5.1.1/dist/tesseract.min.js',()=>window.Tesseract);if(!window.Tesseract)return null;
- const w=await Tesseract.createWorker('eng',1,{workerPath:C+'tesseract.js@5.1.1/dist/worker.min.js',corePath:C+'tesseract.js-core@5.1.1',langPath:C+'@tesseract.js-data/eng@1.0.0/4.0.0_best_int'});
- await w.setParameters({tessedit_char_whitelist:'0123456789.,',tessedit_pageseg_mode:'11'});ocrW=w;return w})().catch(e=>{console.warn('ocr',e);ocrP=null;return null});return ocrP}
+function warmOCR(){if(ocrP)return ocrP;ocrP=load('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js',()=>window.Tesseract).then(()=>window.Tesseract||null);return ocrP}
 function shrink(im,max){const c=document.createElement('canvas');const sc=Math.min(1,max/Math.max(im.width,im.height));c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);const x=c.getContext('2d');x.filter='grayscale(1) contrast(1.4)';x.drawImage(im,0,0,c.width,c.height);return c}
 const fSlip=document.getElementById('fSlip'),prev=document.getElementById('slipPrev'),dropTxt=document.getElementById('dropTxt');
 let slipFile=null,slipQR=null,qrOK=false,qrBad=false,amts=[],ocrDone=false,ocrRead=null,nameOK=null,nameDone=false;
@@ -702,15 +699,15 @@ fSlip.onchange=async()=>{const f=fSlip.files[0];if(!f)return;slipFile=f;drop.cla
  const im=await readImg(url);if(!im){qrBad=true;ocrDone=true;nameDone=true;setCk(ckQR,'bad','เปิดรูปนี้ไม่ได้ ลองรูปอื่นนะคะ');setCk(ckAmt,'bad','อ่านยอดไม่ได้');return}
  await load('https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js',()=>window.jsQR);
  let txt=null;try{const c=document.createElement('canvas');const sc=Math.min(1,1400/Math.max(im.width,im.height));c.width=im.width*sc;c.height=im.height*sc;const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);const q=window.jsQR&&jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height);txt=q?q.data:null}catch(e){}
- nameOK=null;nameDone=false;setCk(ckName,'','กำลังเช็กชื่อผู้รับ…');checkName(im,f);
+ nameOK=null;nameDone=false;setCk(ckName,'','กำลังเช็กชื่อผู้รับ…');
  slipQR=txt;const r=checkSlipQR(txt);qrOK=r.ok;qrBad=!txt||/^000201/.test(txt);setCk(ckQR,r.ok?'ok':'bad',qrBad?r.msg+' (ส่งสลิปนี้ไม่ได้)':r.msg);amts=[];ocrDone=false;ocrRead=null;
- // อ่านยอดเงินด้วย OCR
- const w=await Promise.race([warmOCR(),new Promise(r=>setTimeout(()=>r(null),25000))]);
- if(!w){ocrDone=true;recheck();return}
- try{const {data}=await Promise.race([w.recognize(shrink(im,1000)),new Promise((_,j)=>setTimeout(()=>j('t'),15000))]);
-  const cand=(data.words||[]).map(x=>({t:x.text.replace(/,/g,''),h:x.bbox.y1-x.bbox.y0})).filter(x=>/^\d{1,6}\.\d{2}$/.test(x.t)&&+x.t>0);
-  if(!cand.length){(data.text.replace(/,/g,'').match(/\d+\.\d{2}(?!\d)/g)||[]).map(Number).filter(n=>n>0&&n<1e6).forEach(n=>cand.push({t:String(n),h:0}))}
-  cand.sort((p,q)=>q.h-p.h||(+q.t)-(+p.t));amts=cand.map(c=>+c.t)}catch(e){amts=[]}
+ // อ่านสลิปรอบเดียว ได้ทั้งยอดเงินและชื่อผู้รับ
+ let v='err';
+ try{const w=await Promise.race([thaiOCR(),new Promise(r=>setTimeout(()=>r(null),30000))]);
+  if(w){const {data}=await Promise.race([w.recognize(slipCanvas(im)),new Promise((_,j)=>setTimeout(()=>j('t'),25000))]);const t=String(data.text||'');
+   amts=(t.match(/\d{1,3}(?:,\d{3})+\.\d{2}|\d+\.\d{2}(?!\d)/g)||[]).map(x=>+x.replace(/,/g,'')).filter(n=>n>0&&n<1e6).sort((a,b)=>b-a);
+   v=nameVerdict(t)}}catch(e){amts=[]}
+ if(f!==slipFile)return;setName(v);
  if(f!==slipFile)return;ocrDone=true;recheck()};
 // เช็กชื่อผู้รับในสลิป ต้องเป็น แพรวขวัญ เท่านั้น
 let thP=null;
@@ -720,8 +717,8 @@ function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[
 function nameVerdict(text){const c=String(text||'').replace(/\s+/g,''),T='แพรวขวัญ';let last=-1;
  for(let i=0;i<c.length;i++)for(const L of [7,8,9]){if(i+L>c.length)continue;if(lev(c.substr(i,L),T)<=2){last=i;break}}
  if(last<0)return'none';const after=c.slice(last+6);return /(นาย|นาง|น\.ส|นส\.|ด\.ช|ด\.ญ|MRS?\.?|MS\.?|MISS|บจก|บริษัท)/i.test(after)?'sender':'ok'}
-async function checkName(im,f){let v='err';try{const w=await Promise.race([thaiOCR(),new Promise(r=>setTimeout(()=>r(null),30000))]);if(w){const {data}=await w.recognize(shrink(im,1400));v=nameVerdict(data.text)}}catch(e){}
- if(f!==slipFile)return;nameDone=true;nameOK=v==='ok'?true:v==='err'?null:false;
+function slipCanvas(im){const c=document.createElement('canvas');const k=Math.min(1.2,900/im.width);c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.filter='grayscale(1) contrast(1.3)';x.drawImage(im,0,0,c.width,c.height);return c}
+function setName(v){nameDone=true;nameOK=v==='ok'?true:v==='err'?null:false;
  setCk(ckName,v==='ok'?'ok':v==='err'?'':'bad',v==='ok'?'ชื่อผู้รับคือ แพรวขวัญ ถูกต้องค่ะ ♡':v==='sender'?'ชื่อผู้รับในสลิปไม่ใช่ แพรวขวัญ แก้วงาม นะคะ ส่งสลิปนี้ไม่ได้':v==='none'?'ไม่เจอชื่อผู้รับ แพรวขวัญ ในสลิปนี้ ส่งไม่ได้ค่ะ ถ้าโอนถูกแล้ว ส่งสลิปทางไลน์ได้เลยนะคะ':'เช็กชื่อผู้รับอัตโนมัติไม่ได้ ร้านจะตรวจให้นะคะ');
  if(v==='err')ckName.querySelector('i').style.animation='none'}
 // เทียบยอดในสลิปกับยอดที่ต้องโอน
@@ -733,7 +730,8 @@ function recheck(){if(!ocrDone){return}const T=total();ocrRead=null;
   else setCk(ckAmt,'bad','ยอดในสลิป ('+baht(a)+'฿) น้อยกว่ายอดที่ต้องโอน '+baht(T)+'฿ นะคะ ส่งสลิปนี้ไม่ได้')
  }else{if(amts.length){const v=amts[0];ocrRead=v;fAmt.value=(v%1?v.toFixed(2):String(v));fAmt.classList.remove('bad');setCk(ckAmt,'ok','อ่านยอดได้ '+v.toFixed(2)+' บาท เช็กให้ตรงอีกทีนะคะ')}
   else setCk(ckAmt,'bad','อ่านยอดไม่เจอ พิมพ์ยอดเองได้เลยค่ะ')}}
-setTimeout(()=>{if('requestIdleCallback' in window)requestIdleCallback(()=>warmOCR());else warmOCR()},4000);
+setTimeout(()=>{if('requestIdleCallback' in window)requestIdleCallback(()=>thaiOCR());else thaiOCR()},2500);
+['fPics','slipOpen','slipOpen2','pbAcc','pbQR'].forEach(id=>{const e=document.getElementById(id);if(e)e.addEventListener('pointerdown',()=>thaiOCR(),{once:true})});
 ['fName','fAmt'].forEach(id=>document.getElementById(id).addEventListener('input',e=>e.target.classList.remove('bad')));
 const CFG=window.CC_CONFIG||{};let sb=null;try{if(CFG.url&&CFG.key&&window.supabase)sb=window.supabase.createClient(CFG.url,CFG.key)}catch(e){}
 function toJpeg(file,max){return new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');const k=Math.min(1,max/Math.max(im.width,im.height));c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>res(b||file),'image/jpeg',.86)};im.onerror=()=>res(file);im.src=URL.createObjectURL(file)})}
@@ -756,9 +754,9 @@ slipForm.onsubmit=async(e)=>{e.preventDefault();let ok=true;
    ?await sb.rpc('sl_place_order3',{p_line:lineV,p_line_qr:qrPath,p_links:links.map(L=>({u:L.u,n:L.n,k:L.k,auto:!!L.auto,coin:L.coin||null})),p_pics:picPaths,p_pic_keys:pics.map(f=>f.k),p_amount:ocrRead!=null&&ocrRead>total()?ocrRead:total(),p_slip:slipPath,p_ref:slipQR||null,p_ok:!!qrOK,p_read:ocrRead,p_name_ok:nameOK})
    :await sb.rpc('sl_send_slip2',{p_line:lineV,p_line_qr:qrPath,p_amount:parseFloat(fAmt.value),p_slip:slipPath,p_ref:slipQR||null,p_ok:!!qrOK,p_read:ocrRead,p_name_ok:nameOK});
   if(error)throw error;
-  {const its=mode==='web'?links.map(L=>(L.n||kind(L.u))+' ('+((PRICES.find(P=>P.k===L.k)||{}).l||'')+')').concat(pics.map((f,i)=>'รูปที่ '+(i+1)+' ('+((PRICES.find(P=>P.k===f.k)||{}).l||'')+')')):[];
+  {const its=mode==='web'?links.map(L=>{const P=PRICES.find(P=>P.k===L.k)||{};return (L.n||kind(L.u))+' · '+(P.l||'')+' '+(P.p||'')+'฿'}).concat(pics.map((f,i)=>{const P=PRICES.find(P=>P.k===f.k)||{};return 'ชุดจากรูปที่ '+(i+1)+' · '+(P.l||'')+' '+(P.p||'')+'฿'})):[];
    const amt=mode==='web'?(ocrRead!=null&&ocrRead>total()?ocrRead:total()):parseFloat(fAmt.value);
-   const msg=['สั่งซื้อ stickerlinecherryclub 🍒','รหัสออเดอร์ '+data,...its.map((x,i)=>(i+1)+'. '+x),'ยอดโอน '+baht(amt)+' บาท (แนบสลิปในเว็บแล้ว)','ส่งของขวัญให้: '+(idMode==='qr'?'QR ไลน์ที่แนบในเว็บ':fName.value.trim())].join('\n');
+   const msg=['stickerlinecherryclub 🍒','รหัสออเดอร์ '+data,...(its.length?['รายการ '+its.length+' ชุด',...its.map((x,i)=>(i+1)+'. '+x)]:[]),'ยอดโอน '+baht(amt)+' บาท (แนบสลิปในเว็บแล้ว)','ส่งของขวัญให้: '+(idMode==='qr'?'QR ไลน์ที่แนบในเว็บ':fName.value.trim())].join('\n');
    sendLine.href='https://line.me/R/oaMessage/'+encodeURIComponent('@572alzgs')+'/?'+encodeURIComponent(msg)}
   code.textContent=data;slipForm.hidden=true;done.hidden=false;sfx('done');toast((links.length||pics.length)?'ส่งออเดอร์และสลิปแล้วค่ะ ♡':'ส่งสลิปแล้วค่ะ ♡');
   links=[];pics=[];drawLinks();drawThumbs();
