@@ -135,7 +135,11 @@ button.stat{cursor:pointer}
 .wn{flex:1;min-width:0;display:flex;flex-direction:column;font-size:15px}.wn b{font-weight:600;overflow:hidden;text-overflow:ellipsis}
 .vip{font-size:11.5px;font-weight:600;color:#8A5A48}
 .money{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#A98B76;border-radius:18px;padding:10px 12px 10px 16px;color:#2F241C}
-.money small{display:block;font-size:12.5px;color:#3E2F25}.money b{font-size:26px;font-weight:600;line-height:1.15}
+.money small{display:block;font-size:12.5px;color:#3E2F25}
+.money .pills{margin-top:6px}.money .pill{background:rgba(255,248,236,.92)!important;box-shadow:0 2px 6px rgba(51,38,29,.15)}
+.nm1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.nm1 b{font-size:16px}
+.vip{background:#F6E3D8;border-radius:999px;padding:2px 9px}
+.lid{font-size:12.5px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.money b{font-size:26px;font-weight:600;line-height:1.15}
 .slipbtn{position:relative;width:62px;height:78px;border:3px solid #fff;border-radius:12px;padding:0;overflow:hidden;background:#fff;transform:rotate(4deg);box-shadow:0 4px 10px rgba(51,38,29,.25);flex-shrink:0}
 .slipbtn img{width:100%;height:100%;object-fit:cover;display:block}
 .slipbtn span{position:absolute;left:0;right:0;bottom:0;background:rgba(51,38,29,.7);color:#fff;font-size:11px;padding:2px 0}
@@ -240,7 +244,7 @@ button.stat{cursor:pointer}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-const APP_V='6';
+const APP_V='7';
 (function(){if(!/github\.io$/.test(location.hostname))return;const go=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APP_V='(\d+)'/);if(m&&m[1]!==APP_V){const u=new URL(location.href);if(u.searchParams.get('v')===m[1])return;u.searchParams.set('v',m[1]);location.replace(u.toString())}}).catch(()=>{});go();document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()})})();
 const $=id=>document.getElementById(id);
 const OWNER_EMAIL='praewkhwann@gmail.com',OWNER_USER='bobow';
@@ -292,6 +296,7 @@ async function load(){const {data,error}=await sb.from('sl_orders').select('*').
  const need=paths.filter(p=>!urls[p]);for(let i=0;i<need.length;i+=100){const {data:s}=await sb.storage.from('orders').createSignedUrls(need.slice(i,i+100),3600);(s||[]).forEach(d=>{if(d.signedUrl)urls[d.path]=d.signedUrl})}
  draw()}
 // รายการในออเดอร์ (ลิงก์ + รูป) พร้อมราคา
+function lid(o){const s=String(o.line_id||''),k=s.indexOf('\n');return k>=0?{name:s.slice(0,k).trim(),id:s.slice(k+1).trim()}:{name:'',id:s}}
 function itemsOf(o){const L=(Array.isArray(o.links)?o.links:[]).map((l,i)=>({t:'l',u:l.u,n:l.n||'',k:l.k,p:l.p,auto:l.auto,coin:l.coin}));const P=(o.pics||[]).map((p,i)=>({t:'p',path:p,n:'รูปที่ '+(i+1),k:(o.pic_keys||[])[i],p:(o.pic_prices||[])[i]}));return L.concat(P)}
 const CHERRY='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3c-1 4-4 7-7 10M13 3c2 4 4 6 6 8" stroke="#5B6434" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M13 3c2.5-2 5.5-2 7.5-.5C18 4 15.5 4 13 3z" fill="#BABF94" stroke="#5B6434" stroke-width="1"/><circle cx="6.5" cy="16" r="4.6" fill="#C47A68" stroke="#7A4A3C" stroke-width="1.2"/><circle cx="17" cy="14.5" r="4.6" fill="#C47A68" stroke="#7A4A3C" stroke-width="1.2"/><circle cx="5" cy="14.5" r="1.1" fill="#fff" opacity=".7"/><circle cx="15.5" cy="13" r="1.1" fill="#fff" opacity=".7"/></svg>';
 const TAPES=['#BABF94','#BFA28C','#E5BF89','#C9B6D9'];
@@ -312,10 +317,10 @@ function draw(){const c={};STS.forEach(([k])=>c[k]=orders.filter(o=>o.status===k
  const q=query.trim().toLowerCase();
  const L=orders.filter(o=>(filter==='all'||o.status===filter)&&(!q||[o.code,o.line_id,...itemsOf(o).map(x=>x.n+' '+(x.u||''))].join(' ').toLowerCase().includes(q)));
  if(!L.length){$('list').innerHTML=`<div class="empty" style="grid-column:1/-1"><div class="emptyc">${CHERRY.replace(/22/g,'86')}</div><b>${q?'ไม่เจอออเดอร์ที่ค้นหาค่ะ':filter==='new'?'ไม่มีสลิปรอตรวจค่ะ':filter==='paid'?'ส่งของครบหมดแล้วค่ะ เก่งมาก ♡':'ยังไม่มีออเดอร์ในหมวดนี้ค่ะ'}</b>${!q&&!orders.length?'พอลูกค้าสั่งผ่านเว็บ ออเดอร์จะเด้งมาที่นี่เองค่ะ':''}</div>`;return}
- const cnt={};orders.forEach(o=>{if(o.status!=='cancelled'){const k=o.line_id.toLowerCase();cnt[k]=(cnt[k]||0)+1}});
+ const cnt={};orders.forEach(o=>{if(o.status!=='cancelled'){const k=lid(o).id.toLowerCase();cnt[k]=(cnt[k]||0)+1}});
  $('list').innerHTML=L.map((o,oi)=>{const its=itemsOf(o),done=o.done||[],nd=its.filter((x,i)=>done.includes(i)).length;
   const src={web:'สั่งผ่านเว็บ',slip:'ส่งสลิปจากเว็บ',line:'จดจากไลน์'}[o.source||'web']||'เว็บ';
-  const n=cnt[o.line_id.toLowerCase()]||1;
+  const P=lid(o),n=cnt[P.id.toLowerCase()]||1;
   const exp=o.expected!=null?Number(o.expected):null,rd=o.amt_read!=null?Number(o.amt_read):null;
   const warn=[];
   if(o.source!=='line'&&o.slip){
@@ -326,18 +331,16 @@ function draw(){const c={};STS.forEach(([k])=>c[k]=orders.filter(o=>o.status===k
    if(o.name_ok===false)warn.push(['bad','ชื่อผู้รับไม่ใช่แพรวขวัญ']);else if(o.name_ok==null&&o.source!=='line')warn.push(['bad','ยังไม่ได้เช็กชื่อผู้รับ'])}
   const chk=warn.length?warn.map(w=>`<span class="pill ${w[0]}">${w[0]==='over'?'💸':'⚠︎'} ${w[1]}</span>`).join(''):(o.slip&&o.source!=='line'?'<span class="pill good">✓ สลิปผ่าน ยอดตรง</span>':'');
   const slipBtn=o.slip?`<button class="slipbtn" data-img="${esc(urls[o.slip]||'')}"><img src="${esc(urls[o.slip]||'')}" alt=""><span>ดูสลิป</span></button>`:'';
-  const acts={new:`<button class="btn sage" data-act="paid" data-id="${o.id}">ยืนยันสลิป ✓</button><button class="btn" data-act="cancelled" data-id="${o.id}">ยกเลิก</button>`,
+  const acts={new:`<button class="btn sage" data-act="paid" data-id="${o.id}">ยืนยันสลิป</button><button class="btn" data-act="cancelled" data-id="${o.id}">ยกเลิก</button>`,
    paid:`<button class="btn main" data-act="sent" data-id="${o.id}">ส่งของขวัญครบแล้ว 🎁</button><button class="btn" data-msg="${o.id}">คัดลอกข้อความแจ้งลูกค้า</button>`,
    sent:`<button class="btn" data-msg="${o.id}">คัดลอกข้อความแจ้งลูกค้า</button><button class="btn ghost" data-act="paid" data-id="${o.id}">กลับไปรอส่ง</button>`,
    cancelled:`<button class="btn" data-act="new" data-id="${o.id}">กู้คืน</button><button class="btn ghost" data-del="${o.id}">ลบถาวร</button>`}[o.status]||'';
   return `<div class="card st-${o.status}" style="--r:${oi%2?'.5':'-.5'}deg;--tape:${TAPES[oi%4]}"><span class="washi"></span>
    <div class="row"><span class="code">${esc(o.code)}</span><span class="st ${o.status}">${stName(o.status)}</span></div>
    <div class="meta">${fmt(o.created_at)} · ${src}</div>
-   <div class="who"><div class="av">${esc((o.line_id.replace(/^https?:\/\/\S+/,'Q')[0]||'?').toUpperCase())}</div><div class="wn">${/^https?:\/\/line\.me\//i.test(o.line_id)?`<a href="${esc(o.line_id)}" target="_blank" rel="noopener">เปิดโปรไฟล์จาก QR</a>`:`<b>${esc(o.line_id)}</b>`}${n>1?`<span class="vip">♡ สั่งครั้งที่ ${n}</span>`:''}</div><button class="copy" data-copy="${esc(o.line_id)}">คัดลอก</button>${o.line_qr?`<img class="qrthumb" src="${esc(urls[o.line_qr]||'')}" data-img="${esc(urls[o.line_qr]||'')}" alt="QR ไลน์ลูกค้า">`:''}</div>
-   <div class="money"><div><small>ยอดโอน</small><b>${baht(o.amount)} ฿</b></div>${slipBtn}</div>
-   ${chk?`<div class="pills">${chk}</div>`:''}
-   ${its.length?`<div class="ckhead"><span>ส่งของขวัญ</span><span class="prog"><i style="width:${nd/its.length*100}%"></i></span><b>${nd}/${its.length}</b></div>
-   <ul class="items">${its.map((x,i)=>{const d=done.includes(i),lb=pLabel(x.k);return `<li class="${d?'dn':''}"><button class="ck" data-done="${o.id}" data-i="${i}" aria-label="ส่งชุดที่ ${i+1} แล้ว" aria-pressed="${d}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>${x.t==='p'?`<button class="pth" data-img="${esc(urls[x.path]||'')}" aria-label="ดูรูปชุด"><img src="${esc(urls[x.path]||'')}" alt=""></button>`:''}<span class="it">${x.t==='l'?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.n||kind(x.u))}</a>`:''}<span class="pr">${CHERRY.replace(/22/g,'15')}${esc(lb||'')}${x.p?' · '+baht(x.p)+'฿':''}</span></span></li>`}).join('')}</ul>`:`<div class="meta">ลูกค้าส่งแค่สลิป รายการชุดอยู่ในแชทไลน์ค่ะ</div>`}
+   <div class="who"><div class="av">${esc(([...(P.name||P.id.replace(/^https?:\/\/\S+/,'Q'))][0]||'?').toUpperCase())}</div><div class="wn"><div class="nm1"><b>${esc(P.name||(/^https?:/i.test(P.id)?'ลูกค้า':P.id))}</b>${n>1?`<span class="vip">♡ สั่งครั้งที่ ${n}</span>`:''}</div><span class="lid">${/^https?:\/\/line\.me\//i.test(P.id)?`<a href="${esc(P.id)}" target="_blank" rel="noopener">เปิดโปรไฟล์จาก QR</a>`:'ไอดี: '+esc(P.id)}</span></div><button class="copy" data-copy="${esc(P.id)}">คัดลอกไอดี</button>${o.line_qr?`<img class="qrthumb" src="${esc(urls[o.line_qr]||'')}" data-img="${esc(urls[o.line_qr]||'')}" alt="QR ไลน์ลูกค้า">`:''}</div>
+   <div class="money"><div><small>ยอดโอน</small><b>${baht(o.amount)} ฿</b>${chk?`<div class="pills">${chk}</div>`:''}</div>${slipBtn}</div>
+   ${its.length?`<ul class="items">${its.map((x,i)=>{const d=done.includes(i),lb=pLabel(x.k);return `<li class="${d?'dn':''}"><button class="ck" data-done="${o.id}" data-i="${i}" aria-label="ส่งชุดที่ ${i+1} แล้ว" aria-pressed="${d}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>${x.t==='p'?`<button class="pth" data-img="${esc(urls[x.path]||'')}" aria-label="ดูรูปชุด"><img src="${esc(urls[x.path]||'')}" alt=""></button>`:''}<span class="it">${x.t==='l'?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.n||kind(x.u))}</a>`:''}<span class="pr">${CHERRY.replace(/22/g,'15')}${esc(lb||'')}${x.p?' · '+baht(x.p)+'฿':''}</span></span></li>`}).join('')}</ul>`:`<div class="meta">ลูกค้าส่งแค่สลิป รายการชุดอยู่ในแชทไลน์ค่ะ</div>`}
    <div class="acts">${acts}</div></div>`}).join('')}
 async function setStatus(id,st,btn){if(btn)btn.disabled=true;if(st==='sent'){confetti();sfx('yay')}else if(st==='paid'){sfx('ok')}const {error}=await sb.from('sl_orders').update({status:st}).eq('id',id);if(error){if(btn)btn.disabled=false;toast('บันทึกไม่สำเร็จ');return false}const o=orders.find(x=>x.id===id);if(o)o.status=st;draw();toast('อัปเดตแล้วค่ะ ✓');return true}
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-f],[data-act],[data-del],[data-img],[data-copy],[data-done],[data-msg]');if(!t)return;

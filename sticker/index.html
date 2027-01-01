@@ -559,6 +559,8 @@ html,body{background:#F3E4C9}
         <div class="ck" id="ckAmt"><i></i><span>กำลังอ่านยอดเงิน…</span></div>
         <div class="ck" id="ckName"><i></i><span>กำลังเช็กชื่อผู้รับ…</span></div>
       </div>
+      <label class="fl" for="fLName">ชื่อไลน์ของคุณ</label>
+      <input id="fLName" class="fi" placeholder="ชื่อที่โชว์ในไลน์ เช่น มิ้นท์ 🌷" autocomplete="off" maxlength="60" style="margin-bottom:12px">
       <div class="fl">บัญชีไลน์ที่ให้ร้านส่งของขวัญ</div>
       <div class="seg" id="idSeg" role="group" aria-label="เลือกวิธีแจ้งบัญชีไลน์"><button type="button" class="on" data-id="txt" aria-pressed="true">พิมพ์ไอดีไลน์</button><button type="button" data-id="qr" aria-pressed="false">แนบ QR ไลน์</button></div>
       <input id="fName" class="fi" placeholder="ไอดีไลน์ เช่น mintyy" autocapitalize="off" autocomplete="off" aria-label="ไอดีไลน์">
@@ -584,7 +586,7 @@ html,body{background:#F3E4C9}
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="ดูรูป"><img id="lbImg" alt=""><p id="lbCap"></p><button id="lbX" type="button">ปิด</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-const APP_V='7';
+const APP_V='8';
 (function(){if(!/github\.io$/.test(location.hostname))return;const go=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APP_V='(\d+)'/);if(m&&m[1]!==APP_V){const u=new URL(location.href);if(u.searchParams.get('v')===m[1])return;u.searchParams.set('v',m[1]);location.replace(u.toString())}}).catch(()=>{});go();document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()})})();
 // แก้ข้อมูลบัญชีตรงนี้
 const PAY={no:'440-3-06110-4'};
@@ -732,12 +734,13 @@ function recheck(){if(!ocrDone){return}const T=total();ocrRead=null;
   else setCk(ckAmt,'bad','อ่านยอดไม่เจอ พิมพ์ยอดเองได้เลยค่ะ')}}
 setTimeout(()=>{if('requestIdleCallback' in window)requestIdleCallback(()=>thaiOCR());else thaiOCR()},2500);
 ['fPics','slipOpen','slipOpen2','pbAcc','pbQR'].forEach(id=>{const e=document.getElementById(id);if(e)e.addEventListener('pointerdown',()=>thaiOCR(),{once:true})});
-['fName','fAmt'].forEach(id=>document.getElementById(id).addEventListener('input',e=>e.target.classList.remove('bad')));
+['fName','fAmt','fLName'].forEach(id=>document.getElementById(id).addEventListener('input',e=>e.target.classList.remove('bad')));
 const CFG=window.CC_CONFIG||{};let sb=null;try{if(CFG.url&&CFG.key&&window.supabase)sb=window.supabase.createClient(CFG.url,CFG.key)}catch(e){}
 function toJpeg(file,max){return new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');const k=Math.min(1,max/Math.max(im.width,im.height));c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>res(b||file),'image/jpeg',.86)};im.onerror=()=>res(file);im.src=URL.createObjectURL(file)})}
 async function up(file,folder){const b=await toJpeg(file,1600);const path='sticker/'+folder+'/'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)+'.jpg';const {error}=await sb.storage.from('orders').upload(path,b,{contentType:'image/jpeg'});if(error)throw error;return path}
 slipForm.onsubmit=async(e)=>{e.preventDefault();let ok=true;
  [['fAmt',v=>parseFloat(v)>0]].forEach(([id,t])=>{const el=document.getElementById(id);const g=t(el.value);el.classList.toggle('bad',!g);if(!g)ok=false});
+ {const g=!!fLName.value.trim();fLName.classList.toggle('bad',!g);if(!g)ok=false}
  if(idMode==='txt'){const g=!!fName.value.trim();fName.classList.toggle('bad',!g);if(!g)ok=false}else if(!qrFile){qrPick.classList.add('bad');ok=false}
  if(!slipFile){drop.classList.add('bad');ok=false}
  if(!ok){sfx('no');toast(idMode==='qr'&&!qrFile?'แนบรูป QR ไลน์ก่อนนะคะ':'แนบสลิปและกรอกให้ครบนะคะ');return}
@@ -749,14 +752,14 @@ slipForm.onsubmit=async(e)=>{e.preventDefault();let ok=true;
  sendBtn.disabled=true;sendBtn.textContent='กำลังส่ง…';
  try{const slipPath=await up(slipFile,'slips');const picPaths=[];for(const f of pics)picPaths.push(await up(f,'pics'));
   let qrPath=null;if(idMode==='qr'&&qrFile)qrPath=await up(qrFile,'qr');
-  const lineV=idMode==='qr'?(qrURL0||'QR ไลน์ (ดูรูปในหลังบ้าน)'):fName.value.trim();
+  const lineV=(fLName.value.trim().replace(/\n/g,' ').slice(0,60)+'\n'+(idMode==='qr'?(qrURL0||'QR ไลน์ (ดูรูปในหลังบ้าน)'):fName.value.trim())).slice(0,200);
   const {data,error}=mode==='web'
    ?await sb.rpc('sl_place_order3',{p_line:lineV,p_line_qr:qrPath,p_links:links.map(L=>({u:L.u,n:L.n,k:L.k,auto:!!L.auto,coin:L.coin||null})),p_pics:picPaths,p_pic_keys:pics.map(f=>f.k),p_amount:ocrRead!=null&&ocrRead>total()?ocrRead:total(),p_slip:slipPath,p_ref:slipQR||null,p_ok:!!qrOK,p_read:ocrRead,p_name_ok:nameOK})
    :await sb.rpc('sl_send_slip2',{p_line:lineV,p_line_qr:qrPath,p_amount:parseFloat(fAmt.value),p_slip:slipPath,p_ref:slipQR||null,p_ok:!!qrOK,p_read:ocrRead,p_name_ok:nameOK});
   if(error)throw error;
   {const its=mode==='web'?links.map(L=>{const P=PRICES.find(P=>P.k===L.k)||{};return (L.n||kind(L.u))+' · '+(P.l||'')+' '+(P.p||'')+'฿'}).concat(pics.map((f,i)=>{const P=PRICES.find(P=>P.k===f.k)||{};return 'ชุดจากรูปที่ '+(i+1)+' · '+(P.l||'')+' '+(P.p||'')+'฿'})):[];
    const amt=mode==='web'?(ocrRead!=null&&ocrRead>total()?ocrRead:total()):parseFloat(fAmt.value);
-   const msg=['stickerlinecherryclub 🍒','รหัสออเดอร์ '+data,...(its.length?['รายการ '+its.length+' ชุด',...its.map((x,i)=>(i+1)+'. '+x)]:[]),'ยอดโอน '+baht(amt)+' บาท (แนบสลิปในเว็บแล้ว)','ส่งของขวัญให้: '+(idMode==='qr'?'QR ไลน์ที่แนบในเว็บ':fName.value.trim())].join('\n');
+   const msg=['stickerlinecherryclub 🍒','รหัสออเดอร์ '+data,...(its.length?['รายการ '+its.length+' ชุด',...its.map((x,i)=>(i+1)+'. '+x)]:[]),'ยอดโอน '+baht(amt)+' บาท (แนบสลิปในเว็บแล้ว)','ส่งของขวัญให้: '+fLName.value.trim()+' ('+(idMode==='qr'?'QR ไลน์ที่แนบในเว็บ':fName.value.trim())+')'].join('\n');
    sendLine.href='https://line.me/R/oaMessage/'+encodeURIComponent('@572alzgs')+'/?'+encodeURIComponent(msg)}
   code.textContent=data;slipForm.hidden=true;done.hidden=false;sfx('done');toast((links.length||pics.length)?'ส่งออเดอร์และสลิปแล้วค่ะ ♡':'ส่งสลิปแล้วค่ะ ♡');
   links=[];pics=[];drawLinks();drawThumbs();
