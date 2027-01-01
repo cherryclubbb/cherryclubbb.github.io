@@ -114,6 +114,16 @@ button.stat{cursor:pointer}
 .mrow{display:flex;gap:8px;align-items:center;margin-top:6px}
 .mrow input{flex:1}.mrow select{width:150px;flex-shrink:0}
 .mrow button{width:40px;height:44px;border:0;border-radius:12px;background:#F3E4C9;flex-shrink:0}
+.prhead,.prrow{display:grid;grid-template-columns:1.4fr .9fr .9fr .9fr 44px 36px;gap:6px;align-items:center}
+.prhead{font-size:11.5px;color:var(--soft);margin:12px 2px 4px}
+.prrow{margin-bottom:6px}
+.prrow input{padding:8px 8px!important;font-size:15px!important}
+.prrow input[type=checkbox]{width:26px;height:26px;accent-color:#8E9468}
+.prrow button{width:36px;height:40px;border:0;border-radius:10px;background:#F3E4C9}
+.prrow.mel input.coin{visibility:hidden}
+.qrthumb{width:54px;height:54px;border-radius:10px;object-fit:cover;border:2px solid #fff;box-shadow:0 2px 6px rgba(80,60,45,.2);cursor:zoom-in}
+.tagauto{font-size:10.5px;font-weight:600;border-radius:999px;padding:1px 6px;background:#EEF0DF;color:#3E4A22;flex-shrink:0}
+.tagauto.man{background:#F6E3D8;color:#6B3A26}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
 </head>
@@ -141,7 +151,8 @@ button.stat{cursor:pointer}
     <img src="icon-admin-180.png" alt="" style="width:58px;border-radius:16px;box-shadow:0 4px 10px rgba(120,95,78,.2)">
     <h1>หลังบ้านร้านสติกเกอร์<small>stickerlinecherryclub · ตรวจสลิป ส่งของขวัญ ดูยอดขาย</small></h1>
     <span class="sp"></span>
-    <a class="btn" href="./" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">ดูหน้าร้าน</a>
+    <a class="btn" href="./" style="display:inline-flex;align-items:center;text-decoration:none">ดูหน้าร้าน</a>
+    <button class="btn sage" id="bPrice">ตั้งราคา / โปร</button>
     <button class="btn" id="bRefresh">รีเฟรช</button>
     <button class="btn ghost" id="bOut">ออกจากระบบ</button>
   </div>
@@ -152,6 +163,19 @@ button.stat{cursor:pointer}
   </div>
   <div class="tabs" id="tabs"></div>
   <div class="grid" id="list"></div>
+</div>
+
+<div class="sheet-bg" id="prBg" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="prT">
+    <h2 id="prT">ตั้งราคาและโปรโมชั่น</h2>
+    <div style="font-size:13px;color:var(--soft)">กดบันทึกแล้วหน้าร้านจะเปลี่ยนตามทันที ใส่ “ราคาเดิม” ถ้าอยากให้หน้าร้านขีดฆ่าราคาเก่าตอนจัดโปร</div>
+    <div class="prhead"><span>ชื่อที่โชว์</span><span>เหรียญ</span><span>ราคา ฿</span><span>ราคาเดิม</span><span>เปิด</span><span></span></div>
+    <div id="prRows"></div>
+    <button class="btn" type="button" id="prAdd" style="margin-top:8px;width:100%">+ เพิ่มราคาเหรียญ</button>
+    <label for="prPromo">ข้อความโปรโมชั่นบนหน้าร้าน (เว้นว่างได้)</label><textarea id="prPromo" rows="2" placeholder="เช่น โปรวาเลนไทน์ ทุกชุดลด 5 บาท ถึง 14 ก.พ. นี้"></textarea>
+    <div class="err" id="prErr" role="alert"></div>
+    <div style="display:flex;gap:10px;margin-top:6px"><button class="btn" type="button" id="prX" style="flex:1">ปิด</button><button class="btn main" type="button" id="prSave" style="flex:2">บันทึกราคา</button></div>
+  </div>
 </div>
 
 <div class="sheet-bg" id="addBg" hidden>
@@ -174,7 +198,7 @@ button.stat{cursor:pointer}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-const APP_V='4';
+const APP_V='5';
 (function(){if(!/github\.io$/.test(location.hostname))return;const go=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APP_V='(\d+)'/);if(m&&m[1]!==APP_V){const u=new URL(location.href);if(u.searchParams.get('v')===m[1])return;u.searchParams.set('v',m[1]);location.replace(u.toString())}}).catch(()=>{});go();document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()})})();
 const $=id=>document.getElementById(id);
 const OWNER_EMAIL='praewkhwann@gmail.com',OWNER_USER='bobow';
@@ -182,8 +206,31 @@ const STS=[['new','รอตรวจสลิป'],['paid','ยืนยัน�
 const stName=s=>(STS.find(x=>x[0]===s)||[,s])[1];
 const CFG=window.CC_CONFIG||{};const sb=window.supabase.createClient(CFG.url,CFG.key);
 let orders=[],filter='new',urls={},query='';
-const PRICES=[{k:'c50',l:'50 coin',p:25},{k:'c85',l:'85 coin',p:45},{k:'c100',l:'100 coin',p:50},{k:'c150',l:'150 coin',p:75},{k:'mel',l:'เมโลดี้',p:45}];
-const pLabel=k=>(PRICES.find(P=>P.k===k)||{}).l||'';
+let PRICES=[{k:'c50',l:'50 coin',p:25},{k:'c85',l:'85 coin',p:45},{k:'c100',l:'100 coin',p:50},{k:'c150',l:'150 coin',p:75},{k:'mel',l:'melody',p:45}],PR_ALL=[];
+const pLabel=k=>((PR_ALL.length?PR_ALL:PRICES).find(P=>P.k===k)||{}).l||((PR_ALL.find(P=>P.k===k)||{}).label)||'';
+async function loadPrices(){const [{data},{data:st}]=await Promise.all([sb.from('sl_prices').select('*').order('sort'),sb.from('sl_settings').select('*')]);
+ if(data){PR_ALL=data.map(x=>({...x,l:x.label}));PRICES=data.filter(x=>x.active).map(x=>({k:x.k,l:x.label,p:Number(x.baht)}))}
+ const pr=(st||[]).find(x=>x.k==='promo');$('prPromo').value=pr&&pr.v||''}
+function prRow(x){const d=document.createElement('div');d.className='prrow'+(x.kind==='melody'?' mel':'');d.dataset.k=x.k||'';d.dataset.kind=x.kind||'coin';
+ d.innerHTML=`<input class="lbl" value="${esc(x.label||'')}" aria-label="ชื่อที่โชว์"><input class="coin" inputmode="numeric" value="${x.coin==null?'':x.coin}" aria-label="จำนวนเหรียญ"><input class="baht" inputmode="decimal" value="${x.baht==null?'':Number(x.baht)}" aria-label="ราคาบาท"><input class="was" inputmode="decimal" value="${x.was==null?'':Number(x.was)}" aria-label="ราคาเดิม"><input type="checkbox" class="act" ${x.active!==false?'checked':''} aria-label="เปิดใช้ราคานี้">${x.kind==='melody'?'<span></span>':'<button type="button" aria-label="ลบราคานี้">✕</button>'}`;
+ const del=d.querySelector('button');if(del)del.onclick=()=>{d.dataset.del='1';d.hidden=true};
+ d.querySelector('.coin').oninput=e=>{const l=d.querySelector('.lbl');if(!l.value||/^\d+ coin$/.test(l.value))l.value=e.target.value?e.target.value+' coin':''};$('prRows').appendChild(d)}
+$('bPrice').onclick=async()=>{$('prErr').textContent='';await loadPrices();$('prRows').innerHTML='';PR_ALL.forEach(prRow);$('prBg').hidden=false};
+$('prAdd').onclick=()=>prRow({label:'',coin:null,baht:null,kind:'coin',active:true});
+$('prX').onclick=()=>$('prBg').hidden=true;$('prBg').addEventListener('click',e=>{if(e.target===$('prBg'))$('prBg').hidden=true});
+$('prSave').onclick=async()=>{const rows=[...$('prRows').children],up=[],dels=[],seen=new Set();let err='';
+ rows.forEach((d,i)=>{if(d.dataset.del){if(d.dataset.k)dels.push(d.dataset.k);return}
+  const mel=d.dataset.kind==='melody',coin=parseInt(d.querySelector('.coin').value,10),baht=parseFloat(d.querySelector('.baht').value),was=parseFloat(d.querySelector('.was').value),label=d.querySelector('.lbl').value.trim()||(coin?coin+' coin':'');
+  if(!mel&&!(coin>0)){err='ใส่จำนวนเหรียญให้ครบทุกแถวนะคะ';return}if(!(baht>0)){err='ใส่ราคาให้ครบทุกแถวนะคะ';return}
+  const k=d.dataset.k||(mel?'mel':'c'+coin);if(seen.has(k)||(!mel&&[...seen].some(s=>s==='c'+coin))){err='มีจำนวนเหรียญซ้ำกันค่ะ';return}seen.add(k);
+  up.push({k,label,coin:mel?null:coin,baht,was:was>0?was:null,kind:mel?'melody':'coin',sort:mel?99:i+1,active:d.querySelector('.act').checked,updated_at:new Date().toISOString()})});
+ if(err){$('prErr').textContent=err;return}
+ const b=$('prSave');b.disabled=true;b.textContent='กำลังบันทึก…';
+ try{if(dels.length){const {error}=await sb.from('sl_prices').delete().in('k',dels);if(error)throw error}
+  const {error}=await sb.from('sl_prices').upsert(up);if(error)throw error;
+  const {error:e2}=await sb.from('sl_settings').upsert({k:'promo',v:$('prPromo').value.trim()});if(e2)throw e2;
+  await loadPrices();$('prBg').hidden=true;toast('บันทึกราคาแล้ว หน้าร้านอัปเดตแล้วค่ะ ♡')}
+ catch(er){$('prErr').textContent='บันทึกไม่สำเร็จ: '+(er.message||er)}finally{b.disabled=false;b.textContent='บันทึกราคา'}};
 function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),1800)}
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function kind(u){u=String(u).toLowerCase();if(/melody|ringback|ringtone/.test(u))return'เมโลดี้';if(/theme/.test(u))return'ธีม';if(/emoji/.test(u))return'อิโมจิ';if(/sticker/.test(u))return'สติกเกอร์';return'ลิงก์'}
@@ -191,11 +238,11 @@ const fmt=d=>new Date(d).toLocaleString('th-TH',{day:'numeric',month:'short',hou
 const baht=v=>Number(v||0).toLocaleString('th-TH',{maximumFractionDigits:2});
 async function load(){const {data,error}=await sb.from('sl_orders').select('*').order('created_at',{ascending:false}).limit(500);
  if(error){$('list').innerHTML='<div class="empty"><b>โหลดออเดอร์ไม่สำเร็จ</b>'+esc(error.message)+'</div>';return}
- orders=data||[];const paths=[];orders.forEach(o=>{if(o.slip)paths.push(o.slip);(o.pics||[]).forEach(p=>paths.push(p))});
+ orders=data||[];const paths=[];orders.forEach(o=>{if(o.slip)paths.push(o.slip);if(o.line_qr)paths.push(o.line_qr);(o.pics||[]).forEach(p=>paths.push(p))});
  const need=paths.filter(p=>!urls[p]);for(let i=0;i<need.length;i+=100){const {data:s}=await sb.storage.from('orders').createSignedUrls(need.slice(i,i+100),3600);(s||[]).forEach(d=>{if(d.signedUrl)urls[d.path]=d.signedUrl})}
  draw()}
 // รายการในออเดอร์ (ลิงก์ + รูป) พร้อมราคา
-function itemsOf(o){const L=(Array.isArray(o.links)?o.links:[]).map((l,i)=>({t:'l',u:l.u,n:l.n||'',k:l.k,p:l.p}));const P=(o.pics||[]).map((p,i)=>({t:'p',path:p,n:'รูปที่ '+(i+1),p:(o.pic_prices||[])[i]}));return L.concat(P)}
+function itemsOf(o){const L=(Array.isArray(o.links)?o.links:[]).map((l,i)=>({t:'l',u:l.u,n:l.n||'',k:l.k,p:l.p,auto:l.auto,coin:l.coin}));const P=(o.pics||[]).map((p,i)=>({t:'p',path:p,n:'รูปที่ '+(i+1),k:(o.pic_keys||[])[i],p:(o.pic_prices||[])[i]}));return L.concat(P)}
 function draw(){const c={};STS.forEach(([k])=>c[k]=orders.filter(o=>o.status===k).length);
  const now=new Date(),d0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),m0=new Date(now.getFullYear(),now.getMonth(),1);
  const ok=orders.filter(o=>o.status==='paid'||o.status==='sent');
@@ -215,7 +262,8 @@ function draw(){const c={};STS.forEach(([k])=>c[k]=orders.filter(o=>o.status===k
   const n=cnt[o.line_id.toLowerCase()]||1;
   const media=[o.slip?`<button data-img="${esc(urls[o.slip]||'')}"><img src="${esc(urls[o.slip]||'')}" alt="สลิป"><span class="tag">สลิป</span></button>`:''].concat((o.pics||[]).map((p,i)=>`<button data-img="${esc(urls[p]||'')}"><img src="${esc(urls[p]||'')}" alt="รูปชุด ${i+1}"><span class="tag">รูป ${i+1}</span></button>`)).join('');
   const exp=o.expected!=null?Number(o.expected):null,rd=o.amt_read!=null?Number(o.amt_read):null;
-  let amtChk='';if(o.source!=='line'&&o.slip){if(rd==null)amtChk=`<div class="chk bad">! ระบบอ่านยอดในสลิปไม่ได้ เช็กยอดในแอปธนาคารนะคะ</div>`;else if(exp!=null)amtChk=Math.abs(rd-exp)<0.01?`<div class="chk ok">✓ ยอดในสลิป ${baht(rd)}฿ ตรงกับยอดที่ต้องโอน</div>`:`<div class="chk bad">! ยอดในสลิป ${baht(rd)}฿ ไม่ตรงกับยอดที่ต้องโอน ${baht(exp)}฿</div>`;else amtChk=`<div class="chk ok">✓ ระบบอ่านยอดในสลิปได้ ${baht(rd)}฿</div>`}
+  let amtChk='';if(o.source!=='line'&&o.slip){if(rd==null)amtChk=`<div class="chk bad">! ระบบอ่านยอดในสลิปไม่ได้ เช็กยอดในแอปธนาคารนะคะ</div>`;else if(exp!=null)amtChk=Math.abs(rd-exp)<0.01?`<div class="chk ok">✓ ยอดในสลิป ${baht(rd)}฿ ตรงกับยอดที่ต้องโอน</div>`:rd>exp?`<div class="chk bad">! โอนเกินมา ${baht(rd-exp)}฿ (สลิป ${baht(rd)}฿ / ยอดจริง ${baht(exp)}฿)</div>`:`<div class="chk bad">! ยอดในสลิป ${baht(rd)}฿ น้อยกว่ายอดที่ต้องโอน ${baht(exp)}฿</div>`;else amtChk=`<div class="chk ok">✓ ระบบอ่านยอดในสลิปได้ ${baht(rd)}฿</div>`}
+  const nmChk=o.slip&&o.source!=='line'&&o.name_ok!==undefined?(o.name_ok===true?`<div class="chk ok">✓ ชื่อผู้รับในสลิปคือ แพรวขวัญ</div>`:o.name_ok===false?`<div class="chk bad">! ชื่อผู้รับในสลิปไม่ใช่ แพรวขวัญ</div>`:`<div class="chk bad">! ระบบเช็กชื่อผู้รับไม่ได้ ดูในสลิปอีกทีนะคะ</div>`):'';
   const qrChk=o.slip&&o.source!=='line'?`<div class="chk ${o.slip_ok?'ok':'bad'}">${o.slip_ok?'✓ QR บนสลิปเป็นรูปแบบธนาคารจริง':'! QR บนสลิปไม่ใช่รูปแบบปกติ ตรวจในแอปธนาคารให้ดีนะคะ'}</div>`:'';
   const acts={new:`<button class="btn sage" data-act="paid" data-id="${o.id}">ยืนยันสลิป</button><button class="btn" data-act="cancelled" data-id="${o.id}">ยกเลิก</button>`,
    paid:`<button class="btn main" data-act="sent" data-id="${o.id}">ส่งของขวัญครบแล้ว</button><button class="btn" data-act="new" data-id="${o.id}">กลับไปรอตรวจ</button>`,
@@ -223,11 +271,11 @@ function draw(){const c={};STS.forEach(([k])=>c[k]=orders.filter(o=>o.status===k
    cancelled:`<button class="btn" data-act="new" data-id="${o.id}">กู้คืน</button><button class="btn ghost" data-del="${o.id}">ลบถาวร</button>`}[o.status]||'';
   return `<div class="card"><div class="row"><span class="code">${esc(o.code)}</span><span class="badge ${src[0]}">${src[1]}</span><span class="st ${o.status}">${stName(o.status)}</span></div>
    <div class="time">${fmt(o.created_at)}</div>
-   <div class="kv"><span>ไอดีไลน์</span><span><b>${esc(o.line_id)}</b><button class="copy" data-copy="${esc(o.line_id)}">คัดลอก</button> ${n>1?`<span class="badge vip">สั่งครั้งที่ ${n}</span>`:''}</span>
+   <div class="kv"><span>ไลน์ลูกค้า</span><span>${/^https?:\/\/line\.me\//i.test(o.line_id)?`<a href="${esc(o.line_id)}" target="_blank" rel="noopener"><b>เปิดโปรไฟล์จาก QR</b></a>`:`<b>${esc(o.line_id)}</b>`}<button class="copy" data-copy="${esc(o.line_id)}">คัดลอก</button>${o.line_qr?`<br><img class="qrthumb" src="${esc(urls[o.line_qr]||'')}" data-img="${esc(urls[o.line_qr]||'')}" alt="QR ไลน์ลูกค้า">`:''} ${n>1?`<span class="badge vip">สั่งครั้งที่ ${n}</span>`:''}</span>
    <span>ยอดโอน</span><span class="amt">${baht(o.amount)} ฿</span></div>
-   ${qrChk||amtChk?`<div class="chks">${qrChk}${amtChk}</div>`:''}
+   ${qrChk||amtChk||nmChk?`<div class="chks">${qrChk}${amtChk}${nmChk}</div>`:''}
    ${its.length?`<div class="row" style="justify-content:space-between;font-size:13px;color:var(--soft)"><span>เช็กลิสต์ส่งของขวัญ</span><span>${nd}/${its.length}</span></div><div class="prog"><i style="width:${its.length?nd/its.length*100:0}%"></i></div>
-   <ol class="items">${its.map((x,i)=>`<li class="${done.includes(i)?'dn':''}"><button class="ck" data-done="${o.id}" data-i="${i}" aria-label="ส่งชุดที่ ${i+1} แล้ว" aria-pressed="${done.includes(i)}">${done.includes(i)?'✓':''}</button>${x.t==='l'?`<a class="it" href="${esc(x.u)}" target="_blank" rel="noopener"><b>${i+1}. ${esc(kind(x.u))}</b> ${esc(x.n||x.u)}</a>`:`<button class="it" style="border:0;background:none;text-align:left;padding:0;font:inherit" data-img="${esc(urls[x.path]||'')}"><b>${i+1}.</b> ${esc(x.n)} (ดูรูป)</button>`}${x.p?`<span class="pr">${esc(pLabel(x.k)||'')}${x.k?' · ':''}${baht(x.p)}฿</span>`:''}</li>`).join('')}</ol>`:`<div class="time">ลูกค้าส่งแค่สลิป รายการชุดอยู่ในแชทไลน์ค่ะ</div>`}
+   <ol class="items">${its.map((x,i)=>`<li class="${done.includes(i)?'dn':''}"><button class="ck" data-done="${o.id}" data-i="${i}" aria-label="ส่งชุดที่ ${i+1} แล้ว" aria-pressed="${done.includes(i)}">${done.includes(i)?'✓':''}</button>${x.t==='l'?`<a class="it" href="${esc(x.u)}" target="_blank" rel="noopener"><b>${i+1}. ${esc(kind(x.u))}</b> ${esc(x.n||x.u)}</a>`:`<button class="it" style="border:0;background:none;text-align:left;padding:0;font:inherit" data-img="${esc(urls[x.path]||'')}"><b>${i+1}.</b> ${esc(x.n)} (ดูรูป)</button>`}${x.t==='l'&&o.source==='web'&&x.k&&x.k!=='mel'?`<span class="tagauto${x.auto?'':' man'}">${x.auto?'ราคาจาก LINE':'ลูกค้าเลือกเอง'}</span>`:''}${x.p?`<span class="pr">${esc(pLabel(x.k)||'')}${pLabel(x.k)?' · ':''}${baht(x.p)}฿</span>`:''}</li>`).join('')}</ol>`:`<div class="time">ลูกค้าส่งแค่สลิป รายการชุดอยู่ในแชทไลน์ค่ะ</div>`}
    ${media?`<div class="media">${media}</div>`:''}
    <textarea class="note" data-note="${o.id}" rows="1" placeholder="โน้ตถึงตัวเอง เช่น ส่งแล้วบางส่วน">${esc(o.admin_note||'')}</textarea>
    <div class="acts">${acts}${o.status==='paid'||o.status==='sent'?`<button class="btn" data-msg="${o.id}">คัดลอกข้อความแจ้งลูกค้า</button>`:''}</div></div>`}).join('')}
@@ -292,11 +340,13 @@ async function pinDone(){const p=pinBuf;
  if(f>=5){ls.del(PK);ls.del(PF);await sb.auth.signOut();$('vPin').hidden=true;$('vLogin').hidden=false;$('lErr').textContent='ใส่ PIN ผิด 5 ครั้ง ต้องเข้าด้วยรหัสผ่านอีกครั้งนะคะ';return}
  pinBad('PIN ไม่ถูก เหลืออีก '+(5-f)+' ครั้ง')}
 $('pinForgot').onclick=async()=>{ls.del(PK);await sb.auth.signOut();$('vPin').hidden=true;$('vLogin').hidden=false};
-function openApp(){$('vPin').hidden=true;$('vLogin').hidden=true;$('vApp').hidden=false;load()}
-function show(on,fresh){if(!on){$('vPin').hidden=true;$('vApp').hidden=true;$('vLogin').hidden=false;return}if(fresh&&!ls.get(PK)){pinShow('set');return}if(ls.get(PK)&&!fresh){pinShow('enter');return}openApp()}
+function openApp(){ssT.set();$('vPin').hidden=true;$('vLogin').hidden=true;$('vApp').hidden=false;loadPrices().catch(()=>{});load()}
+const ssT={get:()=>{try{return +sessionStorage.getItem('sl_t')||0}catch(e){return 0}},set:()=>{try{sessionStorage.setItem('sl_t',Date.now())}catch(e){}}};
+setInterval(()=>{if(!$('vApp').hidden&&document.visibilityState==='visible')ssT.set()},30000);
+function show(on,fresh){if(!on){$('vPin').hidden=true;$('vApp').hidden=true;$('vLogin').hidden=false;return}if(fresh&&!ls.get(PK)){pinShow('set');return}if(ls.get(PK)&&!fresh&&Date.now()-ssT.get()>5*60*1000){pinShow('enter');return}openApp()}
 sb.auth.getSession().then(({data})=>show(!!(data&&data.session)));
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&!$('vApp').hidden&&ls.get(PK))window.__away=Date.now();else if(window.__away&&Date.now()-window.__away>5*60*1000&&ls.get(PK)){window.__away=0;pinShow('enter')}});
-setInterval(()=>{const ae=document.activeElement;if(!$('vApp').hidden&&document.visibilityState==='visible'&&$('addBg').hidden&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)))load()},45000);
+setInterval(()=>{const ae=document.activeElement;if(!$('vApp').hidden&&document.visibilityState==='visible'&&$('addBg').hidden&&$('prBg').hidden&&!(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)))load()},45000);
 </script>
 </body>
 </html>

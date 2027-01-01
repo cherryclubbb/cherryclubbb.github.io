@@ -22,6 +22,9 @@ window.PinLock={
  clear(key){ls.del(key);ls.del(key+'_f')},
  run(sb,{key,logo,fresh,onOk,onLogout}){
   if(!document.getElementById('pl-css')){const s=document.createElement('style');s.id='pl-css';s.textContent=css;document.head.appendChild(s)}
+  const ss={get:k=>{try{return +sessionStorage.getItem(k)||0}catch(e){return 0}},set:k=>{try{sessionStorage.setItem(k,Date.now())}catch(e){}}};
+  const ok0=onOk;onOk=()=>{ss.set(key+'_t');if(!window.__plT){window.__plT=setInterval(()=>{if(document.visibilityState==='visible')ss.set(key+'_t')},30000)}ok0()};
+  if(!fresh&&ls.get(key)&&Date.now()-ss.get(key+'_t')<5*60*1000){onOk();return}
   const mode=ls.get(key)?'enter':(fresh?'set':null);if(!mode){onOk();return}
   const bg=document.createElement('div');bg.className='pl-bg';bg.setAttribute('role','dialog');bg.setAttribute('aria-modal','true');
   bg.innerHTML=`<div class="pl-card">${logo?`<img src="${logo}" alt="">`:''}<div class="pl-t"></div><div class="pl-s" role="alert"></div><div class="pl-dots"><i></i><i></i><i></i><i></i></div><div class="pl-pad">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button type="button" data-k="${k}" class="${k==='⌫'?'fn':''}" aria-label="${k==='⌫'?'ลบ':k}">${k}</button>`).join('')}</div>${mode==='enter'?'<button class="pl-f" type="button">ลืม PIN? เข้าด้วยรหัสผ่าน</button>':''}</div>`;

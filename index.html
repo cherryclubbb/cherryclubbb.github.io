@@ -630,7 +630,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:26px 16px 40px
 <script src="config.js"></script>
 <script>
 /* auto-refresh when a newer version is uploaded */
-const APP_V='24';
+const APP_V='25';
 (function(){if(!/github\.io$/.test(location.hostname))return;const go=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APP_V='(\d+)'/);if(m&&m[1]!==APP_V){const u=new URL(location.href);if(u.searchParams.get('v')===m[1])return;u.searchParams.set('v',m[1]);location.replace(u.toString())}}).catch(()=>{});go();document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()})})();
 {
 let CATS=['Lips','Blush','Cushion','Skincare','Body & Hair','Camera'];const ALL='All';
@@ -1082,5 +1082,7 @@ loadItems();soldDraw();cartDraw();
 
 }
 </script>
+<a id="backAdm" href="admin.html" hidden style="position:fixed;left:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;background:#6b4a5e;color:#fff;font:500 14px Mitr,sans-serif;text-decoration:none;border:3px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.25)">‹ กลับหลังบ้าน</a>
+<script>try{if(Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k)&&localStorage.getItem(k)))document.getElementById('backAdm').hidden=false}catch(e){}</script>
 </body>
 </html>

@@ -242,7 +242,7 @@ body{background:linear-gradient(180deg,#fde4ec 0%,#efe8ff 45%,#e3f7ee 100%) fixe
   </section>
   <section id="vNoCfg" class="login" hidden><h1>ยังไม่ได้ใส่ค่า Supabase ใน config.js นะคะ 🥺</h1></section>
   <section id="vApp" hidden>
-    <div class="hd"><div><h1>หลังบ้าน 🍒</h1><small id="me"></small></div><div style="display:flex;gap:8px;align-items:center"><button class="sndb" type="button" id="bSnd" aria-label="ปิดเสียง">🔊</button><button class="out" type="button" id="bOut">ออกจากระบบ</button></div></div>
+    <div class="hd"><div><h1>หลังบ้าน 🍒</h1><small id="me"></small></div><div style="display:flex;gap:8px;align-items:center"><button class="sndb" type="button" id="bSnd" aria-label="ปิดเสียง">🔊</button><a class="out" href="./" style="text-decoration:none;display:inline-flex;align-items:center">ดูหน้าร้าน</a><button class="out" type="button" id="bOut">ออกจากระบบ</button></div></div>
     <div class="tabs" id="tabs"><button type="button" data-t="o" aria-pressed="true">คำสั่งซื้อ<em id="cO">0</em></button><button type="button" data-t="p" aria-pressed="false">สินค้า</button><button type="button" data-t="m" aria-pressed="false">สมาชิก<em id="cM">0</em></button><button type="button" data-t="w" aria-pressed="false">ตามหาของ<em id="cW">0</em></button></div>
     <div id="tabO"><div class="chips" id="oF"></div><div id="oList"></div></div>
     <div id="tabP" hidden><div class="three3"><button class="btn" type="button" id="pNew">＋ เพิ่มสินค้า</button><button class="btn mint" type="button" id="pSort">↕ เรียงลำดับ</button><button class="btn lav" type="button" id="pCats">🗂 หมวด</button></div><p class="sorthint" id="pSortHint" hidden>กด ▲ ▼ เพื่อเลื่อน หรือ ⤒ ให้ขึ้นบนสุด · ลำดับนี้คือลำดับในหน้าร้านค่ะ</p><div id="pList"></div></div>
@@ -255,10 +255,10 @@ body{background:linear-gradient(180deg,#fde4ec 0%,#efe8ff 45%,#e3f7ee 100%) fixe
 <div class="toast" id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
-<script src="pinlock.js"></script>
+<script src="pinlock.js?v=2"></script>
 <script>
 /* auto-refresh when a newer version is uploaded */
-const APP_V='25';
+const APP_V='26';
 (function(){if(!/github\.io$/.test(location.hostname))return;const go=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APP_V='(\d+)'/);if(m&&m[1]!==APP_V){const u=new URL(location.href);if(u.searchParams.get('v')===m[1])return;u.searchParams.set('v',m[1]);location.replace(u.toString())}}).catch(()=>{});go();document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()})})();
 {
 const $=id=>document.getElementById(id);

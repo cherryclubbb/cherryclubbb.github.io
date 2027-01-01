@@ -183,6 +183,24 @@ button{font-family:Mitr,sans-serif;cursor:pointer}
 .lk:nth-child(odd){rotate:-.6deg}.lk:nth-child(even){rotate:.6deg}
 @keyframes lkin{from{transform:translateY(-14px) scale(.6) rotate(-8deg);opacity:0}}
 .lk.out{animation:lkout .35s ease forwards}
+.seg{display:flex;gap:6px;background:#F3E4C9;border-radius:999px;padding:4px;margin-bottom:8px}
+.seg button{flex:1;min-height:40px;border:0;border-radius:999px;background:transparent;color:#5B4636;font:500 14px Mitr,sans-serif;cursor:pointer}
+.seg button.on{background:#fff;box-shadow:0 2px 6px rgba(120,95,78,.18);color:#33261D}
+.qrpick{display:flex;align-items:center;gap:12px;min-height:74px;padding:10px 14px;border:2px dashed #BFA28C;border-radius:16px;background:#fff;cursor:pointer}
+.qrpick[hidden]{display:none}
+.qrpick img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.qrpick b{display:block;font-size:14.5px;font-weight:600}.qrpick small{display:block;font-size:12px;color:#6A5546}
+.qrpick.ok{border-style:solid;border-color:#BABF94;background:#F7F8EE}.qrpick.bad{border-color:#C98B7A}
+.pst{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#6A5546;padding:4px 2px;flex-basis:100%}
+.pst.bad{color:#8A3B2A;background:#F6E3D8;border-radius:10px;padding:6px 10px}
+.pc.lock{cursor:default;transform:none}
+.pst+.pc,.pc+.pst{flex-basis:auto}
+.spin{width:14px;height:14px;border-radius:50%;border:2.5px solid #BFA28C;border-top-color:transparent;animation:spin .8s linear infinite;display:inline-block}
+.promo{margin:10px 4px 4px;background:#BABF94;color:#2F241C;border:4px solid #fff;border-radius:18px;padding:10px 14px;font-size:14px;font-weight:500;text-align:center;box-shadow:0 5px 12px rgba(120,95,78,.15);transform:rotate(-.8deg)}
+.promo[hidden]{display:none}
+.tag s{display:block;font-size:12px;color:#6A5546;margin-top:-2px}
+.backadm{position:fixed;left:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;background:#5B4636;color:#FFF8EC;font:500 14px Mitr,sans-serif;text-decoration:none;border:3px solid #fff;box-shadow:0 6px 14px rgba(51,38,29,.3)}
+.backadm[hidden]{display:none}
 .lk{flex-wrap:wrap}
 .prs{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;padding:2px 2px 2px 38px}
 .prs::-webkit-scrollbar{display:none}
@@ -362,10 +380,11 @@ html,body{background:#F3E4C9}
     <h2 style="margin:0;font-size:20px;font-weight:600;color:#5B4636">ราคา</h2>
     <div style="flex:1;height:2px;border-radius:2px;background:#DCC7A8"></div>
   </div>
-  <div class="rail tape"></div>
+  <div class="promo" id="promo" hidden></div>
+  <div id="priceArea"><div class="rail tape"></div>
   <div class="hangrow"><div class="hang" style="--d:0.0s"><span class="str"></span><button class="tag" style="--r:-3deg;background:#FFF8EC" data-p="25฿" data-l="50 coin"><span class="hole"></span><b>25฿</b><small><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3c-1 4-4 7-7 10M13 3c2 4 4 6 6 8" stroke="#5B6434" stroke-width="1.6" fill="none" stroke-linecap="round"></path><path d="M13 3c2.5-2 5.5-2 7.5-.5C18 4 15.5 4 13 3z" fill="#BABF94" stroke="#5B6434" stroke-width="1"></path><circle cx="6.5" cy="16" r="4.6" fill="#C47A68" stroke="#7A4A3C" stroke-width="1.2"></circle><circle cx="17" cy="14.5" r="4.6" fill="#C47A68" stroke="#7A4A3C" stroke-width="1.2"></circle><circle cx="5" cy="14.5" r="1.1" fill="#fff" opacity=".7"></circle><circle cx="15.5" cy="13" r="1.1" fill="#fff" opacity=".7"></circle></svg>50 coin</small></button></div><div class="hang" style="--d:0.4s"><span class="str"></span><button class="tag" style="--r:2deg;background:#BABF94" data-p="45฿" data-l="85 coin"><span class="hole"></span><b>45฿</b><small><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3c-1 4-4 7-7 10M13 3c2 4 4 6 6 8" stroke="#5B6434" stroke-width="1.6" fill="none" stroke-linecap="round"></path><path d="M13 3c2.5-2 5.5-2 7.5-.5C18 4 15.5 4 13 3z" fill="#BABF94" stroke="#5B6434" stroke-width="1"></path><circle cx="6.5" cy="16" r="4.6" fill="#C47A68" stroke="#7A4A3C" stroke-width="1.2"></circle><circle cx="17" cy="14.5" r="4.6" fill="#C47A68" stroke="#7A4A3C" stroke-width="1.2"></circle><circle cx="5" cy="14.5" r="1.1" fill="#fff" opacity=".7"></circle><circle cx="15.5" cy="13" r="1.1" fill="#fff" opacity=".7"></circle></svg>85 coin</small></button></div><div class="hang" style="--d:0.8s"><span class="str"></span><button class="tag" style="--r:-1.5deg;background:#A98B76" data-p="50฿" data-l="100 coin"><span class="hole"></span><b>50฿</b><small><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3c-1 4-4 7-7 10M13 3c2 4 4 6 6 8" stroke="#5B6434" stroke-width="1.6" fill="none" stroke-linecap="round"></path><path d="M13 3c2.5-2 5.5-2 7.5-.5C18 4 15.5 4 13 3z" fill="#BABF94" stroke="#5B6434" stroke-width="1"></path><circle cx="6.5" cy="16" r="4.6" fill="#C47A68" stroke="#7A4A3C" stroke-width="1.2"></circle><circle cx="17" cy="14.5" r="4.6" fill="#C47A68" stroke="#7A4A3C" stroke-width="1.2"></circle><circle cx="5" cy="14.5" r="1.1" fill="#fff" opacity=".7"></circle><circle cx="15.5" cy="13" r="1.1" fill="#fff" opacity=".7"></circle></svg>100 coin</small></button></div></div>
   <div class="rail tape" style="margin-top:18px;width:66%;background-color:#BABF94"></div>
-  <div class="hangrow" style="width:66%;margin:0 auto"><div class="hang" style="--d:1.2000000000000002s"><span class="str"></span><button class="tag" style="--r:2.5deg;background:#BFA28C" data-p="75฿" data-l="150 coin"><span class="hole"></span><b>75฿</b><small><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3c-1 4-4 7-7 10M13 3c2 4 4 6 6 8" stroke="#5B6434" stroke-width="1.6" fill="none" stroke-linecap="round"></path><path d="M13 3c2.5-2 5.5-2 7.5-.5C18 4 15.5 4 13 3z" fill="#BABF94" stroke="#5B6434" stroke-width="1"></path><circle cx="6.5" cy="16" r="4.6" fill="#C47A68" stroke="#7A4A3C" stroke-width="1.2"></circle><circle cx="17" cy="14.5" r="4.6" fill="#C47A68" stroke="#7A4A3C" stroke-width="1.2"></circle><circle cx="5" cy="14.5" r="1.1" fill="#fff" opacity=".7"></circle><circle cx="15.5" cy="13" r="1.1" fill="#fff" opacity=".7"></circle></svg>150 coin</small></button></div><div class="hang" style="--d:1.6s"><span class="str"></span><button class="tag" style="--r:-2deg;background:#FFF8EC" data-p="45฿" data-l="melody"><span class="hole"></span><b>45฿</b><small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F241C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle></svg>melody</small></button></div></div>
+  <div class="hangrow" style="width:66%;margin:0 auto"><div class="hang" style="--d:1.2000000000000002s"><span class="str"></span><button class="tag" style="--r:2.5deg;background:#BFA28C" data-p="75฿" data-l="150 coin"><span class="hole"></span><b>75฿</b><small><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3c-1 4-4 7-7 10M13 3c2 4 4 6 6 8" stroke="#5B6434" stroke-width="1.6" fill="none" stroke-linecap="round"></path><path d="M13 3c2.5-2 5.5-2 7.5-.5C18 4 15.5 4 13 3z" fill="#BABF94" stroke="#5B6434" stroke-width="1"></path><circle cx="6.5" cy="16" r="4.6" fill="#C47A68" stroke="#7A4A3C" stroke-width="1.2"></circle><circle cx="17" cy="14.5" r="4.6" fill="#C47A68" stroke="#7A4A3C" stroke-width="1.2"></circle><circle cx="5" cy="14.5" r="1.1" fill="#fff" opacity=".7"></circle><circle cx="15.5" cy="13" r="1.1" fill="#fff" opacity=".7"></circle></svg>150 coin</small></button></div><div class="hang" style="--d:1.6s"><span class="str"></span><button class="tag" style="--r:-2deg;background:#FFF8EC" data-p="45฿" data-l="melody"><span class="hole"></span><b>45฿</b><small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F241C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle></svg>melody</small></button></div></div></div>
 
   <div id="pay" style="margin:36px 4px 14px;display:flex;align-items:center;gap:10px">
     <h2 style="margin:0;font-size:20px;font-weight:600;color:#5B4636">ชำระค่าเชอร์รี่ได้ที่</h2>
@@ -489,9 +508,12 @@ html,body{background:#F3E4C9}
       <div id="checks" class="checks" hidden>
         <div class="ck" id="ckQR"><i></i><span>กำลังอ่าน QR บนสลิป…</span></div>
         <div class="ck" id="ckAmt"><i></i><span>กำลังอ่านยอดเงิน…</span></div>
+        <div class="ck" id="ckName"><i></i><span>กำลังเช็กชื่อผู้รับ…</span></div>
       </div>
-      <label class="fl" for="fName">ไอดีไลน์ของคุณ</label>
-      <input id="fName" class="fi" placeholder="ไอดีที่ให้ร้านส่งของขวัญ" autocapitalize="off" autocomplete="off">
+      <div class="fl">บัญชีไลน์ที่ให้ร้านส่งของขวัญ</div>
+      <div class="seg" id="idSeg" role="group" aria-label="เลือกวิธีแจ้งบัญชีไลน์"><button type="button" class="on" data-id="txt" aria-pressed="true">พิมพ์ไอดีไลน์</button><button type="button" data-id="qr" aria-pressed="false">แนบ QR ไลน์</button></div>
+      <input id="fName" class="fi" placeholder="ไอดีไลน์ เช่น mintyy" autocapitalize="off" autocomplete="off" aria-label="ไอดีไลน์">
+      <label class="qrpick" id="qrPick" for="fQR" hidden><input id="fQR" type="file" accept="image/*" hidden><img id="qrPrev" alt="QR ไลน์ที่แนบ" hidden><span id="qrTxt"><b>แตะเพื่อแนบรูป QR ไลน์</b><small>ไลน์ › เพิ่มเพื่อน › QR code › บันทึกรูป QR ของฉัน</small></span></label>
       <label class="fl" for="fAmt" id="fAmtL">ยอดที่โอน (บาท) <small style="font-weight:300;color:#6A5546">· อ่านจากสลิปให้ แก้ได้</small></label>
       <input id="fAmt" class="fi" inputmode="decimal" placeholder="แนบสลิปแล้วยอดจะขึ้นเอง">
       <button id="sendBtn" class="send" type="submit">ส่งสลิปให้ร้านตรวจ</button>
@@ -508,11 +530,12 @@ html,body{background:#F3E4C9}
     </div>
   </div>
 </div>
+<a class="backadm" id="backAdm" href="admin.html" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>กลับหลังบ้าน</a>
 <button class="snd" id="sndBtn" aria-label="ปิดเสียง"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"></path><path id="sndWave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"></path></svg></button>
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="ดูรูป"><img id="lbImg" alt=""><p id="lbCap"></p><button id="lbX" type="button">ปิด</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-const APP_V='4';
+const APP_V='5';
 (function(){if(!/github\.io$/.test(location.hostname))return;const go=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APP_V='(\d+)'/);if(m&&m[1]!==APP_V){const u=new URL(location.href);if(u.searchParams.get('v')===m[1])return;u.searchParams.set('v',m[1]);location.replace(u.toString())}}).catch(()=>{});go();document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()})})();
 // แก้ข้อมูลบัญชีตรงนี้
 const PAY={no:'440-3-06110-4'};
@@ -547,7 +570,7 @@ let mode='slip';
 function openSheet(web){
  if(web||links.length||pics.length){
   if(!links.length&&!pics.length){sfx('no');toast('วางลิงก์หรือแนบรูปชุดที่อยากได้ก่อนนะคะ');webBox.scrollIntoView({behavior:'smooth',block:'start'});return}
-  const miss=missing();if(miss){sfx('no');toast('เลือกราคาให้ครบทุกชุดก่อนนะคะ');miss.classList.remove('need');void miss.offsetWidth;miss.classList.add('need');miss.scrollIntoView({behavior:'smooth',block:'center'});return}
+  const miss=missing();if(miss){sfx('no');toast(links.some(L=>L.st==='load')?'รอระบบเช็กราคาแป๊บนึงนะคะ…':links.some(L=>L.st==='nocoin')?'มีชุดที่ยังไม่มีราคาในเว็บ ลบออกหรือทักไลน์ร้านนะคะ':'เลือกราคาให้ครบทุกชุดก่อนนะคะ');miss.classList.remove('need');void miss.offsetWidth;miss.classList.add('need');miss.scrollIntoView({behavior:'smooth',block:'center'});return}
   mode='web'}else mode='slip';
  const T=total();oSum.hidden=mode!=='web';
  if(mode==='web'){const n=links.length+pics.length;oSum.innerHTML='ออเดอร์ '+n+' ชุด · ยอดที่ต้องโอน<br><b class="big">'+baht(T)+' ฿</b>';fAmt.value=String(T);fAmt.readOnly=true;fAmtL.innerHTML='ยอดที่ต้องโอน (บาท) <small style="font-weight:300;color:#6A5546">· ยอดในสลิปต้องตรงกันนะคะ</small>'}
@@ -561,18 +584,25 @@ document.querySelectorAll('.way').forEach(b=>b.onclick=()=>openS(document.getEle
 goWeb.onclick=()=>{closeS(webSheet);const w=document.getElementById('webBox');w.scrollIntoView({behavior:reduce.matches?'auto':'smooth',block:'center'});w.classList.remove('flash');void w.offsetWidth;w.classList.add('flash');0};
 // รูปชุดที่อยากได้
 let pics=[];
-fPics.onchange=()=>{[...fPics.files].forEach(f=>{if(pics.length<6){f.k='';pics.push(f)}});fPics.value='';drawThumbs()};
-function drawThumbs(){thumbs.innerHTML='';pics.forEach((f,i)=>{const d=document.createElement('div');const im=document.createElement('img');im.src=URL.createObjectURL(f);im.alt='รูปชุดที่อยากได้ '+(i+1);const n=document.createElement('span');n.className='tn';n.textContent=i+1;const x=document.createElement('button');x.type='button';x.textContent='×';x.className='x';x.setAttribute('aria-label','ลบรูปนี้');x.onclick=(e)=>{e.stopPropagation();sfx('del');pics.splice(i,1);drawThumbs()};const sel=document.createElement('select');sel.className='tsel'+(f.k?' on':'');sel.setAttribute('aria-label','ราคาของรูปที่ '+(i+1));sel.innerHTML='<option value="">เลือกราคา ▾</option>'+PRICES.map(P=>'<option value="'+P.k+'"'+(f.k===P.k?' selected':'')+'>'+P.l+' · '+P.p+'฿</option>').join('');sel.onclick=e=>e.stopPropagation();sel.onchange=()=>{f.k=sel.value;sel.className='tsel'+(f.k?' on':'');sfx('add');updTotal()};
+fPics.onchange=()=>{[...fPics.files].forEach(f=>{if(pics.length<6){f.k='';f.st='load';pics.push(f);picCoin(f)}});fPics.value='';drawThumbs()};
+// อ่านจำนวนเหรียญจากรูปแคปหน้าร้าน LINE
+async function picCoin(f){try{const w=await Promise.race([warmOCR(),new Promise(r=>setTimeout(()=>r(null),20000))]);if(!w)throw 0;
+ const im=await readImg(URL.createObjectURL(f));const {data}=await w.recognize(shrink(im,1200));
+ const coins=PRICES.filter(P=>!P.mel&&P.coin).map(P=>P.coin);const found=[...new Set((data.words||[]).map(x=>x.text.replace(/[^0-9]/g,'')).filter(Boolean).map(Number).filter(n=>coins.includes(n)))];
+ if(found.length===1&&!f.k){f.k=byCoin(found[0]).k;f.auto=true}}catch(e){}
+ f.st='';if(pics.includes(f))drawThumbs()}
+function drawThumbs(){thumbs.innerHTML='';pics.forEach((f,i)=>{const d=document.createElement('div');const im=document.createElement('img');im.src=URL.createObjectURL(f);im.alt='รูปชุดที่อยากได้ '+(i+1);const n=document.createElement('span');n.className='tn';n.textContent=i+1;const x=document.createElement('button');x.type='button';x.textContent='×';x.className='x';x.setAttribute('aria-label','ลบรูปนี้');x.onclick=(e)=>{e.stopPropagation();sfx('del');pics.splice(i,1);drawThumbs()};const sel=document.createElement('select');sel.className='tsel'+(f.k?' on':'');sel.setAttribute('aria-label','ราคาของรูปที่ '+(i+1));sel.innerHTML='<option value="">'+(f.st==='load'?'กำลังอ่านเหรียญ…':'เลือกเหรียญ ▾')+'</option>'+PRICES.map(P=>'<option value="'+P.k+'"'+(f.k===P.k?' selected':'')+'>'+P.l+' · '+P.p+'฿</option>').join('');sel.onclick=e=>e.stopPropagation();sel.onchange=()=>{f.k=sel.value;f.auto=false;sel.className='tsel'+(f.k?' on':'');sfx('add');updTotal()};
  d.onclick=()=>showLB(im.src,'รูปที่ '+(i+1)+' จาก '+pics.length);d.append(im,n,x,sel);thumbs.appendChild(d)});updTotal()}
 // ---------- ราคาต่อชุด + ยอดรวม ----------
-const PRICES=[{k:'c50',l:'50 coin',p:25},{k:'c85',l:'85 coin',p:45},{k:'c100',l:'100 coin',p:50},{k:'c150',l:'150 coin',p:75},{k:'mel',l:'เมโลดี้',p:45}];
+let PRICES=[{k:'c50',l:'50 coin',coin:50,p:25},{k:'c85',l:'85 coin',coin:85,p:45},{k:'c100',l:'100 coin',coin:100,p:50},{k:'c150',l:'150 coin',coin:150,p:75},{k:'mel',l:'เมโลดี้',coin:null,p:45,mel:1}];
+const byCoin=c=>PRICES.find(P=>!P.mel&&P.coin===c);
 const priceOf=k=>(PRICES.find(P=>P.k===k)||{}).p||0;
 const baht=v=>Number(v).toLocaleString('th-TH',{maximumFractionDigits:2});
 function total(){return links.reduce((a,L)=>a+priceOf(L.k),0)+pics.reduce((a,f)=>a+priceOf(f.k),0)}
-function missing(){const i=links.findIndex(L=>!L.k);if(i>=0)return linkList.children[i];const j=pics.findIndex(f=>!f.k);if(j>=0)return thumbs.children[j].querySelector('select');return null}
+function missing(){const i=links.findIndex(L=>!L.k||L.st==='load');if(i>=0)return linkList.children[i];const j=pics.findIndex(f=>!f.k);if(j>=0)return thumbs.children[j].querySelector('select');return null}
 let lastT=-1;
-function updTotal(){const T=total(),n=links.length+pics.length,m=links.filter(L=>!L.k).length+pics.filter(f=>!f.k).length;
- totV.textContent=baht(T)+' ฿';totS.textContent=!n?'วางลิงก์หรือแนบรูปชุดก่อนนะคะ':m?'ยังไม่ได้เลือกราคาอีก '+m+' ชุด':'ยอดที่ต้องโอน · '+n+' ชุด';
+function updTotal(){const T=total(),n=links.length+pics.length,ld=links.some(L=>L.st==='load')||pics.some(f=>f.st==='load'),m=links.filter(L=>!L.k).length+pics.filter(f=>!f.k).length;
+ totV.textContent=baht(T)+' ฿';totS.textContent=!n?'วางลิงก์หรือแนบรูปชุดก่อนนะคะ':ld?'กำลังเช็กราคา…':m?'ยังไม่มีราคาอีก '+m+' ชุด':'ยอดที่ต้องโอน · '+n+' ชุด';
  totBox.classList.toggle('zero',!T||!!m);if(T!==lastT&&lastT>=0){totBox.classList.remove('bump');void totBox.offsetWidth;totBox.classList.add('bump')}lastT=T}
 // QR พร้อมเพย์แบบใส่ยอดให้เลย
 const PP_ACC='0016A000000677010111'+'0315004999258234698';
@@ -589,7 +619,7 @@ function warmOCR(){if(ocrP)return ocrP;ocrP=(async()=>{const C='https://cdn.jsde
  await w.setParameters({tessedit_char_whitelist:'0123456789.,',tessedit_pageseg_mode:'11'});ocrW=w;return w})().catch(e=>{console.warn('ocr',e);ocrP=null;return null});return ocrP}
 function shrink(im,max){const c=document.createElement('canvas');const sc=Math.min(1,max/Math.max(im.width,im.height));c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);const x=c.getContext('2d');x.filter='grayscale(1) contrast(1.4)';x.drawImage(im,0,0,c.width,c.height);return c}
 const fSlip=document.getElementById('fSlip'),prev=document.getElementById('slipPrev'),dropTxt=document.getElementById('dropTxt');
-let slipFile=null,slipQR=null,qrOK=false,qrBad=false,amts=[],ocrDone=false,ocrRead=null;
+let slipFile=null,slipQR=null,qrOK=false,qrBad=false,amts=[],ocrDone=false,ocrRead=null,nameOK=null,nameDone=false;
 function load(src,test){return test()?Promise.resolve():new Promise(r=>{const sc=document.createElement('script');sc.src=src;sc.onload=r;sc.onerror=r;document.head.appendChild(sc)})}
 function setCk(el,st,msg){el.className='ck'+(st?' '+st:'');el.querySelector('span').textContent=msg}
 // CRC16-CCITT (ใช้ตรวจว่า QR บนสลิปเป็นรูปแบบของธนาคารจริง)
@@ -605,9 +635,10 @@ prev.addEventListener('click',e=>{if(!prev.hidden){e.preventDefault();showLB(pre
 fSlip.onchange=async()=>{const f=fSlip.files[0];if(!f)return;slipFile=f;drop.classList.remove('bad');
  const url=URL.createObjectURL(f);prev.src=url;prev.hidden=false;dropTxt.hidden=true;checks.hidden=false;
  setCk(ckQR,'','กำลังอ่าน QR บนสลิป…');setCk(ckAmt,'','กำลังอ่านยอดเงิน…');
- const im=await readImg(url);if(!im){qrBad=true;ocrDone=true;setCk(ckQR,'bad','เปิดรูปนี้ไม่ได้ ลองรูปอื่นนะคะ');setCk(ckAmt,'bad','อ่านยอดไม่ได้');return}
+ const im=await readImg(url);if(!im){qrBad=true;ocrDone=true;nameDone=true;setCk(ckQR,'bad','เปิดรูปนี้ไม่ได้ ลองรูปอื่นนะคะ');setCk(ckAmt,'bad','อ่านยอดไม่ได้');return}
  await load('https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js',()=>window.jsQR);
  let txt=null;try{const c=document.createElement('canvas');const sc=Math.min(1,1400/Math.max(im.width,im.height));c.width=im.width*sc;c.height=im.height*sc;const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);const q=window.jsQR&&jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height);txt=q?q.data:null}catch(e){}
+ nameOK=null;nameDone=false;setCk(ckName,'','กำลังเช็กชื่อผู้รับ…');checkName(im,f);
  slipQR=txt;const r=checkSlipQR(txt);qrOK=r.ok;qrBad=!txt||/^000201/.test(txt);setCk(ckQR,r.ok?'ok':'bad',qrBad?r.msg+' (ส่งสลิปนี้ไม่ได้)':r.msg);amts=[];ocrDone=false;ocrRead=null;
  // อ่านยอดเงินด้วย OCR
  const w=await Promise.race([warmOCR(),new Promise(r=>setTimeout(()=>r(null),25000))]);
@@ -617,12 +648,25 @@ fSlip.onchange=async()=>{const f=fSlip.files[0];if(!f)return;slipFile=f;drop.cla
   if(!cand.length){(data.text.replace(/,/g,'').match(/\d+\.\d{2}(?!\d)/g)||[]).map(Number).filter(n=>n>0&&n<1e6).forEach(n=>cand.push({t:String(n),h:0}))}
   cand.sort((p,q)=>q.h-p.h||(+q.t)-(+p.t));amts=cand.map(c=>+c.t)}catch(e){amts=[]}
  if(f!==slipFile)return;ocrDone=true;recheck()};
+// เช็กชื่อผู้รับในสลิป ต้องเป็น แพรวขวัญ เท่านั้น
+let thP=null;
+function thaiOCR(){if(thP)return thP;thP=(async()=>{await warmOCR();if(!window.Tesseract)return null;const C='https://cdn.jsdelivr.net/npm/';
+ return Tesseract.createWorker('tha',1,{workerPath:C+'tesseract.js@5.1.1/dist/worker.min.js',corePath:C+'tesseract.js-core@5.1.1',langPath:C+'@tesseract.js-data/tha@1.0.0/4.0.0_best_int'})})().catch(e=>{thP=null;return null});return thP}
+function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+function nameVerdict(text){const c=String(text||'').replace(/\s+/g,''),T='แพรวขวัญ';let last=-1;
+ for(let i=0;i<c.length;i++)for(const L of [7,8,9]){if(i+L>c.length)continue;if(lev(c.substr(i,L),T)<=2){last=i;break}}
+ if(last<0)return'none';const after=c.slice(last+6);return /(นาย|นาง|น\.ส|นส\.|ด\.ช|ด\.ญ|MRS?\.?|MS\.?|MISS|บจก|บริษัท)/i.test(after)?'sender':'ok'}
+async function checkName(im,f){let v='err';try{const w=await Promise.race([thaiOCR(),new Promise(r=>setTimeout(()=>r(null),30000))]);if(w){const {data}=await w.recognize(shrink(im,1400));v=nameVerdict(data.text)}}catch(e){}
+ if(f!==slipFile)return;nameDone=true;nameOK=v==='ok'?true:v==='err'?null:false;
+ setCk(ckName,v==='ok'?'ok':v==='err'?'':'bad',v==='ok'?'ชื่อผู้รับคือ แพรวขวัญ ถูกต้องค่ะ ♡':v==='sender'?'ชื่อผู้รับในสลิปไม่ใช่ แพรวขวัญ แก้วงาม นะคะ ส่งสลิปนี้ไม่ได้':v==='none'?'ไม่เจอชื่อผู้รับ แพรวขวัญ ในสลิปนี้ ส่งไม่ได้ค่ะ ถ้าโอนถูกแล้ว ส่งสลิปทางไลน์ได้เลยนะคะ':'เช็กชื่อผู้รับอัตโนมัติไม่ได้ ร้านจะตรวจให้นะคะ');
+ if(v==='err')ckName.querySelector('i').style.animation='none'}
 // เทียบยอดในสลิปกับยอดที่ต้องโอน
 function recheck(){if(!ocrDone){return}const T=total();ocrRead=null;
  if(mode==='web'){if(!amts.length){setCk(ckAmt,'bad','ระบบอ่านยอดในสลิปไม่ได้ ร้านจะเช็กยอดให้อีกทีนะคะ');return}
-  const hit=amts.find(v=>Math.abs(v-T)<0.01);
-  if(hit!=null){ocrRead=hit;setCk(ckAmt,'ok','ยอดในสลิป '+baht(hit)+' บาท ตรงกับยอดที่ต้องโอนค่ะ ♡')}
-  else{ocrRead=amts[0];setCk(ckAmt,'bad','ยอดในสลิป ('+baht(amts[0])+'฿) ไม่ตรงกับยอดที่ต้องโอน '+baht(T)+'฿ นะคะ ส่งสลิปนี้ไม่ได้')}
+  const hit=amts.find(v=>Math.abs(v-T)<0.01),a=hit!=null?hit:amts[0];ocrRead=a;
+  if(hit!=null)setCk(ckAmt,'ok','ยอดในสลิป '+baht(a)+' บาท ตรงกับยอดที่ต้องโอนค่ะ ♡');
+  else if(a>T)setCk(ckAmt,'ok','ยอดในสลิป '+baht(a)+' บาท (เกินมา '+baht(a-T)+'฿) ส่งได้เลย ร้านจะตรวจให้นะคะ');
+  else setCk(ckAmt,'bad','ยอดในสลิป ('+baht(a)+'฿) น้อยกว่ายอดที่ต้องโอน '+baht(T)+'฿ นะคะ ส่งสลิปนี้ไม่ได้')
  }else{if(amts.length){const v=amts[0];ocrRead=v;fAmt.value=(v%1?v.toFixed(2):String(v));fAmt.classList.remove('bad');setCk(ckAmt,'ok','อ่านยอดได้ '+v.toFixed(2)+' บาท เช็กให้ตรงอีกทีนะคะ')}
   else setCk(ckAmt,'bad','อ่านยอดไม่เจอ พิมพ์ยอดเองได้เลยค่ะ')}}
 setTimeout(()=>{if('requestIdleCallback' in window)requestIdleCallback(()=>warmOCR());else warmOCR()},4000);
@@ -631,37 +675,58 @@ const CFG=window.CC_CONFIG||{};let sb=null;try{if(CFG.url&&CFG.key&&window.supab
 function toJpeg(file,max){return new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');const k=Math.min(1,max/Math.max(im.width,im.height));c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>res(b||file),'image/jpeg',.86)};im.onerror=()=>res(file);im.src=URL.createObjectURL(file)})}
 async function up(file,folder){const b=await toJpeg(file,1600);const path='sticker/'+folder+'/'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)+'.jpg';const {error}=await sb.storage.from('orders').upload(path,b,{contentType:'image/jpeg'});if(error)throw error;return path}
 slipForm.onsubmit=async(e)=>{e.preventDefault();let ok=true;
- [['fName',v=>v.trim()],['fAmt',v=>parseFloat(v)>0]].forEach(([id,t])=>{const el=document.getElementById(id);const g=t(el.value);el.classList.toggle('bad',!g);if(!g)ok=false});
+ [['fAmt',v=>parseFloat(v)>0]].forEach(([id,t])=>{const el=document.getElementById(id);const g=t(el.value);el.classList.toggle('bad',!g);if(!g)ok=false});
+ if(idMode==='txt'){const g=!!fName.value.trim();fName.classList.toggle('bad',!g);if(!g)ok=false}else if(!qrFile){qrPick.classList.add('bad');ok=false}
  if(!slipFile){drop.classList.add('bad');ok=false}
- if(!ok){sfx('no');toast('แนบสลิปและกรอกให้ครบนะคะ');return}
+ if(!ok){sfx('no');toast(idMode==='qr'&&!qrFile?'แนบรูป QR ไลน์ก่อนนะคะ':'แนบสลิปและกรอกให้ครบนะคะ');return}
  if(qrBad){sfx('no');drop.classList.add('bad');toast('รูปนี้ไม่ใช่สลิปโอนเงินนะคะ แนบสลิปที่เห็น QR มุมล่างได้เลยค่ะ');return}
- if(!ocrDone){toast('รอระบบเช็กยอดในสลิปแป๊บนึงนะคะ…');return}
- if(mode==='web'&&ocrRead!=null&&Math.abs(ocrRead-total())>=0.01){sfx('no');toast('ยอดในสลิปไม่ตรงกับยอดที่ต้องโอนค่ะ ทักไลน์ร้านได้เลยนะคะ');return}
+ if(!ocrDone||!nameDone){toast('รอระบบเช็กสลิปแป๊บนึงนะคะ…');return}
+ if(mode==='web'&&ocrRead!=null&&ocrRead<total()-0.001){sfx('no');toast('ยอดในสลิปน้อยกว่ายอดที่ต้องโอนค่ะ');return}
+ if(nameOK===false){sfx('no');toast('ชื่อผู้รับในสลิปต้องเป็น แพรวขวัญ แก้วงาม นะคะ');return}
  if(!sb){toast('ระบบยังไม่พร้อม ลองใหม่อีกครั้ง หรือส่งสลิปทาง LINE นะคะ');return}
  sendBtn.disabled=true;sendBtn.textContent='กำลังส่ง…';
  try{const slipPath=await up(slipFile,'slips');const picPaths=[];for(const f of pics)picPaths.push(await up(f,'pics'));
+  let qrPath=null;if(idMode==='qr'&&qrFile)qrPath=await up(qrFile,'qr');
+  const lineV=idMode==='qr'?(qrURL0||'QR ไลน์ (ดูรูปในหลังบ้าน)'):fName.value.trim();
   const {data,error}=mode==='web'
-   ?await sb.rpc('sl_place_order2',{p_line:fName.value.trim(),p_links:links.map(L=>({u:L.u,n:L.n,k:L.k,p:priceOf(L.k)})),p_pics:picPaths,p_pic_prices:pics.map(f=>priceOf(f.k)),p_amount:total(),p_slip:slipPath,p_ref:slipQR||null,p_ok:!!qrOK,p_read:ocrRead})
-   :await sb.rpc('sl_send_slip',{p_line:fName.value.trim(),p_amount:parseFloat(fAmt.value),p_slip:slipPath,p_ref:slipQR||null,p_ok:!!qrOK,p_read:ocrRead});
+   ?await sb.rpc('sl_place_order3',{p_line:lineV,p_line_qr:qrPath,p_links:links.map(L=>({u:L.u,n:L.n,k:L.k,auto:!!L.auto,coin:L.coin||null})),p_pics:picPaths,p_pic_keys:pics.map(f=>f.k),p_amount:ocrRead!=null&&ocrRead>total()?ocrRead:total(),p_slip:slipPath,p_ref:slipQR||null,p_ok:!!qrOK,p_read:ocrRead,p_name_ok:nameOK})
+   :await sb.rpc('sl_send_slip2',{p_line:lineV,p_line_qr:qrPath,p_amount:parseFloat(fAmt.value),p_slip:slipPath,p_ref:slipQR||null,p_ok:!!qrOK,p_read:ocrRead,p_name_ok:nameOK});
   if(error)throw error;
   code.textContent=data;slipForm.hidden=true;done.hidden=false;sfx('done');toast((links.length||pics.length)?'ส่งออเดอร์และสลิปแล้วค่ะ ♡':'ส่งสลิปแล้วค่ะ ♡');
   links=[];pics=[];drawLinks();drawThumbs();
- }catch(er){const m=String((er&&er.message)||er);sfx('no');toast(/amt_mismatch/.test(m)?'ยอดไม่ตรงกับราคาที่เลือกค่ะ เช็กอีกทีนะคะ':/bad_price|no_items/.test(m)?'เลือกราคาให้ครบทุกชุดก่อนนะคะ':/dup_slip/.test(m)?'สลิปนี้เคยส่งเข้ามาแล้วค่ะ ถ้าสงสัยทักไลน์ร้านได้เลยนะคะ':/bad_amount/.test(m)?'ยอดเงินดูไม่ถูกต้อง เช็กอีกทีนะคะ':'ส่งไม่สำเร็จ ลองใหม่อีกครั้ง หรือส่งทาง LINE ได้นะคะ')}
+ }catch(er){const m=String((er&&er.message)||er);sfx('no');toast(/amt_low|amt_mismatch/.test(m)?'ยอดโอนน้อยกว่ายอดที่ต้องโอนค่ะ':/bad_price|no_items/.test(m)?'เลือกราคาให้ครบทุกชุดก่อนนะคะ':/dup_slip/.test(m)?'สลิปนี้เคยส่งเข้ามาแล้วค่ะ ถ้าสงสัยทักไลน์ร้านได้เลยนะคะ':/bad_amount/.test(m)?'ยอดเงินดูไม่ถูกต้อง เช็กอีกทีนะคะ':'ส่งไม่สำเร็จ ลองใหม่อีกครั้ง หรือส่งทาง LINE ได้นะคะ')}
  finally{sendBtn.disabled=false;sendBtn.textContent='ส่งสลิปให้ร้านตรวจ'}};
-again.onclick=()=>{slipForm.reset();slipFile=null;amts=[];ocrDone=false;ocrRead=null;qrBad=false;drop.classList.remove('bad');prev.hidden=true;dropTxt.hidden=false;checks.hidden=true;done.hidden=true;slipForm.hidden=false;closeSheet()};
+again.onclick=()=>{slipForm.reset();slipFile=null;amts=[];ocrDone=false;ocrRead=null;qrBad=false;nameOK=null;nameDone=false;qrFile=null;qrURL0='';qrPrev.hidden=true;qrTxt.hidden=false;qrPick.className='qrpick';setIdMode('txt');drop.classList.remove('bad');prev.hidden=true;dropTxt.hidden=false;checks.hidden=true;done.hidden=true;slipForm.hidden=false;closeSheet()};
 
 // ---------- ลิงก์ชุดที่อยากได้: แตะแล้ววางทีเดียว ----------
 let links=[];
 function kind(u){u=u.toLowerCase();if(/melody|ringback|ringtone/.test(u))return'เมโลดี้';if(/theme/.test(u))return'ธีม';if(/emoji/.test(u))return'อิโมจิ';if(/sticker/.test(u))return'สติกเกอร์';return'ลิงก์'}
 function short(u){return u.replace(/^https?:\/\//,'').replace(/^www\./,'')}
 function drawLinks(){linkList.innerHTML='';links.forEach((L,i)=>{const li=document.createElement('li');li.className='lk';li.innerHTML='<span class="n">'+(i+1)+'</span><span class="ty">'+kind(L.u)+'</span><span class="tx"><span class="nm"></span><span class="u"></span></span><button class="x" type="button" aria-label="ลบลิงก์ที่ '+(i+1)+'">×</button>';li.querySelector('.nm').textContent=L.n;if(!L.n)li.querySelector('.nm').remove();li.querySelector('.u').textContent=short(L.u);li.querySelector('.x').onclick=()=>{sfx('del');li.classList.add('out');setTimeout(()=>{links.splice(i,1);drawLinks()},300)};
-  const prs=document.createElement('div');prs.className='prs';prs.setAttribute('role','group');prs.setAttribute('aria-label','ราคาของชุดที่ '+(i+1));
-  PRICES.forEach(P=>{const b=document.createElement('button');b.type='button';b.className='pc'+(L.k===P.k?' on':'');b.innerHTML=P.l+' <b>'+P.p+'฿</b>';b.setAttribute('aria-pressed',L.k===P.k);b.onclick=()=>{L.k=P.k;li.classList.remove('need');prs.querySelectorAll('.pc').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});sfx('add');updTotal()};prs.appendChild(b)});
+  const prs=document.createElement('div');prs.className='prs';
+  if(L.st==='load'){prs.innerHTML='<span class="pst"><i class="spin"></i>กำลังเช็กราคาจากร้าน LINE…</span>'}
+  else if(L.st==='auto'){const P=PRICES.find(x=>x.k===L.k);prs.innerHTML='<span class="pc on lock">✓ '+esc(P?P.l:'')+' <b>'+(P?P.p:'')+'฿</b></span><span class="pst">ราคาจากร้าน LINE</span>'}
+  else if(L.st==='nocoin'){prs.innerHTML='<span class="pst bad">ชุดนี้ '+L.coin+' coin ยังไม่มีราคาในเว็บ ทักไลน์ร้านได้เลยนะคะ</span>'}
+  else{prs.setAttribute('role','group');prs.setAttribute('aria-label','ราคาของชุดที่ '+(i+1));if(!L.k){const h=document.createElement('span');h.className='pst';h.textContent=L.mel?'เลือกราคาเมโลดี้':'หาราคาไม่เจอ เลือกจำนวนเหรียญตามหน้าร้านนะคะ';prs.appendChild(h)}
+   PRICES.filter(P=>L.mel?P.mel:!P.mel).forEach(P=>{const b=document.createElement('button');b.type='button';b.className='pc'+(L.k===P.k?' on':'');b.innerHTML=esc(P.l)+' <b>'+P.p+'฿</b>';b.setAttribute('aria-pressed',L.k===P.k);b.onclick=()=>{L.k=P.k;L.auto=false;li.classList.remove('need');prs.querySelectorAll('.pc').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});sfx('add');updTotal()};prs.appendChild(b)})}
   li.appendChild(prs);linkList.appendChild(li)});updTotal();
  pzT.textContent=links.length?'แตะแล้วกด “วาง” เพิ่มได้อีก ('+links.length+' ชุด)':'แตะแล้วกด “วาง” ได้เลย'}
 // แยกลิงก์ + ชื่อชุด จากข้อความที่ LINE คัดลอกมา เช่น "[ชื่อชุด] https://line.me/S/sticker/..."
 function parse(text){const out=[];const re=/https?:\/\/[^\s"'<>\]\[)]+/g;let m,last=0;while((m=re.exec(text))){const before=text.slice(last,m.index);let n=(before.match(/\[([^\]]+)\]?[^\[]*$/)||[])[1]||before.replace(/https?:\/\/\S+/g,'').trim();n=n.replace(/^[\s\-–:|•]+|[\s\-–:|•]+$/g,'').slice(0,60);out.push({u:m[0].replace(/[.,]+$/,''),n});last=re.lastIndex}return out}
-function addFrom(text){const f=parse(text);let n=0;f.forEach(L=>{if(!links.some(x=>x.u===L.u)&&links.length<20){L.k=/melody|ringback|ringtone/i.test(L.u)?'mel':'';links.push(L);n++}});if(n)drawLinks();return{found:f.length,n}}
+const esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// แยกชนิดสินค้าและรหัสจากลิงก์ LINE
+function lineItem(u){let m;if(/melody|ringback|ringtone/i.test(u))return{t:'mel'};
+ if((m=u.match(/(?:\/S\/sticker\/|stickershop\/product\/)(\d+)/i)))return{t:'sticker',id:m[1]};
+ if((m=u.match(/emoji[^?#]*[?&]id=([0-9a-f]{24})/i)||u.match(/emojishop\/product\/([0-9a-f]{24})/i)))return{t:'emoji',id:m[1].toLowerCase()};
+ if((m=u.match(/theme[^?#]*[?&]id=([0-9a-f-]{36})/i)||u.match(/themeshop\/product\/([0-9a-f-]{36})/i)))return{t:'theme',id:m[1].toLowerCase()};return{t:'?'}}
+async function detect(L){const it=lineItem(L.u);if(it.t==='mel'){L.mel=1;const P=PRICES.filter(x=>x.mel);if(P.length===1){L.k=P[0].k;L.auto=true;L.st='auto'}else L.st='';drawLinks();return}
+ L.st='load';let coin=null,title='';
+ try{if(it.t==='sticker'){const r=await fetch('https://stickershop.line-scdn.net/stickershop/v1/product/'+it.id+'/LINEStorePC/productInfo.meta');const j=await r.json();const p=(j.price||[]).find(x=>x.currency==='NLC');coin=p?Math.round(p.price):null;title=(j.title&&(j.title.th||j.title.en))||''}
+  else if((it.t==='emoji'||it.t==='theme')&&sb){const {data}=await sb.rpc('sl_line_tier',{p_kind:it.t,p_id:it.id});if(data&&data.coin)coin=data.coin}}catch(e){}
+ if(!links.includes(L))return;if(title&&!L.n)L.n=title.slice(0,60);L.coin=coin;
+ const P=coin&&byCoin(coin);if(P){L.k=P.k;L.auto=true;L.st='auto'}else if(coin){L.k='';L.st='nocoin'}else{L.k='';L.st=''}
+ drawLinks()}
+function addFrom(text){const f=parse(text);let n=0;const nw=[];f.forEach(L=>{if(!links.some(x=>x.u===L.u)&&links.length<20){L.k='';links.push(L);nw.push(L);n++}});nw.forEach(detect);if(n)drawLinks();return{found:f.length,n}}
 function takeInput(){const v=fLinkIn.value;if(!v.trim())return;fLinkIn.value='';const r=addFrom(v);fLinkIn.blur();
  if(r.n){sfx('add');toast('เพิ่มลิงก์แล้ว '+r.n+' ชุด ♡');const z=pasteZone.getBoundingClientRect();burst(z.left+34,z.top+30,['#BABF94','#E9D3AE','#C98B7A'])}
  else{sfx('no');pasteZone.classList.remove('wiggle');void pasteZone.offsetWidth;pasteZone.classList.add('wiggle');toast(r.found?'ลิงก์นี้เพิ่มไปแล้วค่ะ':'ไม่เจอลิงก์ค่ะ ลองคัดลอกลิงก์ชุดมาก่อนนะคะ')}}
@@ -681,6 +746,27 @@ document.addEventListener('animationend',e=>{if(e.animationName==='tapfx2')e.tar
 function drawSnd(){sndBtn.classList.toggle('off',!soundOn);sndBtn.setAttribute('aria-label',soundOn?'ปิดเสียง':'เปิดเสียง');document.getElementById('sndWave').style.display=soundOn?'':'none'}
 sndBtn.onclick=()=>{soundOn=!soundOn;try{localStorage.setItem('cc_snd',soundOn?'on':'off')}catch(e){}drawSnd();if(soundOn)sfx('tap');toast(soundOn?'เปิดเสียงแล้วค่ะ ♪':'ปิดเสียงแล้วค่ะ')};drawSnd();
 
+// ---------- แจ้งบัญชีไลน์: พิมพ์ไอดี หรือ แนบ QR ----------
+let idMode='txt',qrFile=null,qrURL0='';
+function setIdMode(m){idMode=m;idSeg.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.id===m);b.setAttribute('aria-pressed',b.dataset.id===m)});fName.hidden=m!=='txt';qrPick.hidden=m!=='qr'}
+idSeg.onclick=e=>{const b=e.target.closest('[data-id]');if(b)setIdMode(b.dataset.id)};
+fQR.onchange=async()=>{const f=fQR.files[0];if(!f)return;qrFile=f;qrURL0='';const url=URL.createObjectURL(f);qrPrev.src=url;qrPrev.hidden=false;qrPick.classList.remove('bad','ok');qrTxt.innerHTML='<b>กำลังอ่าน QR…</b>';
+ const im=await readImg(url);await load('https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js',()=>window.jsQR);let t=null;
+ try{const c=document.createElement('canvas');const sc=Math.min(1,1200/Math.max(im.width,im.height));c.width=im.width*sc;c.height=im.height*sc;const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);const q=window.jsQR&&jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height);t=q?q.data:null}catch(e){}
+ if(t&&/line\.me\/(R\/)?ti\/p\//i.test(t)){qrURL0=t.slice(0,200);qrPick.classList.add('ok');qrTxt.innerHTML='<b>อ่าน QR ไลน์ได้แล้วค่ะ ✓</b><small>แตะเพื่อเปลี่ยนรูป</small>';sfx('add')}
+ else{qrTxt.innerHTML='<b>แนบรูปแล้วค่ะ</b><small>'+(t?'QR นี้ไม่ใช่ QR เพิ่มเพื่อนไลน์ แต่ร้านจะเปิดดูให้นะคะ':'อ่าน QR ไม่ชัด ร้านจะเปิดดูรูปให้นะคะ')+'</small>'}};
+// ---------- ราคาจากหลังบ้าน ----------
+const NOTE='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F241C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle></svg>';
+const CHERRY='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3c-1 4-4 7-7 10M13 3c2 4 4 6 6 8" stroke="#5B6434" stroke-width="1.6" fill="none" stroke-linecap="round"></path><path d="M13 3c2.5-2 5.5-2 7.5-.5C18 4 15.5 4 13 3z" fill="#BABF94" stroke="#5B6434" stroke-width="1"></path><circle cx="6.5" cy="16" r="4.6" fill="#C47A68" stroke="#7A4A3C" stroke-width="1.2"></circle><circle cx="17" cy="14.5" r="4.6" fill="#C47A68" stroke="#7A4A3C" stroke-width="1.2"></circle><circle cx="5" cy="14.5" r="1.1" fill="#fff" opacity=".7"></circle><circle cx="15.5" cy="13" r="1.1" fill="#fff" opacity=".7"></circle></svg>';
+function drawTags(){const bgs=['#FFF8EC','#BABF94','#A98B76','#BFA28C','#FFF8EC','#BABF94'],rs=[-3,2,-1.5,2.5,-2,1.5];const rows=[];for(let i=0;i<PRICES.length;i+=3)rows.push(PRICES.slice(i,i+3));
+ priceArea.innerHTML=rows.map((row,ri)=>{const w=row.length<3?' style="width:'+(row.length*33)+'%;margin:0 auto"':'';return '<div class="rail tape"'+(ri?' style="margin-top:18px;width:'+(row.length<3?row.length*33:100)+'%;background-color:'+(ri%2?'#BABF94':'#E5BF89')+'"':'')+'></div><div class="hangrow"'+w+'>'+row.map((P,i)=>{const n=ri*3+i;return '<div class="hang" style="--d:'+(n*0.4)+'s"><span class="str"></span><button class="tag" style="--r:'+rs[n%6]+'deg;background:'+bgs[n%6]+'" data-p="'+P.p+'฿" data-l="'+esc(P.l)+'"><span class="hole"></span><b>'+P.p+'฿</b>'+(P.was?'<s>'+P.was+'฿</s>':'')+'<small>'+(P.mel?NOTE:CHERRY)+esc(P.l)+'</small></button></div>'}).join('')+'</div>'}).join('');
+ priceArea.querySelectorAll('.tag').forEach(el=>el.onclick=()=>{el.classList.remove('swing');void el.offsetWidth;el.classList.add('swing');const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,['#BABF94','#E9D3AE','#C98B7A','#A98B76']);toast(el.dataset.l+' = '+el.dataset.p+' ค่ะ')})}
+async function loadPrices(){if(!sb)return;try{const [{data:p},{data:st}]=await Promise.all([sb.from('sl_prices').select('*').eq('active',true).order('sort'),sb.from('sl_settings').select('*')]);
+ if(p&&p.length){PRICES=p.map(x=>({k:x.k,l:x.kind==='melody'?x.label:x.label,coin:x.coin,p:Number(x.baht),was:x.was?Number(x.was):null,mel:x.kind==='melody'?1:0}));drawTags();drawLinks();drawThumbs()}
+ const pr=(st||[]).find(x=>x.k==='promo');promo.hidden=!(pr&&pr.v);if(pr&&pr.v)promo.textContent=pr.v}catch(e){}}
+loadPrices();
+// ปุ่มกลับหลังบ้าน (เห็นเฉพาะเครื่องที่ล็อกอินหลังบ้านไว้)
+if(sb)sb.auth.getSession().then(({data})=>{if(data&&data.session)backAdm.hidden=false}).catch(()=>{});
 // QR พร้อมเพย์ (สร้างจากข้อมูลใน QR เดิมของร้าน)
 try{const q=qrcode(0,'M');q.addData('00020101021129390016A000000677010111031500499925823469853037645802TH6304C809');q.make();document.querySelectorAll('#qrImg').forEach(i=>i.src=q.createDataURL(8,16))}catch(e){}
 </script>
