@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>stickerlinecherryclub · สติกเกอร์ ธีม อิโมจิ เมโลดี้ไลน์</title>
+<meta name="theme-color" content="#F3E4C9">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500;600&display=swap">
+<style>
+html{scroll-behavior:smooth;background:#F3E4C9}
+body{margin:0;-webkit-tap-highlight-color:transparent}
+a{color:#5B4636}
+.grid{background-image:linear-gradient(rgba(169,139,118,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(169,139,118,.14) 1px,transparent 1px);background-size:22px 22px}
+.tape{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.38) 0 6px,transparent 6px 12px)}
+button{font-family:Mitr,sans-serif;cursor:pointer}
+.page [id]{scroll-margin-top:16px}
+.stk{cursor:pointer;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.stk.pop{transform:scale(1.35) rotate(25deg)!important}
+#logo{transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+#logo.spin{transform:rotate(355deg) scale(1.06)!important}
+.pill{transition:transform .2s ease, box-shadow .2s ease}
+.pill:hover{transform:rotate(0deg) translateY(-3px)!important}
+.pill:active{transform:rotate(var(--r)) scale(.97)!important}
+.nav{transition:transform .15s ease, background .2s}
+.nav:active{transform:scale(.92)}
+.tag{width:calc((100% - 24px) / 3);box-sizing:border-box;position:relative;border:4px solid #fff;border-radius:16px;padding:16px 6px 10px;text-align:center;box-shadow:0 5px 12px rgba(120,95,78,.15);transform:rotate(var(--r));color:#2F241C;font-family:Mitr,sans-serif;transform-origin:50% 8px}
+.tag .hole{position:absolute;left:50%;top:6px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#F3E4C9}
+.tag b{display:block;font-size:22px;font-weight:600;line-height:1.1}
+.tag small{display:block;font-size:12px;margin-top:2px;color:#3E2F25}
+.tag.swing{animation:swing .9s ease}
+@keyframes swing{0%{transform:rotate(var(--r))}20%{transform:rotate(14deg)}40%{transform:rotate(-10deg)}60%{transform:rotate(6deg)}80%{transform:rotate(-3deg)}100%{transform:rotate(var(--r))}}
+#copyBtn,#saveBtn{transition:transform .12s}
+#copyBtn:active,#saveBtn:active{transform:scale(.95)}
+.toast{z-index:40!important;position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:#5B4636;color:#FFF8EC;font-family:Mitr,sans-serif;padding:11px 20px;border-radius:999px;font-size:14px;transition:.25s;pointer-events:none;z-index:20;box-shadow:0 8px 20px rgba(0,0,0,.18);white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.fly{position:fixed;pointer-events:none;z-index:15;font-size:0;animation:fly 1.2s ease-out forwards}
+@keyframes fly{from{transform:translate(0,0) scale(.6) rotate(0);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(var(--rot));opacity:0}}
+.slipcard{background:#FFF8EC;border-radius:24px;padding:18px;box-shadow:0 8px 20px rgba(120,95,78,.14);font-family:Mitr,sans-serif;color:#33261D}
+.fl{display:block;font-size:14px;font-weight:500;color:#5B4636;margin:12px 2px 6px}
+.fl:first-child{margin-top:0}
+.fi{width:100%;box-sizing:border-box;font-family:inherit;font-size:16px;color:#33261D;background:#fff;border:2px solid #E9DBBE;border-radius:16px;padding:12px 14px;outline:none;resize:none;transition:border-color .2s}
+.fi:focus{border-color:#BABF94}
+.fi.bad{border-color:#C98B7A}
+.drop{display:flex;align-items:center;justify-content:center;min-height:150px;border-radius:18px;background:#F3E4C9;color:#5B4636;cursor:pointer;overflow:hidden;position:relative;border:2px solid #E9DBBE}
+.drop.bad{border-color:#C98B7A}
+#dropTxt{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+#dropTxt[hidden],#slipPrev[hidden],.chk[hidden]{display:none}
+#dropTxt b{font-weight:500;font-size:15px}
+#dropTxt small{font-size:12.5px;color:#6A5546}
+#slipPrev{max-width:100%;max-height:320px;display:block;border-radius:12px;margin:10px}
+.chk{margin-top:10px;font-size:13.5px;border-radius:14px;padding:9px 12px;background:#EEF0DF;color:#3E4A22}
+.chk.warn{background:#F6E3D8;color:#6B3A26}
+.send{width:100%;min-height:50px;margin-top:16px;border:0;border-radius:999px;background:#A98B76;color:#2F241C;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;box-shadow:0 5px 0 #8E7260}
+.send:active{transform:translateY(3px);box-shadow:0 2px 0 #8E7260}
+.send:disabled{opacity:.6}
+.ghost{width:100%;min-height:46px;margin-top:10px;border:0;background:transparent;color:#5B4636;font-family:inherit;font-size:14.5px;text-decoration:underline;cursor:pointer}
+.tbtn{min-height:48px;padding:0 16px;border-radius:999px;border:0;font-family:Mitr,sans-serif;font-size:15px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:transform .12s}
+.tbtn:active{transform:scale(.96)}
+.sheet-bg{position:fixed;inset:0;background:rgba(51,38,29,.45);z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.sheet-bg[hidden]{display:none}
+.sheet{width:100%;max-width:430px;max-height:92vh;overflow-y:auto;box-sizing:border-box;background:#FFF8EC;border-radius:28px 28px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));font-family:Mitr,sans-serif;color:#33261D;animation:up .3s cubic-bezier(.2,.9,.3,1)}
+@keyframes up{from{transform:translateY(60px);opacity:.4}to{transform:none;opacity:1}}
+.grab{width:44px;height:5px;border-radius:5px;background:#DCC7A8;margin:2px auto 12px}
+.xbtn{width:44px;height:44px;border-radius:50%;border:0;background:#F3E4C9;color:#5B4636;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.alt{margin:12px 0 14px;font-size:13.5px;background:#EEF0DF;color:#3E4A22;border-radius:14px;padding:10px 12px;line-height:1.5}
+.alt a{color:#3E4A22;font-weight:500}
+.checks{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.checks[hidden]{display:none}
+.ck{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.45;border-radius:12px;padding:8px 10px;background:#F3E4C9;color:#5B4636}
+.ck i{width:18px;height:18px;border-radius:50%;flex-shrink:0;margin-top:1px;border:2.5px solid #BFA28C;border-top-color:transparent;animation:spin .8s linear infinite}
+.ck.ok{background:#EEF0DF;color:#3E4A22}.ck.ok i{animation:none;border:0;background:#BABF94 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' stroke='%232F241C' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.ck.bad{background:#F6E3D8;color:#6B3A26}.ck.bad i{animation:none;border:0;background:#C98B7A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 7v6M12 17h.01' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bchip{display:inline-flex;align-items:center;gap:4px;font-size:13.5px;color:#5B4636;background:#F3E4C9;padding:5px 14px;border-radius:999px}
+.bchip b{font-weight:600}
+.bchip.dark{background:rgba(255,248,236,.55);color:#2F241C}
+.ribbon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-2deg);display:flex;align-items:center;gap:10px;background:#BABF94;color:#2F241C;padding:7px 22px;white-space:nowrap;box-shadow:0 4px 10px rgba(80,60,45,.18);clip-path:polygon(0 0,100% 0,calc(100% - 10px) 50%,100% 100%,0 100%,10px 50%);z-index:2}
+.ribbon small{display:block;font-size:11px;line-height:1.2;text-align:center;color:#3E4A22}
+.ribbon b{display:block;font-size:16px;font-weight:600;line-height:1.3;text-align:center}
+.ribbon span{font-size:14px;color:#FFF8EC}
+.webbox{margin-top:16px;text-align:left;background:#F8EEDB;border-radius:18px;padding:14px}
+.num{width:26px;height:26px;border-radius:50%;background:#BABF94;color:#2F241C;font-weight:600;font-size:13.5px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.thumbs:empty{display:none}
+.thumbs div{position:relative;width:62px;height:62px;border-radius:12px;overflow:hidden;border:2px solid #fff;box-shadow:0 2px 6px rgba(80,60,45,.15)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs button{position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(51,38,29,.7);color:#fff;font-size:13px;line-height:1;cursor:pointer;padding:0}
+.addimg{margin-top:10px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:999px;background:#FFF8EC;color:#5B4636;font-size:14.5px;font-weight:500;cursor:pointer;border:2px solid #E9DBBE}
+.way{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 8px 16px;border:5px solid #fff;border-radius:24px;color:#2F241C;font-family:Mitr,sans-serif;cursor:pointer;box-shadow:0 6px 14px rgba(120,95,78,.18);transform:rotate(var(--r));transition:transform .2s}
+.way:active{transform:rotate(0) scale(.96)}
+.way b{font-size:17px;font-weight:600;margin-top:4px}
+.way small{font-size:12.5px;color:#3E2F25}
+.sh{margin:0;font-size:21px;font-weight:600;color:#5B4636}
+.steps{list-style:none;margin:16px 0 18px;padding:0;display:flex;flex-direction:column;gap:12px}
+.steps li{display:flex;gap:12px;align-items:flex-start;background:#F8EEDB;border-radius:16px;padding:12px}
+.steps b{display:block;font-size:15.5px;font-weight:500}
+.steps small{display:block;font-size:13px;color:#6A5546;margin-top:2px}
+.flash{animation:flash 1.4s ease}
+@keyframes flash{0%,100%{box-shadow:0 0 0 0 rgba(186,191,148,0)}30%{box-shadow:0 0 0 6px rgba(186,191,148,.8)}}
+.paysheet{position:relative;background:#FFF8EC;border-radius:26px;padding:24px 16px 18px;box-shadow:0 10px 24px rgba(120,95,78,.16)}
+.paystk{border:5px solid #fff;border-radius:22px;padding:16px;text-align:center;box-shadow:0 6px 14px rgba(120,95,78,.16);transform:rotate(var(--r))}
+.nametape{position:relative;z-index:2;margin:16px auto 0;width:max-content;max-width:94%;display:flex;align-items:center;gap:10px;background-color:#BABF94;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.25) 0 6px,transparent 6px 12px);color:#2F241C;padding:7px 20px;transform:rotate(-2.5deg);box-shadow:0 3px 8px rgba(80,60,45,.15);clip-path:polygon(0 0,100% 0,calc(100% - 8px) 50%,100% 100%,0 100%,8px 50%)}
+.nametape small{display:block;font-size:11px;line-height:1.2;text-align:center;color:#34401A}
+.nametape b{display:block;font-size:16px;font-weight:600;line-height:1.3;text-align:center}
+.nametape span{color:#FFF8EC;font-size:14px}
+.webcard{background:#FFF8EC;border-radius:24px;padding:16px;box-shadow:0 8px 20px rgba(120,95,78,.14)}
+.wstep{padding:4px 0 16px;margin-bottom:14px;border-bottom:2px solid #F1E4CB}
+.wh{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;color:#5B4636;margin-bottom:10px}
+.coins{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 10px}
+.coinbox{width:calc((100% - 20px) / 3);background:none;border:0;padding:6px 0 0;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;font-family:Mitr,sans-serif;animation:bob 3.2s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.coin{position:relative;width:92px;height:92px;border-radius:50%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+.coinbox.flip .coin{transform:rotateY(180deg)}
+.cf,.cb{position:absolute;inset:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),transparent 40%),var(--bg);border:5px solid #fff;box-shadow:inset 0 0 0 4px var(--rim),0 6px 14px rgba(120,95,78,.22);color:#2F241C}
+.cb{transform:rotateY(180deg)}
+.cf b,.cb b{font-size:26px;font-weight:600;line-height:1}
+.cf small,.cb small{font-size:12px;margin-top:2px;color:#3E2F25}
+.ptag{position:relative;background:#FFF8EC;color:#2F241C;font-size:15px;font-weight:600;padding:3px 14px;border-radius:999px;box-shadow:0 3px 8px rgba(120,95,78,.15)}
+.ptag::before{content:"";position:absolute;left:50%;top:-8px;width:2px;height:8px;margin-left:-1px;background:#CDB89C}
+.spark{position:fixed;pointer-events:none;z-index:25;width:10px;height:10px;border-radius:50%;animation:fly .8s ease-out forwards}
+.acc{text-align:center}
+.tiles{display:flex;justify-content:center;align-items:center;gap:2px;flex-wrap:nowrap;margin:12px auto 0;background:none;border:0;padding:0;cursor:pointer;font-family:Mitr,sans-serif}
+.dg{display:inline-flex;align-items:center;justify-content:center;width:21px;height:34px;border-radius:8px;background:#FFFCF5;border:2px solid #fff;box-shadow:0 3px 8px rgba(120,95,78,.18);font-size:18px;font-weight:600;color:#2F241C}
+.dg:nth-child(3n+1){background:#F1E3C8;transform:rotate(-4deg)}
+.dg:nth-child(3n+2){transform:rotate(3deg)}
+.dg:nth-child(3n){background:#E3E6CC;transform:rotate(-2deg)}
+.dash{font-size:18px;font-weight:600;color:#A98B76;margin:0 1px}
+.tiles.wave .dg{animation:hop .5s ease both}
+@keyframes hop{40%{translate:0 -9px}}
+.polaroid{position:relative;width:216px;margin:26px auto 0;background:#fff;padding:12px 12px 10px;border-radius:10px;box-shadow:0 10px 22px rgba(120,95,78,.2);transform:rotate(-2.5deg)}
+.pcap{margin-top:8px;font-size:13px;color:#5B4636;text-align:center}
+.pcap b{font-weight:600}
+.rail{max-width:620px;height:14px;border-radius:3px;background-color:#E5BF89;width:100%;margin:10px auto 0;transform:rotate(-.6deg);box-shadow:0 2px 5px rgba(120,95,78,.15)}
+.hangrow{display:flex;justify-content:center;gap:12px}
+.hang{flex:1;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:sway 3.6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.str{width:2px;height:16px;background:#BFA28C;border-radius:2px}
+.hang .tag{width:100%}
+.tag small{display:flex!important;align-items:center;justify-content:center;gap:4px}
+.peel{position:relative;overflow:hidden}
+.peel::after{content:"";position:absolute;right:-1px;bottom:-1px;width:26px;height:26px;background:linear-gradient(135deg,rgba(255,255,255,0) 50%,#F3E4C9 50%);border-top-left-radius:8px;box-shadow:-2px -2px 4px rgba(80,60,45,.12);transition:width .25s,height .25s}
+.peel:hover::after,.peel:active::after{width:40px;height:40px}
+#accNum.pop{animation:popn .5s ease}
+@keyframes popn{40%{transform:scale(1.1)}}
+/* Q2 envelope */
+.env{display:block;position:relative;width:100%;max-width:260px;height:250px;margin:6px auto 0;border:0;background:none;padding:0;overflow:hidden;transition:height .6s}
+.env .card{position:absolute;left:24px;right:24px;top:70px;background:#fff;border-radius:12px;padding:10px;box-shadow:0 4px 10px rgba(120,95,78,.15);transition:transform .7s cubic-bezier(.3,1.2,.4,1);z-index:1}
+.env .card img{width:100%;display:block}
+.env.open .card{transform:translateY(-150px)}
+.env .pocket{position:absolute;left:0;right:0;bottom:0;height:150px;background:#BFA28C;border-radius:8px 8px 18px 18px;z-index:2;clip-path:polygon(0 0,50% 45%,100% 0,100% 100%,0 100%);box-shadow:0 8px 16px rgba(120,95,78,.2)}
+.env .back{position:absolute;left:0;right:0;bottom:0;height:150px;background:#A98B76;border-radius:8px 8px 18px 18px;z-index:0}
+.env .seal{position:absolute;left:50%;bottom:62px;width:44px;margin-left:-22px;z-index:3;transition:opacity .3s}
+.env.open .seal{opacity:0}
+.env .txt{position:absolute;left:0;right:0;bottom:18px;z-index:3;font-size:13.5px;font-weight:500;color:#2F241C;font-family:Mitr,sans-serif}
+.env.open{height:400px}
+.env.open .card{top:220px}
+.env.open .pocket,.env.open .back{height:150px}
+
+#accNo i{font-style:normal;display:inline-block}
+#accNum.hop #accNo i{animation:hop2 .5s ease both}
+@keyframes hop2{40%{transform:translateY(-10px)}}
+.tearbtn{position:relative;display:block;width:100%;height:50px;margin-top:12px;border:0;padding:0;background:none;cursor:pointer;font-family:Mitr,sans-serif}
+.tearbtn .under{position:absolute;inset:3px 6px;border-radius:999px;background:#BABF94;color:#2F241C;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.tpc{position:absolute;inset:0;transition:transform .55s cubic-bezier(.4,.1,.6,1),opacity .55s}
+.tpc .in{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px;font-weight:500;color:#33261D;background-color:#FFF8EC;background-image:repeating-linear-gradient(45deg,rgba(229,191,137,.28) 0 7px,transparent 7px 14px);border-radius:6px;box-shadow:0 3px 8px rgba(80,60,45,.12)}
+.tpc.l{clip-path:polygon(0 0,52% 0,49% 12%,53% 25%,48% 38%,52% 50%,47% 63%,52% 75%,48% 88%,51% 100%,0 100%)}
+.tpc.r{clip-path:polygon(52% 0,100% 0,100% 100%,51% 100%,48% 88%,52% 75%,47% 63%,52% 50%,48% 38%,53% 25%,49% 12%)}
+.tpc .in{-webkit-mask:radial-gradient(circle 4px at 0 50%,transparent 98%,#000) left/51% 12px repeat-y,radial-gradient(circle 4px at 100% 50%,transparent 98%,#000) right/51% 12px repeat-y;mask:radial-gradient(circle 4px at 0 50%,transparent 98%,#000) left/51% 12px repeat-y,radial-gradient(circle 4px at 100% 50%,transparent 98%,#000) right/51% 12px repeat-y}
+.tearbtn .tpc:not(.x){rotate:-1deg}
+.tearbtn.torn .tpc.l{transform:translate(-26px,18px) rotate(-10deg);opacity:0}
+.tearbtn.torn .tpc.r{transform:translate(26px,22px) rotate(9deg);opacity:0}
+.peelbtn{position:relative;display:block;width:100%;height:48px;margin-top:12px;border:0;padding:0;background:none;cursor:pointer;font-family:Mitr,sans-serif;perspective:600px}
+.peelbtn .under{position:absolute;inset:0;border-radius:999px;background:#BABF94;color:#2F241C;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 2px 6px rgba(60,70,30,.18)}
+.peelbtn .cover{position:absolute;inset:0;border-radius:999px;background:#FFF8EC;color:#33261D;font-size:15px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 3px 8px rgba(80,60,45,.12);clip-path:inset(0 0 0 0 round 999px);transition:clip-path .75s cubic-bezier(.55,.05,.45,1)}
+.peelbtn.peeled .cover{clip-path:inset(0 100% 0 0 round 999px)}
+.peelbtn .flap{position:absolute;top:2px;bottom:2px;right:0;width:34px;z-index:2;opacity:0;border-radius:8px 24px 24px 8px;background:linear-gradient(90deg,#E9DBBE,#FFF8EC 60%,#F3E8D3);box-shadow:-4px 4px 10px rgba(80,60,45,.25);transform-origin:0 50%;pointer-events:none}
+.peelbtn.peeled .flap{animation:flap .75s cubic-bezier(.55,.05,.45,1) forwards}
+@keyframes flap{0%{right:0;opacity:1;transform:rotateY(0) rotate(0)}85%{opacity:1}100%{right:calc(100% - 34px);opacity:0;transform:translateY(-10px) rotate(-14deg)}}
+.peelbtn:active{transform:scale(.98)}
+.links{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:8px}
+.links:empty{display:none}
+.lk{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:8px 8px 8px 8px;box-shadow:0 3px 10px rgba(120,95,78,.13);border:2px solid #F1E4CB;animation:lkin .5s cubic-bezier(.3,1.5,.5,1) both;transform-origin:20% 50%}
+.lk:nth-child(odd){rotate:-.6deg}.lk:nth-child(even){rotate:.6deg}
+@keyframes lkin{from{transform:translateY(-14px) scale(.6) rotate(-8deg);opacity:0}}
+.lk.out{animation:lkout .35s ease forwards}
+@keyframes lkout{to{transform:translateX(60px) rotate(10deg);opacity:0}}
+.lk .n{width:28px;height:28px;border-radius:50%;background:#A98B76;color:#fff;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:2px solid #fff;box-shadow:0 2px 5px rgba(80,60,45,.2)}
+.lk .ty{font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;background:#EEF0DF;color:#3E4A22;flex-shrink:0}
+.lk .u{flex:1;min-width:0;font-size:13px;color:#5B4636;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lk .x{width:32px;height:32px;border-radius:50%;border:0;background:#F3E4C9;color:#5B4636;font-size:16px;cursor:pointer;flex-shrink:0}
+.pastebtn{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:12px 16px;min-height:60px;border-radius:20px;border:0;background:#F3E4C9;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.35) 0 8px,transparent 8px 16px);color:#5B4636;font-family:Mitr,sans-serif;cursor:pointer;transition:transform .15s}
+.pastebtn:active{transform:scale(.97)}
+.pastebtn svg{flex-shrink:0;width:38px;height:38px;padding:8px;box-sizing:border-box;border-radius:50%;background:#fff;color:#A98B76;box-shadow:0 2px 6px rgba(120,95,78,.15)}
+.pastebtn b{display:block;font-size:15.5px;font-weight:600}
+.pastebtn small{display:block;font-size:12.5px;color:#6A5546;line-height:1.35}
+.pastebtn.wiggle{animation:wig .45s ease}
+@keyframes wig{25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
+.manual{display:flex;gap:8px;margin-top:10px}
+.manual[hidden]{display:none}
+.manual .fi{flex:1}
+.manual button{border:0;border-radius:14px;background:#A98B76;color:#2F241C;font-family:Mitr,sans-serif;font-weight:600;font-size:15px;padding:0 16px;min-height:48px;cursor:pointer}
+.typelink{display:block;margin:6px auto 0;border:0;background:none;color:#6A5546;font-family:Mitr,sans-serif;font-size:13px;text-decoration:underline;min-height:36px;cursor:pointer}
+.pastezone{position:relative;width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:12px 16px;min-height:62px;box-sizing:border-box;border-radius:20px;background:#F3E4C9;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.35) 0 8px,transparent 8px 16px);color:#5B4636;font-family:Mitr,sans-serif;cursor:pointer;transition:transform .15s,box-shadow .2s}
+.pastezone:focus-within{box-shadow:0 0 0 3px #BABF94}
+.pastezone svg{flex-shrink:0;width:38px;height:38px;padding:8px;box-sizing:border-box;border-radius:50%;background:#fff;color:#A98B76;box-shadow:0 2px 6px rgba(120,95,78,.15)}
+.pastezone b{display:block;font-size:15.5px;font-weight:600}
+.pastezone small{display:block;font-size:12.5px;color:#6A5546;line-height:1.35}
+.pastezone textarea{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;resize:none;font-size:16px;cursor:pointer;caret-color:transparent}
+.pastezone.wiggle{animation:wig .45s ease}
+.lk .nm{display:block;font-size:13.5px;font-weight:600;color:#33261D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lk .tx{flex:1;min-width:0}
+.lk .tx .u{display:block}
+/* แตะแล้วเด้ง + วงน้ำ */
+.tapfx{animation:tapfx .32s cubic-bezier(.3,1.6,.5,1)}
+@keyframes tapfx{40%{scale:.94}100%{scale:1}}
+.rip{position:fixed;pointer-events:none;z-index:50;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2.5px solid #BABF94;animation:rip .5s ease-out forwards}
+@keyframes rip{to{transform:scale(4.5);opacity:0}}
+.snd{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;width:46px;height:46px;border-radius:50%;border:4px solid #fff;background:#BABF94;color:#2F241C;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(120,95,78,.25);cursor:pointer}
+.snd.off{background:#E9DBBE}
+.thumbs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.thumbs:empty{display:none!important}
+.thumbs div{position:relative;width:auto!important;height:auto!important;aspect-ratio:3/4;border-radius:14px!important;overflow:hidden;border:3px solid #fff!important;box-shadow:0 4px 10px rgba(80,60,45,.16)!important;cursor:zoom-in;animation:lkin .5s cubic-bezier(.3,1.5,.5,1) both}
+.thumbs div:nth-child(odd){rotate:-1.5deg}.thumbs div:nth-child(even){rotate:1.5deg}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs button{width:28px!important;height:28px!important;font-size:16px!important;top:4px!important;right:4px!important}
+.thumbs span.tn{position:absolute;left:5px;bottom:5px;width:22px;height:22px;border-radius:50%;background:#A98B76;color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(51,38,29,.72);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:14px;animation:lbin .25s ease}
+.lb[hidden]{display:none}
+@keyframes lbin{from{opacity:0}}
+.lb img{max-width:100%;max-height:72vh;border-radius:16px;border:5px solid #fff;box-shadow:0 14px 30px rgba(0,0,0,.3);animation:lbpop .4s cubic-bezier(.3,1.5,.5,1);background:#fff}
+@keyframes lbpop{from{transform:scale(.7) rotate(-4deg);opacity:0}}
+.lb p{margin:0;color:#FFF8EC;font-family:Mitr,sans-serif;font-size:14px;text-align:center}
+.lb button{min-height:46px;padding:0 24px;border:0;border-radius:999px;background:#FFF8EC;color:#33261D;font-family:Mitr,sans-serif;font-size:15px;font-weight:500;cursor:pointer}
+/* เอฟเฟกต์แตะแรงขึ้น */
+.tapfx{animation:tapfx2 .45s cubic-bezier(.3,1.6,.5,1)!important}
+@keyframes tapfx2{0%{scale:1}30%{scale:.88}65%{scale:1.07}100%{scale:1}}
+.rip{width:18px!important;height:18px!important;margin:-9px 0 0 -9px!important;border:0!important;background:radial-gradient(circle,rgba(186,191,148,.75),rgba(186,191,148,.25) 60%,transparent 70%);animation:rip2 .55s ease-out forwards!important}
+@keyframes rip2{to{transform:scale(7);opacity:0}}
+.pt{position:fixed;pointer-events:none;z-index:51;font-size:14px;line-height:1;animation:pt .7s cubic-bezier(.2,.8,.4,1) forwards}
+@keyframes pt{from{transform:translate(-50%,-50%) scale(.4)}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.1) rotate(var(--r));opacity:0}}
+html,body{background:#F3E4C9}
+.page{min-height:100vh;box-sizing:border-box;font-family:Mitr,sans-serif;font-weight:300;background-color:#F3E4C9;color:#33261D;overflow-x:clip;position:relative}
+.shell{max-width:460px;margin:0 auto;padding:30px 20px 0;display:flex;flex-direction:column;min-height:100vh;box-sizing:border-box}
+.side,.main{display:flex;flex-direction:column;min-width:0}
+.main{flex:1}
+@media (min-width:980px){
+ .shell{max-width:1180px;display:grid;grid-template-columns:400px minmax(0,1fr);gap:48px;align-items:start;padding:44px 40px 0}
+ .side{position:sticky;top:24px;padding-bottom:30px}
+ .main{padding-top:4px}
+ .main>#order{margin-top:0!important}
+ .paysheet{max-width:520px;margin-left:auto;margin-right:auto;width:100%}
+ .webcard{max-width:620px;margin-left:auto;margin-right:auto;width:100%;box-sizing:border-box}
+ .hangrow{max-width:620px;margin-left:auto;margin-right:auto;width:100%}
+ .rail{margin-left:auto!important;margin-right:auto!important}
+ #logo{width:170px!important}
+ .side .pill{min-height:48px!important;padding:8px 18px!important}
+ .side h2{font-size:18px!important}
+ .snd{right:28px;bottom:28px}
+}
+@media (min-width:1280px){.shell{grid-template-columns:420px minmax(0,1fr);gap:64px}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="../config.js"></script>
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<meta name="description" content="stickerlinecherryclub สติกเกอร์ ธีม อิโมจิ เมโลดี้ไลน์ กดส่งเอง เหรียญแท้">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+</head>
+<body>
+
+
+<div class="grid page"><div class="shell"><aside class="side">
+
+  <div style="position:relative;background:#FFF8EC;border-radius:26px;padding:34px 20px 62px;box-shadow:0 10px 26px rgba(169,139,118,.2);text-align:center">
+    <div class="tape" style="position:absolute;left:18px;top:-12px;width:86px;height:26px;background-color:#BABF94;opacity:.9;transform:rotate(-8deg);border-radius:3px"></div>
+    <div class="tape" style="position:absolute;right:18px;top:-10px;width:76px;height:26px;background-color:#BFA28C;opacity:.85;transform:rotate(7deg);border-radius:3px"></div>
+    <svg class="stk" style="position:absolute;left:22px;top:46px;transform:rotate(-14deg)" width="46" height="46" viewBox="0 0 48 48" role="img" aria-label="สติกเกอร์ดาว"><path d="M24 5l5.6 11.6 12.8 1.8-9.3 8.9 2.3 12.6L24 33.9 12.6 39.9l2.3-12.6-9.3-8.9 12.8-1.8z" fill="#BABF94" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"></path></svg>
+    <svg class="stk" style="position:absolute;right:24px;top:70px;transform:rotate(12deg)" width="42" height="40" viewBox="0 0 48 44" aria-hidden="true"><path d="M24 40S5 28.5 5 15.5C5 9 10 5 15.3 5c3.8 0 6.6 2.2 8.7 5 2.1-2.8 4.9-5 8.7-5C38 5 43 9 43 15.5 43 28.5 24 40 24 40z" fill="#BFA28C" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"></path></svg>
+    <svg class="stk" style="position:absolute;right:34px;top:150px;transform:rotate(10deg)" width="38" height="34" viewBox="0 0 44 40" aria-hidden="true"><path d="M6 6h32a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H18l-8 7v-7H6a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z" fill="#A98B76" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"></path></svg>
+
+    <button id="logo" aria-label="โลโก้ stickerlinecherryclub กดเล่นได้" style="cursor:pointer;background:none;border:0;padding:0;width:200px;margin:-14px auto 0;display:block;transform:rotate(-3deg);filter:drop-shadow(0 8px 14px rgba(120,95,78,.22))"><img src="logo.png" alt="" style="width:100%;height:auto;display:block"></button>
+    <h1 style="margin:12px 0 0;font-size:25px;font-weight:600;color:#5B4636;letter-spacing:.2px">stickerline<span style="color:#8E9468">cherryclub</span></h1>
+    <div style="margin:14px auto 0;display:inline-block;background:#BABF94;color:#2F241C;font-size:13.5px;font-weight:500;padding:6px 14px;border-radius:999px">✦ เปิดรับออเดอร์ทุกวัน | 10:00 - 23:00 น. ✦</div>
+  </div>
+
+  <div style="margin:-40px 10px 0;background:#FFFFFF;border-radius:22px;padding:8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;box-shadow:0 10px 22px rgba(120,95,78,.16);position:relative">
+    <a class="nav" href="#order" style="text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;min-height:44px;border-radius:16px;background:#F3E4C9;color:#5B4636;font-size:12.5px;font-weight:500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5c0 4.1-4 7.5-9 7.5-1 0-2-.1-2.9-.4L4 20l1.3-3.6C3.9 15.1 3 13.4 3 11.5 3 7.4 7 4 12 4s9 3.4 9 7.5z"></path></svg>สั่งซื้อ</a>
+    <a class="nav" href="#price" style="text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;min-height:44px;border-radius:16px;background:#F3E4C9;color:#5B4636;font-size:12.5px;font-weight:500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8zM7.5 7.5h.01"></path></svg>ราคา</a>
+    <a class="nav" href="#pay" style="text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;min-height:44px;border-radius:16px;background:#BABF94;color:#33261D;font-size:12.5px;font-weight:500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3M21 14v7h-7"></path></svg>ชำระเงิน</a>
+    <a class="nav" href="#follow" style="text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;min-height:44px;border-radius:16px;background:#F3E4C9;color:#5B4636;font-size:12.5px;font-weight:500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-9.3-9C1 8.6 3.2 5 6.6 5c2 0 3.5 1.2 5.4 3 1.9-1.8 3.4-3 5.4-3C20.8 5 23 8.6 21.3 12 19 16.6 12 21 12 21z"></path></svg>ติดตาม</a>
+  </div>
+
+  <div id="follow" style="margin:30px 4px 14px;display:flex;align-items:center;gap:10px">
+    <h2 style="margin:0;font-size:20px;font-weight:600;color:#5B4636">ช่องทางสั่งซื้อและติดตาม</h2>
+    <div style="flex:1;height:2px;border-radius:2px;background:#DCC7A8"></div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <a href="https://lin.ee/0XKYKGb" class="pill" style="text-decoration:none;display:flex;align-items:center;gap:14px;background:#A98B76;color:#2F241C;border:5px solid #FFFFFF;border-radius:999px;padding:12px 18px;min-height:56px;box-shadow:0 6px 14px rgba(120,95,78,.22);--r:-1.5deg;transform:rotate(var(--r))">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5c0 4.1-4 7.5-9 7.5-1 0-2-.1-2.9-.4L4 20l1.3-3.6C3.9 15.1 3 13.4 3 11.5 3 7.4 7 4 12 4s9 3.4 9 7.5z"></path></svg>
+      <div style="flex:1"><div style="font-size:17px;font-weight:500">สั่งซื้อทางไลน์</div><div style="font-size:12.5px;color:#3E2F25">@572alzgs</div></div>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+    </a>
+    <a href="https://www.instagram.com/stickerlinecherryclub/" class="pill" style="text-decoration:none;display:flex;align-items:center;gap:14px;background:#BABF94;color:#2F241C;border:5px solid #FFFFFF;border-radius:999px;padding:12px 18px;min-height:56px;box-shadow:0 6px 14px rgba(120,95,78,.18);--r:1.2deg;transform:rotate(var(--r))">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><path d="M17.5 6.5h.01"></path></svg>
+      <div style="flex:1"><div style="font-size:17px;font-weight:500">Instagram</div><div style="font-size:12.5px;color:#3E2F25">@stickerlinecherryclub</div></div>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+    </a>
+    <a href="https://lin.ee/0XKYKGb" class="pill" style="text-decoration:none;display:flex;align-items:center;gap:14px;background:#BFA28C;color:#2F241C;border:5px solid #FFFFFF;border-radius:999px;padding:12px 18px;min-height:56px;box-shadow:0 6px 14px rgba(120,95,78,.18);--r:-0.8deg;transform:rotate(var(--r))">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M3 10h18M7 15h3"></path></svg>
+      <div style="flex:1"><div style="font-size:17px;font-weight:500">บัตรสะสมแต้ม</div><div style="font-size:12.5px;color:#3E2F25">ยิ่งสะสมยิ่งคุ้ม!</div></div>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+    </a>
+  </div>
+
+  </aside><main class="main">
+  <div id="order" style="margin:34px 4px 14px;display:flex;align-items:center;gap:10px">
+    <h2 style="margin:0;font-size:20px;font-weight:600;color:#5B4636">วิธีการสั่งซื้อ</h2>
+    <div style="flex:1;height:2px;border-radius:2px;background:#DCC7A8"></div>
+  </div>
+  <p style="margin:-4px 4px 12px;font-size:14px;color:#6A5546">เลือกช่องทางที่สะดวกได้เลยค่ะ</p>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+    <button class="way" data-sheet="lineSheet" style="--r:-1.5deg;background:#A98B76">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5c0 4.1-4 7.5-9 7.5-1 0-2-.1-2.9-.4L4 20l1.3-3.6C3.9 15.1 3 13.4 3 11.5 3 7.4 7 4 12 4s9 3.4 9 7.5z"></path></svg>
+      <b>สั่งในไลน์</b><small>แชทกับร้านโดยตรง</small>
+    </button>
+    <button class="way" data-sheet="webSheet" style="--r:1.5deg;background:#BABF94">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M8 21h8M12 18v3M9 10l2 2 4-4"></path></svg>
+      <b>สั่งผ่านเว็บ</b><small>แนบทุกอย่างในหน้านี้</small>
+    </button>
+  </div>
+
+  <div id="price" style="margin:34px 4px 6px;display:flex;align-items:center;gap:10px">
+    <h2 style="margin:0;font-size:20px;font-weight:600;color:#5B4636">ราคา</h2>
+    <div style="flex:1;height:2px;border-radius:2px;background:#DCC7A8"></div>
+  </div>
+  <div class="rail tape"></div>
+  <div class="hangrow"><div class="hang" style="--d:0.0s"><span class="str"></span><button class="tag" style="--r:-3deg;background:#FFF8EC" data-p="25฿" data-l="50 coin"><span class="hole"></span><b>25฿</b><small><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3c-1 4-4 7-7 10M13 3c2 4 4 6 6 8" stroke="#5B6434" stroke-width="1.6" fill="none" stroke-linecap="round"></path><path d="M13 3c2.5-2 5.5-2 7.5-.5C18 4 15.5 4 13 3z" fill="#BABF94" stroke="#5B6434" stroke-width="1"></path><circle cx="6.5" cy="16" r="4.6" fill="#C47A68" stroke="#7A4A3C" stroke-width="1.2"></circle><circle cx="17" cy="14.5" r="4.6" fill="#C47A68" stroke="#7A4A3C" stroke-width="1.2"></circle><circle cx="5" cy="14.5" r="1.1" fill="#fff" opacity=".7"></circle><circle cx="15.5" cy="13" r="1.1" fill="#fff" opacity=".7"></circle></svg>50 coin</small></button></div><div class="hang" style="--d:0.4s"><span class="str"></span><button class="tag" style="--r:2deg;background:#BABF94" data-p="45฿" data-l="85 coin"><span class="hole"></span><b>45฿</b><small><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3c-1 4-4 7-7 10M13 3c2 4 4 6 6 8" stroke="#5B6434" stroke-width="1.6" fill="none" stroke-linecap="round"></path><path d="M13 3c2.5-2 5.5-2 7.5-.5C18 4 15.5 4 13 3z" fill="#BABF94" stroke="#5B6434" stroke-width="1"></path><circle cx="6.5" cy="16" r="4.6" fill="#C47A68" stroke="#7A4A3C" stroke-width="1.2"></circle><circle cx="17" cy="14.5" r="4.6" fill="#C47A68" stroke="#7A4A3C" stroke-width="1.2"></circle><circle cx="5" cy="14.5" r="1.1" fill="#fff" opacity=".7"></circle><circle cx="15.5" cy="13" r="1.1" fill="#fff" opacity=".7"></circle></svg>85 coin</small></button></div><div class="hang" style="--d:0.8s"><span class="str"></span><button class="tag" style="--r:-1.5deg;background:#A98B76" data-p="50฿" data-l="100 coin"><span class="hole"></span><b>50฿</b><small><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3c-1 4-4 7-7 10M13 3c2 4 4 6 6 8" stroke="#5B6434" stroke-width="1.6" fill="none" stroke-linecap="round"></path><path d="M13 3c2.5-2 5.5-2 7.5-.5C18 4 15.5 4 13 3z" fill="#BABF94" stroke="#5B6434" stroke-width="1"></path><circle cx="6.5" cy="16" r="4.6" fill="#C47A68" stroke="#7A4A3C" stroke-width="1.2"></circle><circle cx="17" cy="14.5" r="4.6" fill="#C47A68" stroke="#7A4A3C" stroke-width="1.2"></circle><circle cx="5" cy="14.5" r="1.1" fill="#fff" opacity=".7"></circle><circle cx="15.5" cy="13" r="1.1" fill="#fff" opacity=".7"></circle></svg>100 coin</small></button></div></div>
+  <div class="rail tape" style="margin-top:18px;width:66%;background-color:#BABF94"></div>
+  <div class="hangrow" style="width:66%;margin:0 auto"><div class="hang" style="--d:1.2000000000000002s"><span class="str"></span><button class="tag" style="--r:2.5deg;background:#BFA28C" data-p="75฿" data-l="150 coin"><span class="hole"></span><b>75฿</b><small><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3c-1 4-4 7-7 10M13 3c2 4 4 6 6 8" stroke="#5B6434" stroke-width="1.6" fill="none" stroke-linecap="round"></path><path d="M13 3c2.5-2 5.5-2 7.5-.5C18 4 15.5 4 13 3z" fill="#BABF94" stroke="#5B6434" stroke-width="1"></path><circle cx="6.5" cy="16" r="4.6" fill="#C47A68" stroke="#7A4A3C" stroke-width="1.2"></circle><circle cx="17" cy="14.5" r="4.6" fill="#C47A68" stroke="#7A4A3C" stroke-width="1.2"></circle><circle cx="5" cy="14.5" r="1.1" fill="#fff" opacity=".7"></circle><circle cx="15.5" cy="13" r="1.1" fill="#fff" opacity=".7"></circle></svg>150 coin</small></button></div><div class="hang" style="--d:1.6s"><span class="str"></span><button class="tag" style="--r:-2deg;background:#FFF8EC" data-p="45฿" data-l="melody"><span class="hole"></span><b>45฿</b><small><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F241C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle></svg>melody</small></button></div></div>
+
+  <div id="pay" style="margin:36px 4px 14px;display:flex;align-items:center;gap:10px">
+    <h2 style="margin:0;font-size:20px;font-weight:600;color:#5B4636">ชำระค่าเชอร์รี่ได้ที่</h2>
+    <div style="flex:1;height:2px;border-radius:2px;background:#DCC7A8"></div>
+  </div>
+  <div class="paysheet">
+    <div class="tape" style="position:absolute;left:22px;top:-11px;width:70px;height:22px;background-color:#BFA28C;opacity:.85;transform:rotate(-6deg);border-radius:3px"></div>
+    <svg width="50" height="50" viewBox="0 0 48 48" aria-hidden="true" style="position:absolute;right:-8px;top:-24px;transform:rotate(14deg);z-index:3"><path d="M24 6c-2 8-8 14-12 22M24 6c3 7 7 12 12 18" stroke="#8E9468" stroke-width="2.6" fill="none" stroke-linecap="round"></path><path d="M24 6c5-4 11-4 15 0-5 3-10 3-15 0z" fill="#BABF94" stroke="#fff" stroke-width="1.5"></path><circle cx="12" cy="33" r="9" fill="#C98B7A" stroke="#fff" stroke-width="3"></circle><circle cx="35" cy="30" r="9" fill="#B97A6A" stroke="#fff" stroke-width="3"></circle><circle cx="9" cy="30" r="2.2" fill="#fff" opacity=".7"></circle><circle cx="32" cy="27" r="2.2" fill="#fff" opacity=".7"></circle></svg>
+
+    <div class="paystk peel" id="accStk" style="background:#A98B76;--r:-1deg">
+      <div class="bchip dark">โอนเข้าบัญชี · <b>ไทยพาณิชย์</b></div>
+      <div id="accNum" style="font-size:27px;font-weight:600;letter-spacing:.5px;margin-top:8px;color:#2F241C"><span id="accNo" aria-label="440-3-06110-4"><i>4</i><i>4</i><i>0</i><i>-</i><i>3</i><i>-</i><i>0</i><i>6</i><i>1</i><i>1</i><i>0</i><i>-</i><i>4</i></span></div>
+      <button id="copyBtn" class="peelbtn" aria-label="คัดลอกเลขบัญชี">
+        <span class="under">คัดลอกเรียบร้อยแล้ว</span>
+        <span class="flap"></span><span class="cover"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>คัดลอกเลขบัญชี</span>
+      </button>
+    </div>
+
+    <div class="nametape" role="note"><span>♡</span><div><small>ชื่อบัญชีเดียวกันทั้ง 2 ช่องทาง</small><b>แพรวขวัญ แก้วงาม</b></div><span>♡</span></div>
+
+    <div class="paystk peel" style="background:#FFFCF5;--r:1deg">
+      <div class="bchip">สแกนจ่าย · พร้อมเพย์ <b>กสิกรไทย</b></div>
+      <button class="env" id="env" aria-label="แตะเพื่อดึง QR ออกจากซอง">
+        <div class="back"></div>
+        <div class="card" id="qrBox"><img id="qrImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="QR พร้อมเพย์ บัญชีกสิกรไทย"></div>
+        <div class="pocket"></div>
+        <span class="seal"><svg viewBox="0 0 120 110" aria-hidden="true" style="width:100%;display:block;overflow:visible"><path d="M62 14C56 34 44 48 34 62M62 14c6 18 16 30 30 42" stroke="#8E9468" stroke-width="4" fill="none" stroke-linecap="round"></path><path d="M62 14c10-10 26-12 36-4-10 9-24 10-36 4z" fill="#BABF94" stroke="#7E845A" stroke-width="2.5" stroke-linejoin="round"></path><circle cx="34" cy="76" r="26" fill="#C47A68" stroke="#7A4A3C" stroke-width="3"></circle><circle cx="88" cy="72" r="26" fill="#C47A68" stroke="#7A4A3C" stroke-width="3"></circle><ellipse cx="24" cy="64" rx="6" ry="4" fill="#fff" opacity=".6" transform="rotate(-30 24 64)"></ellipse><ellipse cx="78" cy="60" rx="6" ry="4" fill="#fff" opacity=".6" transform="rotate(-30 78 60)"></ellipse><circle cx="26" cy="78" r="3" fill="#3A2418"></circle><path d="M38 76q4-3 7 0" stroke="#3A2418" stroke-width="2.6" fill="none" stroke-linecap="round"></path><path d="M29 86q4 4 8 0" stroke="#3A2418" stroke-width="2.4" fill="none" stroke-linecap="round"></path><circle cx="80" cy="74" r="3" fill="#3A2418"></circle><circle cx="96" cy="74" r="3" fill="#3A2418"></circle><path d="M84 82q4 5 8 0" stroke="#3A2418" stroke-width="2.4" fill="none" stroke-linecap="round"></path><ellipse cx="19" cy="86" rx="5" ry="3" fill="#F2A7A0" opacity=".8"></ellipse><ellipse cx="45" cy="86" rx="5" ry="3" fill="#F2A7A0" opacity=".8"></ellipse><ellipse cx="74" cy="82" rx="5" ry="3" fill="#F2A7A0" opacity=".8"></ellipse><ellipse cx="102" cy="82" rx="5" ry="3" fill="#F2A7A0" opacity=".8"></ellipse></svg></span>
+        <div class="txt">แตะเพื่อดึง QR ออกมา</div>
+      </button>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <button id="saveBtn" class="tbtn" style="flex:1;background:#E9DBBE;color:#2F241C">บันทึก QR</button>
+        <button id="slipOpen" class="tbtn" style="flex:1;background:#BABF94;color:#2F241C"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.4 11.1l-8.5 8.5a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"></path></svg>แนบสลิป</button>
+      </div>
+    </div>
+    <div style="font-size:13px;line-height:1.6;color:#6A5546;margin-top:14px;text-align:center">โอนเสร็จแล้ว แนบสลิปด้านล่าง<br>หรือส่งใน LINE ก็ได้นะคะ ♡</div>
+  </div>
+
+  <div id="web" style="margin:36px 4px 14px;display:flex;align-items:center;gap:10px">
+    <h2 style="margin:0;font-size:20px;font-weight:600;color:#5B4636">การสั่งซื้อทางเว็บ</h2>
+    <div style="flex:1;height:2px;border-radius:2px;background:#DCC7A8"></div>
+  </div>
+  <div id="webBox" class="webcard">
+    <div class="wstep">
+      <div class="wh"><span class="num">1</span>ชุดที่อยากได้</div>
+      <ol id="linkList" class="links" aria-live="polite"></ol>
+      <label class="pastezone" id="pasteZone"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="4" rx="1.2"></rect><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"></path><path d="M9 14l2 2 4-4"></path></svg><span><b id="pzT">แตะแล้วกด “วาง” ได้เลย</b><small>ลิงก์จะเข้ามาเองทันที วางทีละหลายลิงก์ก็ได้ค่ะ</small></span>
+        <textarea id="fLinkIn" rows="1" aria-label="วางลิงก์ชุดที่อยากได้" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+      </label>
+      <div id="thumbs" class="thumbs"></div>
+      <label class="addimg" for="fPics"><input id="fPics" type="file" accept="image/*" multiple hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="9" cy="9" r="2"></circle><path d="M21 15l-5-5L5 21"></path></svg>แนบรูปแคปชุดที่อยากได้</label>
+    </div>
+    <div class="wstep">
+      <div class="wh"><span class="num">2</span>โอนเงิน</div>
+      <a class="addimg" href="#pay" style="text-decoration:none">ดูเลขบัญชีและ QR</a>
+    </div>
+    <div class="wstep" style="border:0;padding-bottom:0">
+      <div class="wh"><span class="num">3</span>แนบสลิป พร้อมแจ้งไอดีไลน์</div>
+      <button id="slipOpen2" class="send" type="button" style="margin-top:4px">แนบสลิปและส่งออเดอร์</button>
+    </div>
+  </div>
+
+  <div style="margin-top:auto;padding:30px 0 26px;text-align:center">
+    <div style="display:flex;justify-content:center;gap:10px;margin-bottom:12px">
+      <span style="background:#FFFFFF;color:#5B4636;font-size:12px;font-weight:500;padding:5px 12px;border-radius:999px;transform:rotate(-3deg);box-shadow:0 3px 8px rgba(120,95,78,.15)">กดส่งเอง</span>
+      <span style="background:#BABF94;color:#2F241C;font-size:12px;font-weight:500;padding:5px 12px;border-radius:999px;border:3px solid #FFFFFF;transform:rotate(2deg)">เหรียญแท้</span>
+      <span style="background:#FFFFFF;color:#5B4636;font-size:12px;font-weight:500;padding:5px 12px;border-radius:999px;transform:rotate(-1deg);box-shadow:0 3px 8px rgba(120,95,78,.15)">ใช้ได้ถาวร</span>
+    </div>
+    <div style="font-size:15px;font-weight:500;color:#5B4636">ขอบคุณที่แวะมาเปิดสมุดของเรานะคะ</div>
+    <div style="font-size:12px;color:#6A5546;margin-top:4px">© 2570 stickerlinecherryclub</div>
+  </div>
+  </main></div>
+</div>
+
+
+<div class="sheet-bg" id="lineSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="lsT">
+    <div class="grab"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between"><h3 id="lsT" class="sh">สั่งซื้อในไลน์</h3><button class="xbtn" data-close aria-label="ปิด"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+    <ol class="steps">
+      <li><span class="num">1</span><div><b>แอดไลน์ร้าน</b><small>LINE @572alzgs</small></div></li>
+      <li><span class="num">2</span><div><b>ส่งลิงก์หรือรูปชุดที่อยากได้</b><small>สติกเกอร์ ธีม อิโมจิ หรือเมโลดี้</small></div></li>
+      <li><span class="num">3</span><div><b>โอนเงิน แล้วแจ้งไอดีไลน์</b><small>ส่งสลิปพร้อมไอดีที่ให้ร้านส่งของขวัญ</small></div></li>
+    </ol>
+    <a class="send" href="https://lin.ee/0XKYKGb" style="display:flex;align-items:center;justify-content:center;text-decoration:none">แอดไลน์ @572alzgs</a>
+  </div>
+</div>
+<div class="sheet-bg" id="webSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="wsT">
+    <div class="grab"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between"><h3 id="wsT" class="sh">สั่งซื้อผ่านเว็บ</h3><button class="xbtn" data-close aria-label="ปิด"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+    <ol class="steps">
+      <li><span class="num">1</span><div><b>แนบลิงก์หรือรูปชุดที่อยากได้</b><small>ในหัวข้อ "การสั่งซื้อทางเว็บ"</small></div></li>
+      <li><span class="num">2</span><div><b>โอนเงิน</b><small>สแกน QR หรือโอนเข้าเลขบัญชี</small></div></li>
+      <li><span class="num">3</span><div><b>แนบสลิป พร้อมแจ้งไอดีไลน์</b><small>กดปุ่ม "แนบสลิปและส่งออเดอร์" ได้เลย</small></div></li>
+    </ol>
+    <button class="send" id="goWeb" type="button">สั่งซื้อผ่านเว็บได้เลย</button>
+  </div>
+</div>
+
+<div class="sheet-bg" id="sheetBg" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="grab"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <h3 id="sheetTitle" style="margin:0;font-size:21px;font-weight:600;color:#5B4636">แนบสลิปการโอน</h3>
+      <button id="sheetX" class="xbtn" aria-label="ปิด"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    </div>
+    <div class="alt">สะดวกส่งในไลน์มากกว่า? <a href="https://lin.ee/0XKYKGb">ส่งสลิปทางไลน์แทนได้เลยค่ะ</a></div>
+    <form id="slipForm" novalidate>
+      <label class="drop" id="drop" for="fSlip">
+        <input id="fSlip" type="file" accept="image/*" hidden>
+        <span id="dropTxt"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"></path></svg><b>แตะเพื่อเลือกสลิป</b><small>ระบบจะอ่าน QR และยอดเงินให้อัตโนมัติ</small></span>
+        <img id="slipPrev" alt="สลิปที่แนบ" hidden>
+      </label>
+      <div id="checks" class="checks" hidden>
+        <div class="ck" id="ckQR"><i></i><span>กำลังอ่าน QR บนสลิป…</span></div>
+        <div class="ck" id="ckAmt"><i></i><span>กำลังอ่านยอดเงิน…</span></div>
+      </div>
+      <label class="fl" for="fName">ไอดีไลน์ของคุณ</label>
+      <input id="fName" class="fi" placeholder="ไอดีที่ให้ร้านส่งของขวัญ" autocapitalize="off" autocomplete="off">
+      <label class="fl" for="fAmt">ยอดที่โอน (บาท) <small style="font-weight:300;color:#6A5546">· อ่านจากสลิปให้ แก้ได้</small></label>
+      <input id="fAmt" class="fi" inputmode="decimal" placeholder="แนบสลิปแล้วยอดจะขึ้นเอง">
+      <button id="sendBtn" class="send" type="submit">ส่งสลิปให้ร้านตรวจ</button>
+      <div style="font-size:12.5px;color:#6A5546;text-align:center;margin-top:10px;line-height:1.5">ร้านจะตรวจสลิปอีกครั้งแล้วกดยืนยันให้นะคะ</div>
+    </form>
+    <div id="done" hidden style="text-align:center;padding:6px 0 4px">
+      <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#BABF94" stroke="#fff" stroke-width="5"></circle><path d="M20 33l8 8 16-17" stroke="#2F241C" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      <div style="font-size:19px;font-weight:600;margin-top:6px">ได้รับสลิปแล้วค่ะ</div>
+      <div style="font-size:13.5px;color:#6A5546;margin-top:4px">รหัสของคุณ</div>
+      <div id="code" style="font-size:28px;font-weight:600;letter-spacing:2px;color:#5B4636"></div>
+      <div style="font-size:13.5px;color:#6A5546;line-height:1.6;margin-top:6px">ร้านตรวจสลิปแล้วจะกดยืนยันและส่งของให้ในไลน์ค่ะ<br>ส่งรหัสนี้ในแชทให้ร้านได้เลยนะคะ</div>
+      <a class="send" href="https://lin.ee/0XKYKGb" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:14px">ส่งรหัสทางไลน์</a>
+      <button id="again" class="ghost" type="button">ปิด</button>
+    </div>
+  </div>
+</div>
+<button class="snd" id="sndBtn" aria-label="ปิดเสียง"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"></path><path id="sndWave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"></path></svg></button>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="ดูรูป"><img id="lbImg" alt=""><p id="lbCap"></p><button id="lbX" type="button">ปิด</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+// แก้ข้อมูลบัญชีตรงนี้
+const PAY={no:'440-3-06110-4'};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const t=document.getElementById('toast');
+function toast(m){t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1700)}
+document.querySelectorAll('#accNo i').forEach((e,i)=>e.style.animationDelay=(i*0.04)+'s');
+copyBtn.onclick=async()=>{sfx('copy');accNum.classList.remove('hop');void accNum.offsetWidth;accNum.classList.add('hop');
+ copyBtn.classList.add('peeled');clearTimeout(copyBtn.h);copyBtn.h=setTimeout(()=>{copyBtn.classList.remove('peeled');accNum.classList.remove('hop')},2200);
+ const n=PAY.no.replace(/[^0-9]/g,'');try{await navigator.clipboard.writeText(n);toast('คัดลอกเลขบัญชีแล้วค่ะ ♡')}catch(e){toast('เลขบัญชี: '+PAY.no)}};
+env.onclick=()=>{env.classList.toggle('open');env.querySelector('.txt').textContent=env.classList.contains('open')?'แตะอีกทีเพื่อเก็บเข้าซอง':'แตะเพื่อดึง QR ออกมา'};
+saveBtn.onclick=()=>{const img=document.getElementById('qrImg');if(!img){toast('ยังไม่ได้ใส่รูป QR ค่ะ');return}showLB(img.src,'กดค้างที่รูป แล้วเลือก “บันทึกรูปภาพ” ได้เลยค่ะ')};
+function burst(x,y,cols){if(reduce.matches)return;for(let i=0;i<10;i++){const d=document.createElement('div');d.className='spark';d.style.background=cols[i%cols.length];d.style.left=x+'px';d.style.top=y+'px';const a=Math.PI*2*i/10,r=50+Math.random()*30;d.style.setProperty('--dx',Math.cos(a)*r+'px');d.style.setProperty('--dy',Math.sin(a)*r+'px');d.style.setProperty('--rot','0deg');document.body.appendChild(d);setTimeout(()=>d.remove(),900)}}
+document.querySelectorAll('.tag').forEach(el=>el.onclick=()=>{el.classList.remove('swing');void el.offsetWidth;el.classList.add('swing');const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,['#BABF94','#E9D3AE','#C98B7A','#A98B76']);toast(el.dataset.l+' = '+el.dataset.p+' ค่ะ')});
+document.querySelectorAll('.stk').forEach(el=>el.addEventListener('click',()=>{el.classList.add('pop');setTimeout(()=>el.classList.remove('pop'),420)}));
+const shapes=['<path d="M12 2l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 16.9 6.1 20l1.2-6.5L2.5 8.9 9.1 8z"/>','<path d="M12 21S2 14.5 2 8.2C2 5 4.4 3 7 3c2 0 3.5 1.1 5 2.6C13.5 4.1 15 3 17 3c2.6 0 5 2 5 5.2C22 14.5 12 21 12 21z"/>'];
+const cols=['#BABF94','#BFA28C','#A98B76','#E9D3AE'];
+logo.onclick=(e)=>{logo.classList.remove('spin');void logo.offsetWidth;logo.classList.add('spin');setTimeout(()=>logo.classList.remove('spin'),650);
+ if(reduce.matches){toast('ยินดีต้อนรับค่ะ ♡');return}
+ const r=logo.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ for(let i=0;i<12;i++){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('width','26');s.setAttribute('height','26');s.innerHTML=shapes[i%2];s.setAttribute('fill',cols[i%4]);s.setAttribute('stroke','#fff');s.setAttribute('stroke-width','2');
+  const w=document.createElement('div');w.className='fly';w.appendChild(s);const a=Math.PI*2*i/12,d=90+Math.random()*60;
+  w.style.left=(cx-13)+'px';w.style.top=(cy-13)+'px';w.style.setProperty('--dx',Math.cos(a)*d+'px');w.style.setProperty('--dy',Math.sin(a)*d+'px');w.style.setProperty('--rot',(Math.random()*240-120)+'deg');
+  document.body.appendChild(w);setTimeout(()=>w.remove(),1300)}
+ toast('ยินดีต้อนรับค่ะ ♡')};
+
+// ---------- แนบสลิป (พรีวิว: ยังไม่ได้ต่อหลังบ้าน) ----------
+const sheetBg=document.getElementById('sheetBg');
+function openS(el){el.hidden=false;document.body.style.overflow='hidden'}
+function closeS(el){el.hidden=true;if(![...document.querySelectorAll('.sheet-bg')].some(x=>!x.hidden))document.body.style.overflow=''}
+function openSheet(){openS(sheetBg);warmOCR()}
+function closeSheet(){closeS(sheetBg)}
+slipOpen.onclick=openSheet;slipOpen2.onclick=openSheet;sheetX.onclick=closeSheet;
+document.querySelectorAll('.sheet-bg').forEach(bg=>{bg.addEventListener('click',e=>{if(e.target===bg)closeS(bg)});bg.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeS(bg))});
+document.querySelectorAll('.way').forEach(b=>b.onclick=()=>openS(document.getElementById(b.dataset.sheet)));
+goWeb.onclick=()=>{closeS(webSheet);const w=document.getElementById('webBox');w.scrollIntoView({behavior:reduce.matches?'auto':'smooth',block:'center'});w.classList.remove('flash');void w.offsetWidth;w.classList.add('flash');0};
+// รูปชุดที่อยากได้
+let pics=[];
+fPics.onchange=()=>{[...fPics.files].forEach(f=>{if(pics.length<6)pics.push(f)});fPics.value='';drawThumbs()};
+function drawThumbs(){thumbs.innerHTML='';pics.forEach((f,i)=>{const d=document.createElement('div');const im=document.createElement('img');im.src=URL.createObjectURL(f);im.alt='รูปชุดที่อยากได้ '+(i+1);const n=document.createElement('span');n.className='tn';n.textContent=i+1;const x=document.createElement('button');x.type='button';x.textContent='×';x.className='x';x.setAttribute('aria-label','ลบรูปนี้');x.onclick=(e)=>{e.stopPropagation();sfx('del');pics.splice(i,1);drawThumbs()};d.onclick=()=>showLB(im.src,'รูปที่ '+(i+1)+' จาก '+pics.length);d.append(im,n,x);thumbs.appendChild(d)})}
+function showLB(src,cap){lbImg.src=src;lbCap.textContent=cap||'';lb.hidden=false;document.body.style.overflow='hidden';sfx('open')}
+function hideLB(){lb.hidden=true;if(![...document.querySelectorAll('.sheet-bg')].some(x=>!x.hidden))document.body.style.overflow=''}
+lbX.onclick=hideLB;lb.addEventListener('click',e=>{if(e.target===lb)hideLB()});
+// OCR: โหลดล่วงหน้า + ย่อรูป + อ่านเฉพาะตัวเลข
+let ocrW=null,ocrP=null;
+function warmOCR(){if(ocrP)return ocrP;ocrP=(async()=>{const C='https://cdn.jsdelivr.net/npm/';await load(C+'tesseract.js@5.1.1/dist/tesseract.min.js',()=>window.Tesseract);if(!window.Tesseract)return null;
+ const w=await Tesseract.createWorker('eng',1,{workerPath:C+'tesseract.js@5.1.1/dist/worker.min.js',corePath:C+'tesseract.js-core@5.1.1',langPath:C+'@tesseract.js-data/eng@1.0.0/4.0.0_best_int'});
+ await w.setParameters({tessedit_char_whitelist:'0123456789.,',tessedit_pageseg_mode:'11'});ocrW=w;return w})().catch(e=>{console.warn('ocr',e);ocrP=null;return null});return ocrP}
+function shrink(im,max){const c=document.createElement('canvas');const sc=Math.min(1,max/Math.max(im.width,im.height));c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);const x=c.getContext('2d');x.filter='grayscale(1) contrast(1.4)';x.drawImage(im,0,0,c.width,c.height);return c}
+const fSlip=document.getElementById('fSlip'),prev=document.getElementById('slipPrev'),dropTxt=document.getElementById('dropTxt');
+let slipFile=null,slipQR=null,qrOK=false;
+function load(src,test){return test()?Promise.resolve():new Promise(r=>{const sc=document.createElement('script');sc.src=src;sc.onload=r;sc.onerror=r;document.head.appendChild(sc)})}
+function setCk(el,st,msg){el.className='ck'+(st?' '+st:'');el.querySelector('span').textContent=msg}
+// CRC16-CCITT (ใช้ตรวจว่า QR บนสลิปเป็นรูปแบบของธนาคารจริง)
+function crc16(str){let c=0xFFFF;for(let i=0;i<str.length;i++){c^=str.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
+function checkSlipQR(t){if(!t)return{ok:false,msg:'ไม่เจอ QR บนรูปนี้ ลองแนบสลิปตัวเต็มที่เห็น QR ชัดๆ นะคะ'};
+ if(/^000201/.test(t))return{ok:false,msg:'นี่คือ QR สำหรับรับเงิน ไม่ใช่สลิปการโอนค่ะ'};
+ const i=t.lastIndexOf('5102TH');const k=t.lastIndexOf('9104');
+ if(!/^00\d{2}000600000101/.test(t)||i<0||k<0||k+8!==t.length)return{ok:false,msg:'QR บนรูปนี้ไม่ใช่รูปแบบสลิปธนาคาร ร้านจะตรวจให้อีกทีนะคะ'};
+ if(crc16(t.slice(0,k+4))!==t.slice(k+4).toUpperCase())return{ok:false,msg:'QR บนสลิปผิดรูปแบบ อาจถูกแก้ไข ร้านจะตรวจให้อีกทีค่ะ'};
+ return{ok:true,msg:'QR บนสลิปเป็นรูปแบบของธนาคารจริง'}}
+function readImg(url){return new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=url})}
+prev.addEventListener('click',e=>{if(!prev.hidden){e.preventDefault();showLB(prev.src,'สลิปที่แนบ')}});
+fSlip.onchange=async()=>{const f=fSlip.files[0];if(!f)return;slipFile=f;drop.classList.remove('bad');
+ const url=URL.createObjectURL(f);prev.src=url;prev.hidden=false;dropTxt.hidden=true;checks.hidden=false;
+ setCk(ckQR,'','กำลังอ่าน QR บนสลิป…');setCk(ckAmt,'','กำลังอ่านยอดเงิน…');
+ const im=await readImg(url);if(!im){setCk(ckQR,'bad','เปิดรูปนี้ไม่ได้ ลองรูปอื่นนะคะ');setCk(ckAmt,'bad','อ่านยอดไม่ได้');return}
+ await load('https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js',()=>window.jsQR);
+ let txt=null;try{const c=document.createElement('canvas');const sc=Math.min(1,1400/Math.max(im.width,im.height));c.width=im.width*sc;c.height=im.height*sc;const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);const q=window.jsQR&&jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height);txt=q?q.data:null}catch(e){}
+ slipQR=txt;const r=checkSlipQR(txt);qrOK=r.ok;setCk(ckQR,r.ok?'ok':'bad',r.msg);
+ // อ่านยอดเงินด้วย OCR
+ const w=await Promise.race([warmOCR(),new Promise(r=>setTimeout(()=>r(null),25000))]);
+ if(!w){setCk(ckAmt,'bad','อ่านยอดอัตโนมัติไม่ได้ พิมพ์ยอดเองได้เลยค่ะ');return}
+ try{const {data}=await Promise.race([w.recognize(shrink(im,1000)),new Promise((_,j)=>setTimeout(()=>j('t'),15000))]);
+  const cand=(data.words||[]).map(x=>({t:x.text.replace(/,/g,''),h:x.bbox.y1-x.bbox.y0})).filter(x=>/^\d{1,6}\.\d{2}$/.test(x.t)&&+x.t>0);
+  if(!cand.length){(data.text.replace(/,/g,'').match(/\d+\.\d{2}(?!\d)/g)||[]).map(Number).filter(n=>n>0&&n<1e6).forEach(n=>cand.push({t:String(n),h:0}))}
+  if(cand.length){cand.sort((p,q)=>q.h-p.h||(+q.t)-(+p.t));const v=+cand[0].t;fAmt.value=(v%1?v.toFixed(2):String(v));fAmt.classList.remove('bad');setCk(ckAmt,'ok','อ่านยอดได้ '+v.toFixed(2)+' บาท เช็กให้ตรงอีกทีนะคะ')}
+  else setCk(ckAmt,'bad','อ่านยอดไม่เจอ พิมพ์ยอดเองได้เลยค่ะ')}catch(e){setCk(ckAmt,'bad','อ่านยอดอัตโนมัติไม่ได้ พิมพ์ยอดเองได้เลยค่ะ')}};
+setTimeout(()=>{if('requestIdleCallback' in window)requestIdleCallback(()=>warmOCR());else warmOCR()},4000);
+['fName','fAmt'].forEach(id=>document.getElementById(id).addEventListener('input',e=>e.target.classList.remove('bad')));
+const CFG=window.CC_CONFIG||{};let sb=null;try{if(CFG.url&&CFG.key&&window.supabase)sb=window.supabase.createClient(CFG.url,CFG.key)}catch(e){}
+function toJpeg(file,max){return new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');const k=Math.min(1,max/Math.max(im.width,im.height));c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>res(b||file),'image/jpeg',.86)};im.onerror=()=>res(file);im.src=URL.createObjectURL(file)})}
+async function up(file,folder){const b=await toJpeg(file,1600);const path='sticker/'+folder+'/'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)+'.jpg';const {error}=await sb.storage.from('orders').upload(path,b,{contentType:'image/jpeg'});if(error)throw error;return path}
+slipForm.onsubmit=async(e)=>{e.preventDefault();let ok=true;
+ [['fName',v=>v.trim()],['fAmt',v=>parseFloat(v)>0]].forEach(([id,t])=>{const el=document.getElementById(id);const g=t(el.value);el.classList.toggle('bad',!g);if(!g)ok=false});
+ if(!slipFile){drop.classList.add('bad');ok=false}
+ if(!ok){sfx('no');toast('แนบสลิปและกรอกให้ครบนะคะ');return}
+ if(!sb){toast('ระบบยังไม่พร้อม ลองใหม่อีกครั้ง หรือส่งสลิปทาง LINE นะคะ');return}
+ sendBtn.disabled=true;sendBtn.textContent='กำลังส่ง…';
+ try{const slipPath=await up(slipFile,'slips');const picPaths=[];for(const f of pics)picPaths.push(await up(f,'pics'));
+  const {data,error}=await sb.rpc('sl_place_order',{p_line:fName.value.trim(),p_links:links,p_pics:picPaths,p_amount:parseFloat(fAmt.value),p_slip:slipPath,p_ref:slipQR||null,p_ok:!!qrOK});
+  if(error)throw error;
+  code.textContent=data;slipForm.hidden=true;done.hidden=false;sfx('done');toast((links.length||pics.length)?'ส่งออเดอร์และสลิปแล้วค่ะ ♡':'ส่งสลิปแล้วค่ะ ♡');
+  links=[];pics=[];drawLinks();drawThumbs();
+ }catch(er){const m=String((er&&er.message)||er);sfx('no');toast(/dup_slip/.test(m)?'สลิปนี้เคยส่งเข้ามาแล้วค่ะ ถ้าสงสัยทักไลน์ร้านได้เลยนะคะ':/bad_amount/.test(m)?'ยอดเงินดูไม่ถูกต้อง เช็กอีกทีนะคะ':'ส่งไม่สำเร็จ ลองใหม่อีกครั้ง หรือส่งทาง LINE ได้นะคะ')}
+ finally{sendBtn.disabled=false;sendBtn.textContent='ส่งสลิปให้ร้านตรวจ'}};
+again.onclick=()=>{slipForm.reset();slipFile=null;prev.hidden=true;dropTxt.hidden=false;checks.hidden=true;done.hidden=true;slipForm.hidden=false;closeSheet()};
+
+// ---------- ลิงก์ชุดที่อยากได้: แตะแล้ววางทีเดียว ----------
+let links=[];
+function kind(u){u=u.toLowerCase();if(/melody|ringback|ringtone/.test(u))return'เมโลดี้';if(/theme/.test(u))return'ธีม';if(/emoji/.test(u))return'อิโมจิ';if(/sticker/.test(u))return'สติกเกอร์';return'ลิงก์'}
+function short(u){return u.replace(/^https?:\/\//,'').replace(/^www\./,'')}
+function drawLinks(){linkList.innerHTML='';links.forEach((L,i)=>{const li=document.createElement('li');li.className='lk';li.innerHTML='<span class="n">'+(i+1)+'</span><span class="ty">'+kind(L.u)+'</span><span class="tx"><span class="nm"></span><span class="u"></span></span><button class="x" type="button" aria-label="ลบลิงก์ที่ '+(i+1)+'">×</button>';li.querySelector('.nm').textContent=L.n;if(!L.n)li.querySelector('.nm').remove();li.querySelector('.u').textContent=short(L.u);li.querySelector('.x').onclick=()=>{sfx('del');li.classList.add('out');setTimeout(()=>{links.splice(i,1);drawLinks()},300)};linkList.appendChild(li)});
+ pzT.textContent=links.length?'แตะแล้วกด “วาง” เพิ่มได้อีก ('+links.length+' ชุด)':'แตะแล้วกด “วาง” ได้เลย'}
+// แยกลิงก์ + ชื่อชุด จากข้อความที่ LINE คัดลอกมา เช่น "[ชื่อชุด] https://line.me/S/sticker/..."
+function parse(text){const out=[];const re=/https?:\/\/[^\s"'<>\]\[)]+/g;let m,last=0;while((m=re.exec(text))){const before=text.slice(last,m.index);let n=(before.match(/\[([^\]]+)\]?[^\[]*$/)||[])[1]||before.replace(/https?:\/\/\S+/g,'').trim();n=n.replace(/^[\s\-–:|•]+|[\s\-–:|•]+$/g,'').slice(0,60);out.push({u:m[0].replace(/[.,]+$/,''),n});last=re.lastIndex}return out}
+function addFrom(text){const f=parse(text);let n=0;f.forEach(L=>{if(!links.some(x=>x.u===L.u)&&links.length<20){links.push(L);n++}});if(n)drawLinks();return{found:f.length,n}}
+function takeInput(){const v=fLinkIn.value;if(!v.trim())return;fLinkIn.value='';const r=addFrom(v);fLinkIn.blur();
+ if(r.n){sfx('add');toast('เพิ่มลิงก์แล้ว '+r.n+' ชุด ♡');const z=pasteZone.getBoundingClientRect();burst(z.left+34,z.top+30,['#BABF94','#E9D3AE','#C98B7A'])}
+ else{sfx('no');pasteZone.classList.remove('wiggle');void pasteZone.offsetWidth;pasteZone.classList.add('wiggle');toast(r.found?'ลิงก์นี้เพิ่มไปแล้วค่ะ':'ไม่เจอลิงก์ค่ะ ลองคัดลอกลิงก์ชุดมาก่อนนะคะ')}}
+fLinkIn.addEventListener('input',()=>{clearTimeout(fLinkIn.t);fLinkIn.t=setTimeout(takeInput,60)});
+fLinkIn.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();takeInput()}});
+// ---------- เสียง + เอฟเฟกต์ทุกการแตะ ----------
+let AC=null,soundOn=true;try{soundOn=localStorage.getItem('cc_snd')!=='off'}catch(e){}
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(f1,f2,dur,type,vol,delay){const c=ac();if(!c)return;const t=c.currentTime+(delay||0);const o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.12,t+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g).connect(c.destination);o.start(t);o.stop(t+dur+0.02)}
+function swoosh(){const c=ac();if(!c)return;const len=c.sampleRate*0.32,buf=c.createBuffer(1,len,c.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);const s=c.createBufferSource();s.buffer=buf;const f=c.createBiquadFilter();f.type='bandpass';f.frequency.setValueAtTime(2400,c.currentTime);f.frequency.exponentialRampToValueAtTime(700,c.currentTime+0.3);const g=c.createGain();g.gain.value=0.09;s.connect(f).connect(g).connect(c.destination);s.start()}
+function sfx(k){if(!soundOn)return;({tap:()=>tone(720,980,0.09,'sine',0.09),add:()=>{tone(660,880,0.1,'sine',0.11);tone(990,1320,0.14,'sine',0.1,0.08)},copy:()=>{swoosh();tone(880,1175,0.12,'triangle',0.08,0.28)},no:()=>tone(300,220,0.16,'triangle',0.1),del:()=>tone(520,300,0.12,'sine',0.09),open:()=>{tone(520,780,0.12,'sine',0.09);tone(780,1040,0.12,'sine',0.07,0.07)},done:()=>{[660,830,990,1320].forEach((f,i)=>tone(f,f*1.01,0.16,'sine',0.09,i*0.08))}}[k]||(()=>{}))()}
+document.addEventListener('pointerdown',e=>{const el=e.target.closest('button,a,.pastezone,.addimg,.drop,.thumbs div,.tag');if(!el)return;
+ if(!reduce.matches){const r=document.createElement('span');r.className='rip';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.appendChild(r);setTimeout(()=>r.remove(),520);el.classList.remove('tapfx');void el.offsetWidth;el.classList.add('tapfx');const sy=['♥','✦','•','♥','✦','•'];const cl=['#C98B7A','#BABF94','#A98B76','#E5BF89'];for(let k=0;k<6;k++){const q=document.createElement('span');q.className='pt';q.textContent=sy[k];q.style.color=cl[k%4];q.style.left=e.clientX+'px';q.style.top=e.clientY+'px';const a=Math.PI*2*k/6+Math.random()*.5,rr=26+Math.random()*18;q.style.setProperty('--dx',Math.cos(a)*rr+'px');q.style.setProperty('--dy',Math.sin(a)*rr+'px');q.style.setProperty('--r',(Math.random()*90-45)+'deg');document.body.appendChild(q);setTimeout(()=>q.remove(),750)}}
+ const id=el.id;if(id==='copyBtn'||id==='sndBtn')return;if(el.classList.contains('x'))return;
+ sfx(id==='env'||id==='slipOpen'||id==='slipOpen2'||el.classList.contains('way')?'open':'tap')},{passive:true});
+document.addEventListener('animationend',e=>{if(e.animationName==='tapfx2')e.target.classList.remove('tapfx')});
+function drawSnd(){sndBtn.classList.toggle('off',!soundOn);sndBtn.setAttribute('aria-label',soundOn?'ปิดเสียง':'เปิดเสียง');document.getElementById('sndWave').style.display=soundOn?'':'none'}
+sndBtn.onclick=()=>{soundOn=!soundOn;try{localStorage.setItem('cc_snd',soundOn?'on':'off')}catch(e){}drawSnd();if(soundOn)sfx('tap');toast(soundOn?'เปิดเสียงแล้วค่ะ ♪':'ปิดเสียงแล้วค่ะ')};drawSnd();
+
+// QR พร้อมเพย์ (สร้างจากข้อมูลใน QR เดิมของร้าน)
+try{const q=qrcode(0,'M');q.addData('00020101021129390016A000000677010111031500499925823469853037645802TH6304C809');q.make();document.querySelectorAll('#qrImg').forEach(i=>i.src=q.createDataURL(8,16))}catch(e){}
+</script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>หลังบ้าน · stickerlinecherryclub</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500;600&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="../config.js"></script>
+<style>
+:root{--cream:#F3E4C9;--card:#FFF8EC;--mocha:#A98B76;--taupe:#BFA28C;--sage:#BABF94;--ink:#33261D;--soft:#6A5546}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--cream)}
+body{font-family:Mitr,sans-serif;font-weight:300;color:var(--ink);min-height:100vh;background-image:linear-gradient(rgba(169,139,118,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(169,139,118,.14) 1px,transparent 1px);background-size:22px 22px}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 18px 60px}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top img{width:64px;height:auto}
+.top h1{margin:0;font-size:22px;font-weight:600;color:#5B4636}
+.top h1 small{display:block;font-size:13px;font-weight:300;color:var(--soft)}
+.top .sp{flex:1}
+.btn{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--card);color:var(--ink);font-size:14.5px;font-weight:500;box-shadow:0 3px 8px rgba(120,95,78,.14)}
+.btn.main{background:var(--mocha);color:#2F241C}
+.btn.sage{background:var(--sage);color:#2F241C}
+.btn.ghost{background:transparent;box-shadow:none;text-decoration:underline;color:var(--soft)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 16px}
+.tab{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--card);color:#5B4636;font-size:14.5px;font-weight:500;box-shadow:0 3px 8px rgba(120,95,78,.12)}
+.tab.on{background:var(--mocha);color:#2F241C}
+.tab b{display:inline-block;min-width:22px;margin-left:6px;padding:0 6px;border-radius:999px;background:rgba(255,255,255,.6);font-size:12.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.card{background:var(--card);border:4px solid #fff;border-radius:22px;padding:16px;box-shadow:0 8px 18px rgba(120,95,78,.14);display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.code{font-size:20px;font-weight:600;color:#5B4636;letter-spacing:1px}
+.time{font-size:12.5px;color:var(--soft)}
+.st{margin-left:auto;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:#F3E4C9}
+.st.new{background:#F6E3D8;color:#6B3A26}.st.paid{background:#EEF0DF;color:#3E4A22}.st.sent{background:#E2D6F0;color:#3D2E55}.st.cancelled{background:#E9E4DE;color:#6A5546}
+.kv{display:grid;grid-template-columns:86px 1fr;gap:4px 10px;font-size:14px}
+.kv span:nth-child(odd){color:var(--soft)}
+.amt{font-size:18px;font-weight:600}
+.copy{border:0;background:#F3E4C9;border-radius:999px;font-size:12px;padding:3px 10px;margin-left:6px;color:#5B4636}
+.chk{font-size:12.5px;border-radius:12px;padding:6px 10px}
+.chk.ok{background:#EEF0DF;color:#3E4A22}.chk.bad{background:#F6E3D8;color:#6B3A26}
+.media{display:flex;gap:8px;flex-wrap:wrap}
+.media button{width:84px;height:108px;padding:0;border:3px solid #fff;border-radius:12px;overflow:hidden;background:#EAD8BC;box-shadow:0 3px 8px rgba(80,60,45,.15);position:relative}
+.media img{width:100%;height:100%;object-fit:cover;display:block}
+.media .tag{position:absolute;left:4px;bottom:4px;font-size:10.5px;font-weight:600;background:rgba(51,38,29,.75);color:#fff;border-radius:999px;padding:1px 7px}
+.links{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.links a{display:flex;gap:8px;align-items:center;text-decoration:none;color:var(--ink);background:#fff;border-radius:12px;padding:7px 10px;font-size:13.5px}
+.links a i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--mocha);color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.links a span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.acts .btn{flex:1;min-width:120px}
+.empty{text-align:center;color:var(--soft);padding:50px 10px}
+.login{max-width:380px;margin:12vh auto 0;background:var(--card);border:5px solid #fff;border-radius:26px;padding:26px;box-shadow:0 12px 26px rgba(120,95,78,.18);text-align:center}
+.login img{width:150px}
+.login label{display:block;text-align:left;font-size:14px;font-weight:500;color:#5B4636;margin:12px 2px 6px}
+.login input{width:100%;font-family:inherit;font-size:16px;border:2px solid #E9DBBE;border-radius:14px;padding:11px 14px;outline:none}
+.login input:focus{border-color:var(--sage)}
+.err{color:#8A3B2A;font-size:13.5px;min-height:20px;margin-top:8px}
+.lb{position:fixed;inset:0;background:rgba(51,38,29,.75);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:88vh;border-radius:14px;border:5px solid #fff;background:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:#5B4636;color:#FFF8EC;padding:11px 20px;border-radius:999px;font-size:14px;transition:.25s;pointer-events:none;z-index:60}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="vLogin" class="login" hidden>
+  <img src="logo.png" alt="stickerlinecherryclub">
+  <h1 style="margin:8px 0 0;font-size:20px;font-weight:600;color:#5B4636">หลังบ้านร้านสติกเกอร์</h1>
+  <label for="lUser">ชื่อผู้ใช้</label><input id="lUser" autocomplete="username" autocapitalize="off">
+  <label for="lPass">รหัสผ่าน</label><input id="lPass" type="password" autocomplete="current-password">
+  <div class="err" id="lErr" role="alert"></div>
+  <button class="btn main" id="bLogin" style="width:100%;margin-top:6px">เข้าสู่ระบบ</button>
+</div>
+
+<div id="vApp" class="wrap" hidden>
+  <div class="top">
+    <img src="logo.png" alt="">
+    <h1>หลังบ้านร้านสติกเกอร์<small>stickerlinecherryclub · ตรวจสลิปแล้วกดยืนยัน</small></h1>
+    <span class="sp"></span>
+    <button class="btn" id="bRefresh">รีเฟรช</button>
+    <button class="btn ghost" id="bOut">ออกจากระบบ</button>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="list"></div>
+</div>
+
+<div class="lb" id="lb" hidden><img id="lbImg" alt="รูปขยาย"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const OWNER_EMAIL='praewkhwann@gmail.com',OWNER_USER='cherryclub';
+const STS=[['new','รอตรวจสลิป'],['paid','ยืนยันแล้ว รอส่ง'],['sent','ส่งของขวัญแล้ว'],['cancelled','ยกเลิก']];
+const stName=s=>(STS.find(x=>x[0]===s)||[,s])[1];
+const CFG=window.CC_CONFIG||{};const sb=window.supabase.createClient(CFG.url,CFG.key);
+let orders=[],filter='new',urls={};
+function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),1800)}
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function kind(u){u=String(u).toLowerCase();if(/melody|ringback|ringtone/.test(u))return'เมโลดี้';if(/theme/.test(u))return'ธีม';if(/emoji/.test(u))return'อิโมจิ';if(/sticker/.test(u))return'สติกเกอร์';return'ลิงก์'}
+const fmt=d=>new Date(d).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+async function load(){const {data,error}=await sb.from('sl_orders').select('*').order('created_at',{ascending:false}).limit(300);
+ if(error){toast('โหลดออเดอร์ไม่สำเร็จ: '+error.message);return}
+ orders=data||[];const paths=[];orders.forEach(o=>{if(o.slip)paths.push(o.slip);(o.pics||[]).forEach(p=>paths.push(p))});
+ urls={};for(let i=0;i<paths.length;i+=100){const {data:s}=await sb.storage.from('orders').createSignedUrls(paths.slice(i,i+100),3600);(s||[]).forEach(d=>{if(d.signedUrl)urls[d.path]=d.signedUrl})}
+ draw()}
+function draw(){const c={};STS.forEach(([k])=>c[k]=orders.filter(o=>o.status===k).length);
+ $('tabs').innerHTML=STS.map(([k,n])=>`<button class="tab${filter===k?' on':''}" data-f="${k}">${n}<b>${c[k]}</b></button>`).join('')+`<button class="tab${filter==='all'?' on':''}" data-f="all">ทั้งหมด<b>${orders.length}</b></button>`;
+ const L=orders.filter(o=>filter==='all'||o.status===filter);
+ if(!L.length){$('list').innerHTML='<div class="empty">ยังไม่มีออเดอร์ในหมวดนี้ค่ะ</div>';return}
+ $('list').innerHTML=L.map(o=>{const links=Array.isArray(o.links)?o.links:[];
+  const media=[o.slip?`<button data-img="${esc(urls[o.slip]||'')}"><img src="${esc(urls[o.slip]||'')}" alt="สลิป"><span class="tag">สลิป</span></button>`:''].concat((o.pics||[]).map((p,i)=>`<button data-img="${esc(urls[p]||'')}"><img src="${esc(urls[p]||'')}" alt="รูปชุด ${i+1}"><span class="tag">รูป ${i+1}</span></button>`)).join('');
+  const acts={new:`<button class="btn sage" data-act="paid" data-id="${o.id}">ยืนยันสลิป</button><button class="btn" data-act="cancelled" data-id="${o.id}">ยกเลิก</button>`,
+   paid:`<button class="btn main" data-act="sent" data-id="${o.id}">ส่งของขวัญแล้ว</button><button class="btn" data-act="new" data-id="${o.id}">กลับไปรอตรวจ</button>`,
+   sent:`<button class="btn" data-act="paid" data-id="${o.id}">กลับไปรอส่ง</button>`,
+   cancelled:`<button class="btn" data-act="new" data-id="${o.id}">กู้คืน</button><button class="btn ghost" data-del="${o.id}">ลบถาวร</button>`}[o.status]||'';
+  return `<div class="card"><div class="row"><span class="code">${esc(o.code)}</span><span class="time">${fmt(o.created_at)}</span><span class="st ${o.status}">${stName(o.status)}</span></div>
+   <div class="kv"><span>ไอดีไลน์</span><span><b>${esc(o.line_id)}</b><button class="copy" data-copy="${esc(o.line_id)}">คัดลอก</button></span><span>ยอดโอน</span><span class="amt">${Number(o.amount||0).toLocaleString('th-TH',{minimumFractionDigits:2})} ฿</span></div>
+   <div class="chk ${o.slip_ok?'ok':'bad'}">${o.slip_ok?'✓ QR บนสลิปเป็นรูปแบบธนาคารจริง':'! ระบบเช็ก QR บนสลิปไม่ผ่าน ตรวจยอดในแอปธนาคารให้ดีนะคะ'}</div>
+   ${links.length?`<ol class="links">${links.map((l,i)=>`<li><a href="${esc(l.u)}" target="_blank" rel="noopener"><i>${i+1}</i><span><b>${esc(kind(l.u))}</b> ${esc(l.n||l.u)}</span></a></li>`).join('')}</ol>`:'<div class="time">ไม่มีลิงก์ชุด (น่าจะสั่งในไลน์)</div>'}
+   <div class="media">${media}</div><div class="acts">${acts}</div></div>`}).join('')}
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-f],[data-act],[data-del],[data-img],[data-copy]');if(!t)return;
+ if(t.dataset.f){filter=t.dataset.f;draw();return}
+ if(t.dataset.img){if(t.dataset.img){$('lbImg').src=t.dataset.img;$('lb').hidden=false}return}
+ if(t.dataset.copy){try{await navigator.clipboard.writeText(t.dataset.copy);toast('คัดลอกไอดีไลน์แล้วค่ะ')}catch(er){toast(t.dataset.copy)}return}
+ if(t.dataset.act){t.disabled=true;const {error}=await sb.from('sl_orders').update({status:t.dataset.act}).eq('id',t.dataset.id);if(error){t.disabled=false;toast('บันทึกไม่สำเร็จ');return}const o=orders.find(x=>x.id===t.dataset.id);if(o)o.status=t.dataset.act;draw();toast('อัปเดตแล้วค่ะ ✓');return}
+ if(t.dataset.del){if(!confirm('ลบออเดอร์นี้ถาวร? รูปสลิปจะถูกลบด้วย'))return;const o=orders.find(x=>x.id===t.dataset.del);const fs=[o&&o.slip,...((o&&o.pics)||[])].filter(Boolean);if(fs.length){try{await sb.storage.from('orders').remove(fs)}catch(er){}}const {error}=await sb.from('sl_orders').delete().eq('id',t.dataset.del);if(error){toast('ลบไม่สำเร็จ');return}orders=orders.filter(x=>x.id!==t.dataset.del);draw();toast('ลบแล้วค่ะ')}});
+$('lb').onclick=()=>$('lb').hidden=true;
+async function doLogin(){const u=$('lUser').value.trim().toLowerCase(),pw=$('lPass').value;$('lErr').textContent='';
+ if(!u||!pw){$('lErr').textContent='ใส่ชื่อผู้ใช้และรหัสผ่านก่อนนะคะ';return}
+ if(u!==OWNER_USER&&u!==OWNER_EMAIL){$('lErr').textContent='ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกนะคะ';return}
+ $('bLogin').disabled=true;$('bLogin').textContent='กำลังเข้า…';const {error}=await sb.auth.signInWithPassword({email:OWNER_EMAIL,password:pw});$('bLogin').disabled=false;$('bLogin').textContent='เข้าสู่ระบบ';
+ if(error){$('lErr').textContent='ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกนะคะ';return}show(true)}
+$('bLogin').onclick=doLogin;$('lPass').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
+$('bOut').onclick=async()=>{await sb.auth.signOut();show(false)};
+$('bRefresh').onclick=()=>{load();toast('รีเฟรชแล้วค่ะ')};
+function show(on){$('vLogin').hidden=on;$('vApp').hidden=!on;if(on)load()}
+sb.auth.getSession().then(({data})=>show(!!(data&&data.session)));
+setInterval(()=>{if(!$('vApp').hidden&&document.visibilityState==='visible')load()},45000);
+</script>
+</body>
+</html>
