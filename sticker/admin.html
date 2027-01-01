@@ -6,7 +6,10 @@
 <title>หลังบ้าน · stickerlinecherryclub</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="logo.png">
-<link rel="apple-touch-icon" href="logo.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="admin-manifest.json">
+<meta name="apple-mobile-web-app-title" content="หลังบ้าน">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500;600&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="../config.js"></script>
@@ -14,7 +17,7 @@
 :root{--cream:#F3E4C9;--card:#FFF8EC;--mocha:#A98B76;--taupe:#BFA28C;--sage:#BABF94;--ink:#33261D;--soft:#6A5546}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--cream)}
-body{font-family:Mitr,sans-serif;font-weight:300;color:var(--ink);min-height:100vh;background-image:linear-gradient(rgba(169,139,118,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(169,139,118,.14) 1px,transparent 1px);background-size:22px 22px}
+body{font-family:Mitr,sans-serif;font-weight:300;color:var(--ink);min-height:100vh;background:radial-gradient(circle at 8% 12%,rgba(186,191,148,.22),transparent 38%),radial-gradient(circle at 92% 30%,rgba(191,162,140,.20),transparent 40%),radial-gradient(circle at 20% 88%,rgba(255,248,236,.7),transparent 42%),#F3E4C9;background-attachment:fixed}
 button{font-family:inherit;cursor:pointer}
 .wrap{max-width:1100px;margin:0 auto;padding:24px 18px 60px}
 .top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
@@ -112,7 +115,7 @@ button{font-family:inherit;cursor:pointer}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-const APP_V='2';
+const APP_V='3';
 (function(){if(!/github\.io$/.test(location.hostname))return;const go=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APP_V='(\d+)'/);if(m&&m[1]!==APP_V){const u=new URL(location.href);if(u.searchParams.get('v')===m[1])return;u.searchParams.set('v',m[1]);location.replace(u.toString())}}).catch(()=>{});go();document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()})})();
 const $=id=>document.getElementById(id);
 const OWNER_EMAIL='praewkhwann@gmail.com',OWNER_USER='bobow';

@@ -10,7 +10,7 @@
 html{scroll-behavior:smooth;background:#F3E4C9}
 body{margin:0;-webkit-tap-highlight-color:transparent}
 a{color:#5B4636}
-.grid{background-image:linear-gradient(rgba(169,139,118,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(169,139,118,.14) 1px,transparent 1px);background-size:22px 22px}
+.grid{background:radial-gradient(circle at 8% 12%,rgba(186,191,148,.22),transparent 38%),radial-gradient(circle at 92% 30%,rgba(191,162,140,.20),transparent 40%),radial-gradient(circle at 20% 88%,rgba(255,248,236,.7),transparent 42%),#F3E4C9;background-attachment:fixed}
 .tape{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.38) 0 6px,transparent 6px 12px)}
 button{font-family:Mitr,sans-serif;cursor:pointer}
 .page [id]{scroll-margin-top:16px}
@@ -263,7 +263,10 @@ html,body{background:#F3E4C9}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="../config.js"></script>
 <link rel="icon" href="logo.png">
-<link rel="apple-touch-icon" href="logo.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-title" content="stickerline">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="description" content="stickerlinecherryclub สติกเกอร์ ธีม อิโมจิ เมโลดี้ไลน์ กดส่งเอง เหรียญแท้">
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 </head>
@@ -477,7 +480,7 @@ html,body{background:#F3E4C9}
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="ดูรูป"><img id="lbImg" alt=""><p id="lbCap"></p><button id="lbX" type="button">ปิด</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-const APP_V='2';
+const APP_V='3';
 (function(){if(!/github\.io$/.test(location.hostname))return;const go=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APP_V='(\d+)'/);if(m&&m[1]!==APP_V){const u=new URL(location.href);if(u.searchParams.get('v')===m[1])return;u.searchParams.set('v',m[1]);location.replace(u.toString())}}).catch(()=>{});go();document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()})})();
 // แก้ข้อมูลบัญชีตรงนี้
 const PAY={no:'440-3-06110-4'};
