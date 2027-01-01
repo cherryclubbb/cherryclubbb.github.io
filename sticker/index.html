@@ -183,6 +183,31 @@ button{font-family:Mitr,sans-serif;cursor:pointer}
 .lk:nth-child(odd){rotate:-.6deg}.lk:nth-child(even){rotate:.6deg}
 @keyframes lkin{from{transform:translateY(-14px) scale(.6) rotate(-8deg);opacity:0}}
 .lk.out{animation:lkout .35s ease forwards}
+.lk{flex-wrap:wrap}
+.prs{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;padding:2px 2px 2px 38px}
+.prs::-webkit-scrollbar{display:none}
+.pc{flex-shrink:0;min-height:34px;border:2px solid #F1E4CB;background:#FFFCF5;color:#5B4636;border-radius:999px;padding:0 10px;font:500 12.5px Mitr,sans-serif;cursor:pointer;transition:transform .15s,background .15s}
+.pc b{font-weight:600}
+.pc.on{background:#BABF94;border-color:#fff;color:#2F241C;box-shadow:0 3px 8px rgba(120,130,80,.3);transform:translateY(-1px) rotate(-2deg)}
+.lk.need .prs{animation:wig .45s ease}.lk.need{border-color:#C98B7A}
+.thumbs div{overflow:visible!important}
+.thumbs div img{border-radius:11px}
+.tsel{position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);max-width:100%;font:600 11px Mitr,sans-serif;color:#2F241C;background:#FFF8EC;border:2px solid #fff;border-radius:999px;padding:4px 8px;box-shadow:0 3px 8px rgba(80,60,45,.2);-webkit-appearance:none;appearance:none;text-align:center;cursor:pointer}
+.tsel.on{background:#BABF94}.tsel.need{background:#F6E3D8;animation:wig .45s ease}
+.thumbs{padding-bottom:12px;row-gap:22px!important}
+.totbox{display:flex;align-items:center;gap:12px;background:#A98B76;color:#2F241C;border:4px solid #fff;border-radius:20px;padding:12px 14px;box-shadow:0 6px 14px rgba(120,95,78,.2);transform:rotate(-.6deg)}
+.totbox small{display:block;font-size:12.5px;color:#3E2F25}
+.totbox b{display:block;font-size:26px;font-weight:600;line-height:1.15}
+.totbox .sp{flex:1}
+.totbox button{min-height:44px;border:0;border-radius:999px;background:#FFF8EC;color:#33261D;padding:0 14px;font:500 14px Mitr,sans-serif;box-shadow:0 3px 0 #8E7260;cursor:pointer}
+.totbox.zero{background:#E9DBBE;transform:none}
+.totbox.bump{animation:bump .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump{40%{transform:scale(1.05) rotate(1deg)}}
+.rules{margin:10px 0 0;padding:10px 14px 10px 30px;background:#FFFCF5;border-radius:16px;font-size:12.5px;line-height:1.6;color:#5B4636}
+.osum{background:#F3E4C9;border-radius:16px;padding:10px 14px;margin:0 0 12px;font-size:13.5px;line-height:1.55;color:#5B4636}
+.osum b.big{font-size:22px;color:#33261D}
+.fi[readonly]{background:#F3E4C9;font-weight:600}
+
 @keyframes lkout{to{transform:translateX(60px) rotate(10deg);opacity:0}}
 .lk .n{width:28px;height:28px;border-radius:50%;background:#A98B76;color:#fff;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:2px solid #fff;box-shadow:0 2px 5px rgba(80,60,45,.2)}
 .lk .ty{font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;background:#EEF0DF;color:#3E4A22;flex-shrink:0}
@@ -393,8 +418,14 @@ html,body{background:#F3E4C9}
       <label class="addimg" for="fPics"><input id="fPics" type="file" accept="image/*" multiple hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="9" cy="9" r="2"></circle><path d="M21 15l-5-5L5 21"></path></svg>แนบรูปแคปชุดที่อยากได้</label>
     </div>
     <div class="wstep">
-      <div class="wh"><span class="num">2</span>โอนเงิน</div>
-      <a class="addimg" href="#pay" style="text-decoration:none">ดูเลขบัญชีและ QR</a>
+      <div class="wh"><span class="num">2</span>โอนเงินตามยอดนี้</div>
+      <div class="totbox zero" id="totBox"><div><small id="totS">เลือกราคาแต่ละชุดก่อนนะคะ</small><b id="totV">0 ฿</b></div><span class="sp"></span><button type="button" id="totQR">QR ยอดนี้</button></div>
+      <ol class="rules">
+        <li>โอนให้ <b>ตรงกับยอดด้านบน</b> ระบบจะเทียบกับยอดในสลิป</li>
+        <li>สลิปต้องเห็น <b>QR มุมล่าง</b> ชัดๆ และใช้ได้ครั้งเดียว</li>
+        <li>โอนเกินหรือขาด ทักไลน์ร้านได้เลยนะคะ</li>
+      </ol>
+      <a class="addimg" href="#pay" style="text-decoration:none">ดูเลขบัญชีไทยพาณิชย์</a>
     </div>
     <div class="wstep" style="border:0;padding-bottom:0">
       <div class="wh"><span class="num">3</span>แนบสลิป พร้อมแจ้งไอดีไลน์</div>
@@ -447,6 +478,7 @@ html,body{background:#F3E4C9}
       <h3 id="sheetTitle" style="margin:0;font-size:21px;font-weight:600;color:#5B4636">แนบสลิปการโอน</h3>
       <button id="sheetX" class="xbtn" aria-label="ปิด"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
     </div>
+    <div class="osum" id="oSum" hidden></div>
     <div class="alt">สะดวกส่งในไลน์มากกว่า? <a href="https://lin.ee/0XKYKGb">ส่งสลิปทางไลน์แทนได้เลยค่ะ</a></div>
     <form id="slipForm" novalidate>
       <label class="drop" id="drop" for="fSlip">
@@ -460,7 +492,7 @@ html,body{background:#F3E4C9}
       </div>
       <label class="fl" for="fName">ไอดีไลน์ของคุณ</label>
       <input id="fName" class="fi" placeholder="ไอดีที่ให้ร้านส่งของขวัญ" autocapitalize="off" autocomplete="off">
-      <label class="fl" for="fAmt">ยอดที่โอน (บาท) <small style="font-weight:300;color:#6A5546">· อ่านจากสลิปให้ แก้ได้</small></label>
+      <label class="fl" for="fAmt" id="fAmtL">ยอดที่โอน (บาท) <small style="font-weight:300;color:#6A5546">· อ่านจากสลิปให้ แก้ได้</small></label>
       <input id="fAmt" class="fi" inputmode="decimal" placeholder="แนบสลิปแล้วยอดจะขึ้นเอง">
       <button id="sendBtn" class="send" type="submit">ส่งสลิปให้ร้านตรวจ</button>
       <div style="font-size:12.5px;color:#6A5546;text-align:center;margin-top:10px;line-height:1.5">ร้านจะตรวจสลิปอีกครั้งแล้วกดยืนยันให้นะคะ</div>
@@ -480,7 +512,7 @@ html,body{background:#F3E4C9}
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="ดูรูป"><img id="lbImg" alt=""><p id="lbCap"></p><button id="lbX" type="button">ปิด</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-const APP_V='3';
+const APP_V='4';
 (function(){if(!/github\.io$/.test(location.hostname))return;const go=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APP_V='(\d+)'/);if(m&&m[1]!==APP_V){const u=new URL(location.href);if(u.searchParams.get('v')===m[1])return;u.searchParams.set('v',m[1]);location.replace(u.toString())}}).catch(()=>{});go();document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()})})();
 // แก้ข้อมูลบัญชีตรงนี้
 const PAY={no:'440-3-06110-4'};
@@ -511,16 +543,42 @@ logo.onclick=(e)=>{logo.classList.remove('spin');void logo.offsetWidth;logo.clas
 const sheetBg=document.getElementById('sheetBg');
 function openS(el){el.hidden=false;document.body.style.overflow='hidden'}
 function closeS(el){el.hidden=true;if(![...document.querySelectorAll('.sheet-bg')].some(x=>!x.hidden))document.body.style.overflow=''}
-function openSheet(){openS(sheetBg);warmOCR()}
+let mode='slip';
+function openSheet(web){
+ if(web||links.length||pics.length){
+  if(!links.length&&!pics.length){sfx('no');toast('วางลิงก์หรือแนบรูปชุดที่อยากได้ก่อนนะคะ');webBox.scrollIntoView({behavior:'smooth',block:'start'});return}
+  const miss=missing();if(miss){sfx('no');toast('เลือกราคาให้ครบทุกชุดก่อนนะคะ');miss.classList.remove('need');void miss.offsetWidth;miss.classList.add('need');miss.scrollIntoView({behavior:'smooth',block:'center'});return}
+  mode='web'}else mode='slip';
+ const T=total();oSum.hidden=mode!=='web';
+ if(mode==='web'){const n=links.length+pics.length;oSum.innerHTML='ออเดอร์ '+n+' ชุด · ยอดที่ต้องโอน<br><b class="big">'+baht(T)+' ฿</b>';fAmt.value=String(T);fAmt.readOnly=true;fAmtL.innerHTML='ยอดที่ต้องโอน (บาท) <small style="font-weight:300;color:#6A5546">· ยอดในสลิปต้องตรงกันนะคะ</small>'}
+ else{fAmt.readOnly=false;if(fAmt.value&&!slipFile)fAmt.value='';fAmtL.innerHTML='ยอดที่โอน (บาท) <small style="font-weight:300;color:#6A5546">· อ่านจากสลิปให้ แก้ได้</small>'}
+ if(slipFile)recheck();
+ openS(sheetBg);warmOCR()}
 function closeSheet(){closeS(sheetBg)}
-slipOpen.onclick=openSheet;slipOpen2.onclick=openSheet;sheetX.onclick=closeSheet;
+slipOpen.onclick=()=>openSheet(false);slipOpen2.onclick=()=>openSheet(true);sheetX.onclick=closeSheet;
 document.querySelectorAll('.sheet-bg').forEach(bg=>{bg.addEventListener('click',e=>{if(e.target===bg)closeS(bg)});bg.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeS(bg))});
 document.querySelectorAll('.way').forEach(b=>b.onclick=()=>openS(document.getElementById(b.dataset.sheet)));
 goWeb.onclick=()=>{closeS(webSheet);const w=document.getElementById('webBox');w.scrollIntoView({behavior:reduce.matches?'auto':'smooth',block:'center'});w.classList.remove('flash');void w.offsetWidth;w.classList.add('flash');0};
 // รูปชุดที่อยากได้
 let pics=[];
-fPics.onchange=()=>{[...fPics.files].forEach(f=>{if(pics.length<6)pics.push(f)});fPics.value='';drawThumbs()};
-function drawThumbs(){thumbs.innerHTML='';pics.forEach((f,i)=>{const d=document.createElement('div');const im=document.createElement('img');im.src=URL.createObjectURL(f);im.alt='รูปชุดที่อยากได้ '+(i+1);const n=document.createElement('span');n.className='tn';n.textContent=i+1;const x=document.createElement('button');x.type='button';x.textContent='×';x.className='x';x.setAttribute('aria-label','ลบรูปนี้');x.onclick=(e)=>{e.stopPropagation();sfx('del');pics.splice(i,1);drawThumbs()};d.onclick=()=>showLB(im.src,'รูปที่ '+(i+1)+' จาก '+pics.length);d.append(im,n,x);thumbs.appendChild(d)})}
+fPics.onchange=()=>{[...fPics.files].forEach(f=>{if(pics.length<6){f.k='';pics.push(f)}});fPics.value='';drawThumbs()};
+function drawThumbs(){thumbs.innerHTML='';pics.forEach((f,i)=>{const d=document.createElement('div');const im=document.createElement('img');im.src=URL.createObjectURL(f);im.alt='รูปชุดที่อยากได้ '+(i+1);const n=document.createElement('span');n.className='tn';n.textContent=i+1;const x=document.createElement('button');x.type='button';x.textContent='×';x.className='x';x.setAttribute('aria-label','ลบรูปนี้');x.onclick=(e)=>{e.stopPropagation();sfx('del');pics.splice(i,1);drawThumbs()};const sel=document.createElement('select');sel.className='tsel'+(f.k?' on':'');sel.setAttribute('aria-label','ราคาของรูปที่ '+(i+1));sel.innerHTML='<option value="">เลือกราคา ▾</option>'+PRICES.map(P=>'<option value="'+P.k+'"'+(f.k===P.k?' selected':'')+'>'+P.l+' · '+P.p+'฿</option>').join('');sel.onclick=e=>e.stopPropagation();sel.onchange=()=>{f.k=sel.value;sel.className='tsel'+(f.k?' on':'');sfx('add');updTotal()};
+ d.onclick=()=>showLB(im.src,'รูปที่ '+(i+1)+' จาก '+pics.length);d.append(im,n,x,sel);thumbs.appendChild(d)});updTotal()}
+// ---------- ราคาต่อชุด + ยอดรวม ----------
+const PRICES=[{k:'c50',l:'50 coin',p:25},{k:'c85',l:'85 coin',p:45},{k:'c100',l:'100 coin',p:50},{k:'c150',l:'150 coin',p:75},{k:'mel',l:'เมโลดี้',p:45}];
+const priceOf=k=>(PRICES.find(P=>P.k===k)||{}).p||0;
+const baht=v=>Number(v).toLocaleString('th-TH',{maximumFractionDigits:2});
+function total(){return links.reduce((a,L)=>a+priceOf(L.k),0)+pics.reduce((a,f)=>a+priceOf(f.k),0)}
+function missing(){const i=links.findIndex(L=>!L.k);if(i>=0)return linkList.children[i];const j=pics.findIndex(f=>!f.k);if(j>=0)return thumbs.children[j].querySelector('select');return null}
+let lastT=-1;
+function updTotal(){const T=total(),n=links.length+pics.length,m=links.filter(L=>!L.k).length+pics.filter(f=>!f.k).length;
+ totV.textContent=baht(T)+' ฿';totS.textContent=!n?'วางลิงก์หรือแนบรูปชุดก่อนนะคะ':m?'ยังไม่ได้เลือกราคาอีก '+m+' ชุด':'ยอดที่ต้องโอน · '+n+' ชุด';
+ totBox.classList.toggle('zero',!T||!!m);if(T!==lastT&&lastT>=0){totBox.classList.remove('bump');void totBox.offsetWidth;totBox.classList.add('bump')}lastT=T}
+// QR พร้อมเพย์แบบใส่ยอดให้เลย
+const PP_ACC='0016A000000677010111'+'0315004999258234698';
+function ppPayload(amt){const a=amt>0?Number(amt).toFixed(2):'';let p='000201'+(a?'010212':'010211')+'29'+String(PP_ACC.length).padStart(2,'0')+PP_ACC+'5303764'+(a?'54'+String(a.length).padStart(2,'0')+a:'')+'5802TH6304';return p+crc16(p)}
+function qrURL(amt){const q=qrcode(0,'M');q.addData(ppPayload(amt));q.make();return q.createDataURL(8,16)}
+totQR.onclick=()=>{const T=total();if(!T||missing()){sfx('no');toast(!(links.length+pics.length)?'วางลิงก์หรือแนบรูปชุดก่อนนะคะ':'เลือกราคาให้ครบทุกชุดก่อนนะคะ');return}showLB(qrURL(T),'QR ยอด '+baht(T)+' บาท · กดค้างที่รูปเพื่อบันทึกได้เลยค่ะ')};
 function showLB(src,cap){lbImg.src=src;lbCap.textContent=cap||'';lb.hidden=false;document.body.style.overflow='hidden';sfx('open')}
 function hideLB(){lb.hidden=true;if(![...document.querySelectorAll('.sheet-bg')].some(x=>!x.hidden))document.body.style.overflow=''}
 lbX.onclick=hideLB;lb.addEventListener('click',e=>{if(e.target===lb)hideLB()});
@@ -531,7 +589,7 @@ function warmOCR(){if(ocrP)return ocrP;ocrP=(async()=>{const C='https://cdn.jsde
  await w.setParameters({tessedit_char_whitelist:'0123456789.,',tessedit_pageseg_mode:'11'});ocrW=w;return w})().catch(e=>{console.warn('ocr',e);ocrP=null;return null});return ocrP}
 function shrink(im,max){const c=document.createElement('canvas');const sc=Math.min(1,max/Math.max(im.width,im.height));c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);const x=c.getContext('2d');x.filter='grayscale(1) contrast(1.4)';x.drawImage(im,0,0,c.width,c.height);return c}
 const fSlip=document.getElementById('fSlip'),prev=document.getElementById('slipPrev'),dropTxt=document.getElementById('dropTxt');
-let slipFile=null,slipQR=null,qrOK=false;
+let slipFile=null,slipQR=null,qrOK=false,qrBad=false,amts=[],ocrDone=false,ocrRead=null;
 function load(src,test){return test()?Promise.resolve():new Promise(r=>{const sc=document.createElement('script');sc.src=src;sc.onload=r;sc.onerror=r;document.head.appendChild(sc)})}
 function setCk(el,st,msg){el.className='ck'+(st?' '+st:'');el.querySelector('span').textContent=msg}
 // CRC16-CCITT (ใช้ตรวจว่า QR บนสลิปเป็นรูปแบบของธนาคารจริง)
@@ -547,18 +605,26 @@ prev.addEventListener('click',e=>{if(!prev.hidden){e.preventDefault();showLB(pre
 fSlip.onchange=async()=>{const f=fSlip.files[0];if(!f)return;slipFile=f;drop.classList.remove('bad');
  const url=URL.createObjectURL(f);prev.src=url;prev.hidden=false;dropTxt.hidden=true;checks.hidden=false;
  setCk(ckQR,'','กำลังอ่าน QR บนสลิป…');setCk(ckAmt,'','กำลังอ่านยอดเงิน…');
- const im=await readImg(url);if(!im){setCk(ckQR,'bad','เปิดรูปนี้ไม่ได้ ลองรูปอื่นนะคะ');setCk(ckAmt,'bad','อ่านยอดไม่ได้');return}
+ const im=await readImg(url);if(!im){qrBad=true;ocrDone=true;setCk(ckQR,'bad','เปิดรูปนี้ไม่ได้ ลองรูปอื่นนะคะ');setCk(ckAmt,'bad','อ่านยอดไม่ได้');return}
  await load('https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js',()=>window.jsQR);
  let txt=null;try{const c=document.createElement('canvas');const sc=Math.min(1,1400/Math.max(im.width,im.height));c.width=im.width*sc;c.height=im.height*sc;const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);const q=window.jsQR&&jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height);txt=q?q.data:null}catch(e){}
- slipQR=txt;const r=checkSlipQR(txt);qrOK=r.ok;setCk(ckQR,r.ok?'ok':'bad',r.msg);
+ slipQR=txt;const r=checkSlipQR(txt);qrOK=r.ok;qrBad=!txt||/^000201/.test(txt);setCk(ckQR,r.ok?'ok':'bad',qrBad?r.msg+' (ส่งสลิปนี้ไม่ได้)':r.msg);amts=[];ocrDone=false;ocrRead=null;
  // อ่านยอดเงินด้วย OCR
  const w=await Promise.race([warmOCR(),new Promise(r=>setTimeout(()=>r(null),25000))]);
- if(!w){setCk(ckAmt,'bad','อ่านยอดอัตโนมัติไม่ได้ พิมพ์ยอดเองได้เลยค่ะ');return}
+ if(!w){ocrDone=true;recheck();return}
  try{const {data}=await Promise.race([w.recognize(shrink(im,1000)),new Promise((_,j)=>setTimeout(()=>j('t'),15000))]);
   const cand=(data.words||[]).map(x=>({t:x.text.replace(/,/g,''),h:x.bbox.y1-x.bbox.y0})).filter(x=>/^\d{1,6}\.\d{2}$/.test(x.t)&&+x.t>0);
   if(!cand.length){(data.text.replace(/,/g,'').match(/\d+\.\d{2}(?!\d)/g)||[]).map(Number).filter(n=>n>0&&n<1e6).forEach(n=>cand.push({t:String(n),h:0}))}
-  if(cand.length){cand.sort((p,q)=>q.h-p.h||(+q.t)-(+p.t));const v=+cand[0].t;fAmt.value=(v%1?v.toFixed(2):String(v));fAmt.classList.remove('bad');setCk(ckAmt,'ok','อ่านยอดได้ '+v.toFixed(2)+' บาท เช็กให้ตรงอีกทีนะคะ')}
-  else setCk(ckAmt,'bad','อ่านยอดไม่เจอ พิมพ์ยอดเองได้เลยค่ะ')}catch(e){setCk(ckAmt,'bad','อ่านยอดอัตโนมัติไม่ได้ พิมพ์ยอดเองได้เลยค่ะ')}};
+  cand.sort((p,q)=>q.h-p.h||(+q.t)-(+p.t));amts=cand.map(c=>+c.t)}catch(e){amts=[]}
+ if(f!==slipFile)return;ocrDone=true;recheck()};
+// เทียบยอดในสลิปกับยอดที่ต้องโอน
+function recheck(){if(!ocrDone){return}const T=total();ocrRead=null;
+ if(mode==='web'){if(!amts.length){setCk(ckAmt,'bad','ระบบอ่านยอดในสลิปไม่ได้ ร้านจะเช็กยอดให้อีกทีนะคะ');return}
+  const hit=amts.find(v=>Math.abs(v-T)<0.01);
+  if(hit!=null){ocrRead=hit;setCk(ckAmt,'ok','ยอดในสลิป '+baht(hit)+' บาท ตรงกับยอดที่ต้องโอนค่ะ ♡')}
+  else{ocrRead=amts[0];setCk(ckAmt,'bad','ยอดในสลิป ('+baht(amts[0])+'฿) ไม่ตรงกับยอดที่ต้องโอน '+baht(T)+'฿ นะคะ ส่งสลิปนี้ไม่ได้')}
+ }else{if(amts.length){const v=amts[0];ocrRead=v;fAmt.value=(v%1?v.toFixed(2):String(v));fAmt.classList.remove('bad');setCk(ckAmt,'ok','อ่านยอดได้ '+v.toFixed(2)+' บาท เช็กให้ตรงอีกทีนะคะ')}
+  else setCk(ckAmt,'bad','อ่านยอดไม่เจอ พิมพ์ยอดเองได้เลยค่ะ')}}
 setTimeout(()=>{if('requestIdleCallback' in window)requestIdleCallback(()=>warmOCR());else warmOCR()},4000);
 ['fName','fAmt'].forEach(id=>document.getElementById(id).addEventListener('input',e=>e.target.classList.remove('bad')));
 const CFG=window.CC_CONFIG||{};let sb=null;try{if(CFG.url&&CFG.key&&window.supabase)sb=window.supabase.createClient(CFG.url,CFG.key)}catch(e){}
@@ -568,26 +634,34 @@ slipForm.onsubmit=async(e)=>{e.preventDefault();let ok=true;
  [['fName',v=>v.trim()],['fAmt',v=>parseFloat(v)>0]].forEach(([id,t])=>{const el=document.getElementById(id);const g=t(el.value);el.classList.toggle('bad',!g);if(!g)ok=false});
  if(!slipFile){drop.classList.add('bad');ok=false}
  if(!ok){sfx('no');toast('แนบสลิปและกรอกให้ครบนะคะ');return}
+ if(qrBad){sfx('no');drop.classList.add('bad');toast('รูปนี้ไม่ใช่สลิปโอนเงินนะคะ แนบสลิปที่เห็น QR มุมล่างได้เลยค่ะ');return}
+ if(!ocrDone){toast('รอระบบเช็กยอดในสลิปแป๊บนึงนะคะ…');return}
+ if(mode==='web'&&ocrRead!=null&&Math.abs(ocrRead-total())>=0.01){sfx('no');toast('ยอดในสลิปไม่ตรงกับยอดที่ต้องโอนค่ะ ทักไลน์ร้านได้เลยนะคะ');return}
  if(!sb){toast('ระบบยังไม่พร้อม ลองใหม่อีกครั้ง หรือส่งสลิปทาง LINE นะคะ');return}
  sendBtn.disabled=true;sendBtn.textContent='กำลังส่ง…';
  try{const slipPath=await up(slipFile,'slips');const picPaths=[];for(const f of pics)picPaths.push(await up(f,'pics'));
-  const {data,error}=await sb.rpc('sl_place_order',{p_line:fName.value.trim(),p_links:links,p_pics:picPaths,p_amount:parseFloat(fAmt.value),p_slip:slipPath,p_ref:slipQR||null,p_ok:!!qrOK});
+  const {data,error}=mode==='web'
+   ?await sb.rpc('sl_place_order2',{p_line:fName.value.trim(),p_links:links.map(L=>({u:L.u,n:L.n,k:L.k,p:priceOf(L.k)})),p_pics:picPaths,p_pic_prices:pics.map(f=>priceOf(f.k)),p_amount:total(),p_slip:slipPath,p_ref:slipQR||null,p_ok:!!qrOK,p_read:ocrRead})
+   :await sb.rpc('sl_send_slip',{p_line:fName.value.trim(),p_amount:parseFloat(fAmt.value),p_slip:slipPath,p_ref:slipQR||null,p_ok:!!qrOK,p_read:ocrRead});
   if(error)throw error;
   code.textContent=data;slipForm.hidden=true;done.hidden=false;sfx('done');toast((links.length||pics.length)?'ส่งออเดอร์และสลิปแล้วค่ะ ♡':'ส่งสลิปแล้วค่ะ ♡');
   links=[];pics=[];drawLinks();drawThumbs();
- }catch(er){const m=String((er&&er.message)||er);sfx('no');toast(/dup_slip/.test(m)?'สลิปนี้เคยส่งเข้ามาแล้วค่ะ ถ้าสงสัยทักไลน์ร้านได้เลยนะคะ':/bad_amount/.test(m)?'ยอดเงินดูไม่ถูกต้อง เช็กอีกทีนะคะ':'ส่งไม่สำเร็จ ลองใหม่อีกครั้ง หรือส่งทาง LINE ได้นะคะ')}
+ }catch(er){const m=String((er&&er.message)||er);sfx('no');toast(/amt_mismatch/.test(m)?'ยอดไม่ตรงกับราคาที่เลือกค่ะ เช็กอีกทีนะคะ':/bad_price|no_items/.test(m)?'เลือกราคาให้ครบทุกชุดก่อนนะคะ':/dup_slip/.test(m)?'สลิปนี้เคยส่งเข้ามาแล้วค่ะ ถ้าสงสัยทักไลน์ร้านได้เลยนะคะ':/bad_amount/.test(m)?'ยอดเงินดูไม่ถูกต้อง เช็กอีกทีนะคะ':'ส่งไม่สำเร็จ ลองใหม่อีกครั้ง หรือส่งทาง LINE ได้นะคะ')}
  finally{sendBtn.disabled=false;sendBtn.textContent='ส่งสลิปให้ร้านตรวจ'}};
-again.onclick=()=>{slipForm.reset();slipFile=null;prev.hidden=true;dropTxt.hidden=false;checks.hidden=true;done.hidden=true;slipForm.hidden=false;closeSheet()};
+again.onclick=()=>{slipForm.reset();slipFile=null;amts=[];ocrDone=false;ocrRead=null;qrBad=false;drop.classList.remove('bad');prev.hidden=true;dropTxt.hidden=false;checks.hidden=true;done.hidden=true;slipForm.hidden=false;closeSheet()};
 
 // ---------- ลิงก์ชุดที่อยากได้: แตะแล้ววางทีเดียว ----------
 let links=[];
 function kind(u){u=u.toLowerCase();if(/melody|ringback|ringtone/.test(u))return'เมโลดี้';if(/theme/.test(u))return'ธีม';if(/emoji/.test(u))return'อิโมจิ';if(/sticker/.test(u))return'สติกเกอร์';return'ลิงก์'}
 function short(u){return u.replace(/^https?:\/\//,'').replace(/^www\./,'')}
-function drawLinks(){linkList.innerHTML='';links.forEach((L,i)=>{const li=document.createElement('li');li.className='lk';li.innerHTML='<span class="n">'+(i+1)+'</span><span class="ty">'+kind(L.u)+'</span><span class="tx"><span class="nm"></span><span class="u"></span></span><button class="x" type="button" aria-label="ลบลิงก์ที่ '+(i+1)+'">×</button>';li.querySelector('.nm').textContent=L.n;if(!L.n)li.querySelector('.nm').remove();li.querySelector('.u').textContent=short(L.u);li.querySelector('.x').onclick=()=>{sfx('del');li.classList.add('out');setTimeout(()=>{links.splice(i,1);drawLinks()},300)};linkList.appendChild(li)});
+function drawLinks(){linkList.innerHTML='';links.forEach((L,i)=>{const li=document.createElement('li');li.className='lk';li.innerHTML='<span class="n">'+(i+1)+'</span><span class="ty">'+kind(L.u)+'</span><span class="tx"><span class="nm"></span><span class="u"></span></span><button class="x" type="button" aria-label="ลบลิงก์ที่ '+(i+1)+'">×</button>';li.querySelector('.nm').textContent=L.n;if(!L.n)li.querySelector('.nm').remove();li.querySelector('.u').textContent=short(L.u);li.querySelector('.x').onclick=()=>{sfx('del');li.classList.add('out');setTimeout(()=>{links.splice(i,1);drawLinks()},300)};
+  const prs=document.createElement('div');prs.className='prs';prs.setAttribute('role','group');prs.setAttribute('aria-label','ราคาของชุดที่ '+(i+1));
+  PRICES.forEach(P=>{const b=document.createElement('button');b.type='button';b.className='pc'+(L.k===P.k?' on':'');b.innerHTML=P.l+' <b>'+P.p+'฿</b>';b.setAttribute('aria-pressed',L.k===P.k);b.onclick=()=>{L.k=P.k;li.classList.remove('need');prs.querySelectorAll('.pc').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});sfx('add');updTotal()};prs.appendChild(b)});
+  li.appendChild(prs);linkList.appendChild(li)});updTotal();
  pzT.textContent=links.length?'แตะแล้วกด “วาง” เพิ่มได้อีก ('+links.length+' ชุด)':'แตะแล้วกด “วาง” ได้เลย'}
 // แยกลิงก์ + ชื่อชุด จากข้อความที่ LINE คัดลอกมา เช่น "[ชื่อชุด] https://line.me/S/sticker/..."
 function parse(text){const out=[];const re=/https?:\/\/[^\s"'<>\]\[)]+/g;let m,last=0;while((m=re.exec(text))){const before=text.slice(last,m.index);let n=(before.match(/\[([^\]]+)\]?[^\[]*$/)||[])[1]||before.replace(/https?:\/\/\S+/g,'').trim();n=n.replace(/^[\s\-–:|•]+|[\s\-–:|•]+$/g,'').slice(0,60);out.push({u:m[0].replace(/[.,]+$/,''),n});last=re.lastIndex}return out}
-function addFrom(text){const f=parse(text);let n=0;f.forEach(L=>{if(!links.some(x=>x.u===L.u)&&links.length<20){links.push(L);n++}});if(n)drawLinks();return{found:f.length,n}}
+function addFrom(text){const f=parse(text);let n=0;f.forEach(L=>{if(!links.some(x=>x.u===L.u)&&links.length<20){L.k=/melody|ringback|ringtone/i.test(L.u)?'mel':'';links.push(L);n++}});if(n)drawLinks();return{found:f.length,n}}
 function takeInput(){const v=fLinkIn.value;if(!v.trim())return;fLinkIn.value='';const r=addFrom(v);fLinkIn.blur();
  if(r.n){sfx('add');toast('เพิ่มลิงก์แล้ว '+r.n+' ชุด ♡');const z=pasteZone.getBoundingClientRect();burst(z.left+34,z.top+30,['#BABF94','#E9D3AE','#C98B7A'])}
  else{sfx('no');pasteZone.classList.remove('wiggle');void pasteZone.offsetWidth;pasteZone.classList.add('wiggle');toast(r.found?'ลิงก์นี้เพิ่มไปแล้วค่ะ':'ไม่เจอลิงก์ค่ะ ลองคัดลอกลิงก์ชุดมาก่อนนะคะ')}}
