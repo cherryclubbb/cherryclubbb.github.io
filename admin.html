@@ -233,7 +233,7 @@ body{background:linear-gradient(180deg,#fde4ec 0%,#efe8ff 45%,#e3f7ee 100%) fixe
     <img class="logo" src="logo.webp" alt="cherryclub">
     <h1 style="margin-bottom:14px">หลังบ้าน cherryclub 🍒</h1>
     <form class="frame" id="fLogin" style="text-align:center" autocomplete="on">
-      <label class="field" style="text-align:left"><span>ชื่อผู้ใช้ 🍒</span><input class="inp" id="lUser" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="cherryclub"></label>
+      <label class="field" style="text-align:left"><span>ชื่อผู้ใช้ 🍒</span><input class="inp" id="lUser" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="bobow"></label>
       <label class="field" style="text-align:left"><span>รหัสผ่าน 🔑</span><input class="inp" id="lPass" name="password" type="password" autocomplete="current-password"></label>
       <div id="pwWrap"></div>
       <button class="btn" type="submit" id="bLogin" style="width:100%">Login 🍒</button>
@@ -255,9 +255,10 @@ body{background:linear-gradient(180deg,#fde4ec 0%,#efe8ff 45%,#e3f7ee 100%) fixe
 <div class="toast" id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
+<script src="pinlock.js"></script>
 <script>
 /* auto-refresh when a newer version is uploaded */
-const APP_V='24';
+const APP_V='25';
 (function(){if(!/github\.io$/.test(location.hostname))return;const go=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APP_V='(\d+)'/);if(m&&m[1]!==APP_V){const u=new URL(location.href);if(u.searchParams.get('v')===m[1])return;u.searchParams.set('v',m[1]);location.replace(u.toString())}}).catch(()=>{});go();document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()})})();
 {
 const $=id=>document.getElementById(id);
@@ -265,7 +266,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const baht=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2});
 const toast=t=>{const el=$('toast');el.textContent=t;el.classList.remove('on');void el.offsetWidth;el.classList.add('on')};
 const when=d=>new Date(d).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-const OWNER_EMAIL='praewkhwann@gmail.com',OWNER_USER='cherryclub';
+const OWNER_EMAIL='praewkhwann@gmail.com',OWNER_USER='bobow';
 let CATS=['Lips','Blush','Cushion','Skincare','Body & Hair','Camera'];
 const STS=[['new','🧾 รอตรวจสลิป'],['paid','💸 ชำระแล้ว'],['packing','🎀 แพ็กของ'],['shipped','🚚 ส่งแล้ว'],['received','💗 ได้รับแล้ว'],['cancelled','✕ ยกเลิก']];
 const SSTS=[['new','🧾 รอตรวจสลิป'],['paid','💗 เป็นสมาชิกแล้ว'],['renew','⏰ ถึงรอบต่อสมาชิก'],['cancelled','✕ ยกเลิกสมาชิก']];
@@ -298,16 +299,18 @@ async function upShop(file){const b=await shrink(file),path=`p/${Date.now().toSt
 async function signed(paths){paths=paths.filter(Boolean);if(!paths.length)return {};const {data}=await sb.storage.from('orders').createSignedUrls(paths,3600);const m={};(data||[]).forEach(d=>{if(d.signedUrl)m[d.path]=d.signedUrl});return m}
 
 /* auth */
-async function boot(){const {data:{session}}=await sb.auth.getSession();if(!session){$('vLogin').hidden=false;$('vApp').hidden=true;return}
- $('vLogin').hidden=true;$('vApp').hidden=false;$('me').textContent=session.user.email;await Promise.all([loadO(),loadP(),loadW()])}
+async function boot(fresh){const {data:{session}}=await sb.auth.getSession();if(!session){$('vLogin').hidden=false;$('vApp').hidden=true;return}
+ $('vLogin').hidden=true;
+ PinLock.run(sb,{key:'cc_pin',logo:'logo.webp',fresh:!!fresh,onLogout:m=>{$('vApp').hidden=true;$('vLogin').hidden=false;$('lErr').textContent=m},onOk:async()=>{$('vApp').hidden=false;$('me').textContent=session.user.email;await Promise.all([loadO(),loadP(),loadW()])}})}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!$('vApp').hidden&&PinLock.has('cc_pin'))window.__away=Date.now()}else if(window.__away&&Date.now()-window.__away>5*60*1000){window.__away=0;$('vApp').hidden=true;PinLock.run(sb,{key:'cc_pin',logo:'logo.webp',onLogout:m=>{$('vLogin').hidden=false;$('lErr').textContent=m},onOk:()=>{$('vApp').hidden=false}})}});
 let busyL=false;
 async function doLogin(){if(busyL)return;const u=$('lUser').value.trim().toLowerCase(),pw=$('lPass').value;if(!u){$('lErr').textContent='ใส่ชื่อผู้ใช้ก่อนนะคะ';$('lUser').focus();return}if(!pw){$('lErr').textContent='ใส่รหัสผ่านก่อนนะคะ';$('lPass').focus();return}if(u!==OWNER_USER&&u!==OWNER_EMAIL){$('lErr').textContent='ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกนะคะ';return}
  busyL=true;$('bLogin').textContent='กำลังเข้า...';$('lErr').textContent='';
  const {error}=await sb.auth.signInWithPassword({email:OWNER_EMAIL,password:pw});busyL=false;$('bLogin').textContent='Login 🍒';
- if(error){$('lErr').textContent='ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกนะคะ ลองใหม่อีกครั้งน้า';$('lPass').select();return}boot()}
+ if(error){$('lErr').textContent='ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกนะคะ ลองใหม่อีกครั้งน้า';$('lPass').select();return}boot(true)}
 $('fLogin').addEventListener('submit',e=>{e.preventDefault();doLogin()});
 let lastLen=0;$('lPass').addEventListener('input',()=>{const n=$('lPass').value.length;if(n-lastLen>=4&&$('lUser').value.trim())setTimeout(doLogin,150);lastLen=n});
-$('bOut').addEventListener('click',async()=>{await sb.auth.signOut();location.reload()});
+$('bOut').addEventListener('click',async()=>{PinLock.clear('cc_pin');await sb.auth.signOut();location.reload()});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;$('tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('tabO').hidden=tab!=='o';$('tabP').hidden=tab!=='p';$('tabW').hidden=tab!=='w';$('tabM').hidden=tab!=='m'});
 
 /* orders */

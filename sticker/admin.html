@@ -81,8 +81,8 @@ button{font-family:inherit;cursor:pointer}
 <div id="vLogin" class="login" hidden>
   <img src="logo.png" alt="stickerlinecherryclub">
   <h1 style="margin:8px 0 0;font-size:20px;font-weight:600;color:#5B4636">หลังบ้านร้านสติกเกอร์</h1>
-  <input id="lUser" type="hidden" value="cherryclub" autocomplete="username">
-  <p style="font-size:13.5px;color:#6A5546;margin:10px 0 0">ใส่รหัสผ่านครั้งแรกครั้งเดียว แล้วตั้ง PIN 4 ตัวไว้เข้าครั้งต่อไปค่ะ</p><label for="lPass">รหัสผ่าน</label><input id="lPass" type="password" autocomplete="current-password">
+  <label for="lUser">ชื่อผู้ใช้</label><input id="lUser" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="bobow">
+  <label for="lPass">รหัสผ่าน</label><input id="lPass" type="password" autocomplete="current-password">
   <div class="err" id="lErr" role="alert"></div>
   <button class="btn main" id="bLogin" style="width:100%;margin-top:6px">เข้าสู่ระบบ</button>
 </div>
@@ -112,8 +112,10 @@ button{font-family:inherit;cursor:pointer}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
+const APP_V='2';
+(function(){if(!/github\.io$/.test(location.hostname))return;const go=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APP_V='(\d+)'/);if(m&&m[1]!==APP_V){const u=new URL(location.href);if(u.searchParams.get('v')===m[1])return;u.searchParams.set('v',m[1]);location.replace(u.toString())}}).catch(()=>{});go();document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()})})();
 const $=id=>document.getElementById(id);
-const OWNER_EMAIL='praewkhwann@gmail.com',OWNER_USER='cherryclub';
+const OWNER_EMAIL='praewkhwann@gmail.com',OWNER_USER='bobow';
 const STS=[['new','รอตรวจสลิป'],['paid','ยืนยันแล้ว รอส่ง'],['sent','ส่งของขวัญแล้ว'],['cancelled','ยกเลิก']];
 const stName=s=>(STS.find(x=>x[0]===s)||[,s])[1];
 const CFG=window.CC_CONFIG||{};const sb=window.supabase.createClient(CFG.url,CFG.key);
@@ -150,10 +152,10 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-f],[
  if(t.dataset.del){if(!confirm('ลบออเดอร์นี้ถาวร? รูปสลิปจะถูกลบด้วย'))return;const o=orders.find(x=>x.id===t.dataset.del);const fs=[o&&o.slip,...((o&&o.pics)||[])].filter(Boolean);if(fs.length){try{await sb.storage.from('orders').remove(fs)}catch(er){}}const {error}=await sb.from('sl_orders').delete().eq('id',t.dataset.del);if(error){toast('ลบไม่สำเร็จ');return}orders=orders.filter(x=>x.id!==t.dataset.del);draw();toast('ลบแล้วค่ะ')}});
 $('lb').onclick=()=>$('lb').hidden=true;
 async function doLogin(){const u=$('lUser').value.trim().toLowerCase(),pw=$('lPass').value;$('lErr').textContent='';
- if(!pw){$('lErr').textContent='ใส่รหัสผ่านก่อนนะคะ';return}
+ if(!u||!pw){$('lErr').textContent='ใส่ชื่อผู้ใช้และรหัสผ่านก่อนนะคะ';return}
  if(u!==OWNER_USER&&u!==OWNER_EMAIL){$('lErr').textContent='ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกนะคะ';return}
  $('bLogin').disabled=true;$('bLogin').textContent='กำลังเข้า…';const {error}=await sb.auth.signInWithPassword({email:OWNER_EMAIL,password:pw});$('bLogin').disabled=false;$('bLogin').textContent='เข้าสู่ระบบ';
- if(error){$('lErr').textContent='รหัสผ่านไม่ถูกนะคะ';return}show(true,true)}
+ if(error){$('lErr').textContent='ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกนะคะ';return}show(true,true)}
 $('bLogin').onclick=doLogin;$('lPass').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
 $('bOut').onclick=async()=>{ls.del(PK);await sb.auth.signOut();show(false)};
 $('bRefresh').onclick=()=>{load();toast('รีเฟรชแล้วค่ะ')};

@@ -477,6 +477,8 @@ html,body{background:#F3E4C9}
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="ดูรูป"><img id="lbImg" alt=""><p id="lbCap"></p><button id="lbX" type="button">ปิด</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
+const APP_V='2';
+(function(){if(!/github\.io$/.test(location.hostname))return;const go=()=>fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APP_V='(\d+)'/);if(m&&m[1]!==APP_V){const u=new URL(location.href);if(u.searchParams.get('v')===m[1])return;u.searchParams.set('v',m[1]);location.replace(u.toString())}}).catch(()=>{});go();document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()})})();
 // แก้ข้อมูลบัญชีตรงนี้
 const PAY={no:'440-3-06110-4'};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
